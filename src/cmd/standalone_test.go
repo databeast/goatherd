@@ -50,6 +50,7 @@ func TestStandalonePCAPJSON(t *testing.T) {
 	command.Flags().String("pcap", filename, "")
 	command.Flags().String("interface", "eth0", "")
 	command.Flags().String("upstream-mac", "02:00:00:00:00:01", "")
+	addCaptureModeFlags(command)
 	command.Flags().Uint8("max-hops", 6, "")
 	command.Flags().String("format", "json", "")
 	command.Flags().Bool("evidence", true, "")

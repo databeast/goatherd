@@ -10,35 +10,38 @@ import (
 	"github.com/databeast/goatherd/internal/discovery"
 )
 
-func TestNATIndicatorTextAndJSONLD(t *testing.T) {
+func TestNATLeadInSummaryTextAndJSONLD(t *testing.T) {
 	a := discovery.New(6)
 	up := net.HardwareAddr{2, 0, 0, 0, 0, 1}
-	a.ObserveIPv4(up, net.IPv4(10, 0, 0, 1), net.IPv4(8, 8, 8, 8), 64)
-	a.ObserveIPv4(up, net.IPv4(10, 0, 0, 2), net.IPv4(8, 8, 8, 8), 64)
-	a.ObserveIPv4(up, net.IPv4(10, 0, 0, 1), net.IPv4(8, 8, 8, 8), 63)
+	prev := net.HardwareAddr{2, 0, 0, 0, 0, 2}
+	// 10.0.0.1 is seen at two depths: a gateway and a host translated behind it.
+	for _, item := range []struct {
+		ip  string
+		ttl uint8
+	}{{"10.0.0.1", 64}, {"10.0.0.2", 64}, {"10.0.0.1", 63}} {
+		a.ObserveIPv4Ethernet(prev, up, net.ParseIP(item.ip), net.IPv4(8, 8, 8, 8), item.ttl)
+	}
 	report, err := a.Report(up)
 	if err != nil {
 		t.Fatal(err)
 	}
 	var out bytes.Buffer
-	if err := WriteText(&out, report); err != nil {
+	if err := WriteSummary(&out, "text", report); err != nil {
 		t.Fatal(err)
 	}
-	if !strings.Contains(out.String(), "10.0.0.0/30: may contain a NAT gateway") || !strings.Contains(out.String(), "bit 31 TTL 63") {
-		t.Fatalf("missing indicator: %s", out.String())
+	if !strings.Contains(out.String(), "possible NAT gateway 10.0.0.1 (hops 0,1; initial TTLs 64)") {
+		t.Fatalf("missing NAT lead: %s", out.String())
 	}
 	out.Reset()
-	if err := WriteJSONLD(&out, report); err != nil {
+	if err := WriteSummary(&out, "jsonld", report); err != nil {
 		t.Fatal(err)
 	}
-	var got struct {
-		Layers []discovery.Layer `json:"hop_layers"`
-	}
+	var got Summary
 	if err := json.Unmarshal(out.Bytes(), &got); err != nil {
 		t.Fatal(err)
 	}
-	if len(got.Layers) != 2 || got.Layers[0].PossibleNAT == nil || !*got.Layers[0].PossibleNAT ||
-		len(got.Layers[0].NATEvidence) != 1 {
-		t.Fatalf("missing JSON-LD indicator: %+v", got)
+	nodes := got.PreviousHops[0].Hierarchy
+	if len(nodes) != 1 || len(nodes[0].NATLeads) != 1 || nodes[0].NATLeads[0].Address != "10.0.0.1" {
+		t.Fatalf("missing JSON-LD NAT lead: %+v", nodes)
 	}
 }

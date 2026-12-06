@@ -1,0 +1,6954 @@
+{
+  "scenario": "hierarchy-traffic",
+  "description": "Seeded, uneven host populations and traffic on the hierarchy; every subnet is active; no NAT.",
+  "capture_link": {
+    "from": "shared-fabric",
+    "to": "core"
+  },
+  "upstream_mac": "02:00:00:00:00:01",
+  "previous_mac": "02:00:00:00:00:02",
+  "links": [
+    {
+      "from": "top-0",
+      "to": "core"
+    },
+    {
+      "from": "region-0-a",
+      "to": "top-0"
+    },
+    {
+      "from": "dist-0-a1",
+      "to": "region-0-a"
+    },
+    {
+      "from": "access-0-a1x",
+      "to": "dist-0-a1"
+    },
+    {
+      "from": "access-0-a1y",
+      "to": "dist-0-a1"
+    },
+    {
+      "from": "leaf-0-a1y1",
+      "to": "access-0-a1y"
+    },
+    {
+      "from": "dist-0-a2",
+      "to": "region-0-a"
+    },
+    {
+      "from": "region-0-b",
+      "to": "top-0"
+    },
+    {
+      "from": "dist-0-b1",
+      "to": "region-0-b"
+    },
+    {
+      "from": "dist-0-b2",
+      "to": "region-0-b"
+    },
+    {
+      "from": "access-0-b2x",
+      "to": "dist-0-b2"
+    },
+    {
+      "from": "dist-0-b3",
+      "to": "region-0-b"
+    },
+    {
+      "from": "access-0-b3x",
+      "to": "dist-0-b3"
+    },
+    {
+      "from": "region-0-c",
+      "to": "top-0"
+    },
+    {
+      "from": "top-1",
+      "to": "core"
+    },
+    {
+      "from": "region-1-a",
+      "to": "top-1"
+    },
+    {
+      "from": "dist-1-a1",
+      "to": "region-1-a"
+    },
+    {
+      "from": "access-1-a1x",
+      "to": "dist-1-a1"
+    },
+    {
+      "from": "leaf-1-a1x1",
+      "to": "access-1-a1x"
+    },
+    {
+      "from": "stub-1-a1x1a",
+      "to": "leaf-1-a1x1"
+    },
+    {
+      "from": "dist-1-a2",
+      "to": "region-1-a"
+    },
+    {
+      "from": "region-1-b",
+      "to": "top-1"
+    },
+    {
+      "from": "dist-1-b1",
+      "to": "region-1-b"
+    },
+    {
+      "from": "access-1-b1x",
+      "to": "dist-1-b1"
+    },
+    {
+      "from": "dist-1-b2",
+      "to": "region-1-b"
+    },
+    {
+      "from": "traffic-00-00",
+      "to": "top-0"
+    },
+    {
+      "from": "traffic-00-01",
+      "to": "top-0"
+    },
+    {
+      "from": "traffic-00-02",
+      "to": "top-0"
+    },
+    {
+      "from": "traffic-00-03",
+      "to": "top-0"
+    },
+    {
+      "from": "traffic-00-04",
+      "to": "top-0"
+    },
+    {
+      "from": "traffic-00-05",
+      "to": "top-0"
+    },
+    {
+      "from": "traffic-00-06",
+      "to": "top-0"
+    },
+    {
+      "from": "traffic-00-07",
+      "to": "top-0"
+    },
+    {
+      "from": "traffic-00-08",
+      "to": "top-0"
+    },
+    {
+      "from": "traffic-01-00",
+      "to": "region-0-a"
+    },
+    {
+      "from": "traffic-01-01",
+      "to": "region-0-a"
+    },
+    {
+      "from": "traffic-01-02",
+      "to": "region-0-a"
+    },
+    {
+      "from": "traffic-01-03",
+      "to": "region-0-a"
+    },
+    {
+      "from": "traffic-01-04",
+      "to": "region-0-a"
+    },
+    {
+      "from": "traffic-01-05",
+      "to": "region-0-a"
+    },
+    {
+      "from": "traffic-01-06",
+      "to": "region-0-a"
+    },
+    {
+      "from": "traffic-01-07",
+      "to": "region-0-a"
+    },
+    {
+      "from": "traffic-02-00",
+      "to": "dist-0-a1"
+    },
+    {
+      "from": "traffic-02-01",
+      "to": "dist-0-a1"
+    },
+    {
+      "from": "traffic-02-02",
+      "to": "dist-0-a1"
+    },
+    {
+      "from": "traffic-02-03",
+      "to": "dist-0-a1"
+    },
+    {
+      "from": "traffic-02-04",
+      "to": "dist-0-a1"
+    },
+    {
+      "from": "traffic-02-05",
+      "to": "dist-0-a1"
+    },
+    {
+      "from": "traffic-03-00",
+      "to": "dist-0-a1"
+    },
+    {
+      "from": "traffic-03-01",
+      "to": "dist-0-a1"
+    },
+    {
+      "from": "traffic-03-02",
+      "to": "dist-0-a1"
+    },
+    {
+      "from": "traffic-03-03",
+      "to": "dist-0-a1"
+    },
+    {
+      "from": "traffic-03-04",
+      "to": "dist-0-a1"
+    },
+    {
+      "from": "traffic-03-05",
+      "to": "dist-0-a1"
+    },
+    {
+      "from": "traffic-04-00",
+      "to": "access-0-a1x"
+    },
+    {
+      "from": "traffic-04-01",
+      "to": "access-0-a1x"
+    },
+    {
+      "from": "traffic-04-02",
+      "to": "access-0-a1x"
+    },
+    {
+      "from": "traffic-04-03",
+      "to": "access-0-a1x"
+    },
+    {
+      "from": "traffic-04-04",
+      "to": "access-0-a1x"
+    },
+    {
+      "from": "traffic-04-05",
+      "to": "access-0-a1x"
+    },
+    {
+      "from": "traffic-05-00",
+      "to": "access-0-a1x"
+    },
+    {
+      "from": "traffic-05-01",
+      "to": "access-0-a1x"
+    },
+    {
+      "from": "traffic-05-02",
+      "to": "access-0-a1x"
+    },
+    {
+      "from": "traffic-05-03",
+      "to": "access-0-a1x"
+    },
+    {
+      "from": "traffic-05-04",
+      "to": "access-0-a1x"
+    },
+    {
+      "from": "traffic-05-05",
+      "to": "access-0-a1x"
+    },
+    {
+      "from": "traffic-05-06",
+      "to": "access-0-a1x"
+    },
+    {
+      "from": "traffic-05-07",
+      "to": "access-0-a1x"
+    },
+    {
+      "from": "traffic-06-00",
+      "to": "access-0-a1x"
+    },
+    {
+      "from": "traffic-06-01",
+      "to": "access-0-a1x"
+    },
+    {
+      "from": "traffic-06-02",
+      "to": "access-0-a1x"
+    },
+    {
+      "from": "traffic-06-03",
+      "to": "access-0-a1x"
+    },
+    {
+      "from": "traffic-06-04",
+      "to": "access-0-a1x"
+    },
+    {
+      "from": "traffic-06-05",
+      "to": "access-0-a1x"
+    },
+    {
+      "from": "traffic-06-06",
+      "to": "access-0-a1x"
+    },
+    {
+      "from": "traffic-06-07",
+      "to": "access-0-a1x"
+    },
+    {
+      "from": "traffic-06-08",
+      "to": "access-0-a1x"
+    },
+    {
+      "from": "traffic-06-09",
+      "to": "access-0-a1x"
+    },
+    {
+      "from": "traffic-07-00",
+      "to": "access-0-a1x"
+    },
+    {
+      "from": "traffic-07-01",
+      "to": "access-0-a1x"
+    },
+    {
+      "from": "traffic-07-02",
+      "to": "access-0-a1x"
+    },
+    {
+      "from": "traffic-08-00",
+      "to": "access-0-a1y"
+    },
+    {
+      "from": "traffic-08-01",
+      "to": "access-0-a1y"
+    },
+    {
+      "from": "traffic-08-02",
+      "to": "access-0-a1y"
+    },
+    {
+      "from": "traffic-08-03",
+      "to": "access-0-a1y"
+    },
+    {
+      "from": "traffic-09-00",
+      "to": "leaf-0-a1y1"
+    },
+    {
+      "from": "traffic-09-01",
+      "to": "leaf-0-a1y1"
+    },
+    {
+      "from": "traffic-09-02",
+      "to": "leaf-0-a1y1"
+    },
+    {
+      "from": "traffic-09-03",
+      "to": "leaf-0-a1y1"
+    },
+    {
+      "from": "traffic-10-00",
+      "to": "leaf-0-a1y1"
+    },
+    {
+      "from": "traffic-10-01",
+      "to": "leaf-0-a1y1"
+    },
+    {
+      "from": "traffic-10-02",
+      "to": "leaf-0-a1y1"
+    },
+    {
+      "from": "traffic-11-00",
+      "to": "dist-0-a2"
+    },
+    {
+      "from": "traffic-11-01",
+      "to": "dist-0-a2"
+    },
+    {
+      "from": "traffic-11-02",
+      "to": "dist-0-a2"
+    },
+    {
+      "from": "traffic-11-03",
+      "to": "dist-0-a2"
+    },
+    {
+      "from": "traffic-11-04",
+      "to": "dist-0-a2"
+    },
+    {
+      "from": "traffic-11-05",
+      "to": "dist-0-a2"
+    },
+    {
+      "from": "traffic-12-00",
+      "to": "region-0-b"
+    },
+    {
+      "from": "traffic-12-01",
+      "to": "region-0-b"
+    },
+    {
+      "from": "traffic-12-02",
+      "to": "region-0-b"
+    },
+    {
+      "from": "traffic-12-03",
+      "to": "region-0-b"
+    },
+    {
+      "from": "traffic-13-00",
+      "to": "dist-0-b1"
+    },
+    {
+      "from": "traffic-13-01",
+      "to": "dist-0-b1"
+    },
+    {
+      "from": "traffic-13-02",
+      "to": "dist-0-b1"
+    },
+    {
+      "from": "traffic-13-03",
+      "to": "dist-0-b1"
+    },
+    {
+      "from": "traffic-13-04",
+      "to": "dist-0-b1"
+    },
+    {
+      "from": "traffic-13-05",
+      "to": "dist-0-b1"
+    },
+    {
+      "from": "traffic-14-00",
+      "to": "dist-0-b1"
+    },
+    {
+      "from": "traffic-14-01",
+      "to": "dist-0-b1"
+    },
+    {
+      "from": "traffic-14-02",
+      "to": "dist-0-b1"
+    },
+    {
+      "from": "traffic-14-03",
+      "to": "dist-0-b1"
+    },
+    {
+      "from": "traffic-14-04",
+      "to": "dist-0-b1"
+    },
+    {
+      "from": "traffic-14-05",
+      "to": "dist-0-b1"
+    },
+    {
+      "from": "traffic-14-06",
+      "to": "dist-0-b1"
+    },
+    {
+      "from": "traffic-15-00",
+      "to": "dist-0-b2"
+    },
+    {
+      "from": "traffic-15-01",
+      "to": "dist-0-b2"
+    },
+    {
+      "from": "traffic-15-02",
+      "to": "dist-0-b2"
+    },
+    {
+      "from": "traffic-15-03",
+      "to": "dist-0-b2"
+    },
+    {
+      "from": "traffic-15-04",
+      "to": "dist-0-b2"
+    },
+    {
+      "from": "traffic-15-05",
+      "to": "dist-0-b2"
+    },
+    {
+      "from": "traffic-15-06",
+      "to": "dist-0-b2"
+    },
+    {
+      "from": "traffic-15-07",
+      "to": "dist-0-b2"
+    },
+    {
+      "from": "traffic-15-08",
+      "to": "dist-0-b2"
+    },
+    {
+      "from": "traffic-15-09",
+      "to": "dist-0-b2"
+    },
+    {
+      "from": "traffic-15-10",
+      "to": "dist-0-b2"
+    },
+    {
+      "from": "traffic-15-11",
+      "to": "dist-0-b2"
+    },
+    {
+      "from": "traffic-16-00",
+      "to": "access-0-b2x"
+    },
+    {
+      "from": "traffic-16-01",
+      "to": "access-0-b2x"
+    },
+    {
+      "from": "traffic-16-02",
+      "to": "access-0-b2x"
+    },
+    {
+      "from": "traffic-16-03",
+      "to": "access-0-b2x"
+    },
+    {
+      "from": "traffic-16-04",
+      "to": "access-0-b2x"
+    },
+    {
+      "from": "traffic-16-05",
+      "to": "access-0-b2x"
+    },
+    {
+      "from": "traffic-17-00",
+      "to": "access-0-b2x"
+    },
+    {
+      "from": "traffic-17-01",
+      "to": "access-0-b2x"
+    },
+    {
+      "from": "traffic-17-02",
+      "to": "access-0-b2x"
+    },
+    {
+      "from": "traffic-17-03",
+      "to": "access-0-b2x"
+    },
+    {
+      "from": "traffic-17-04",
+      "to": "access-0-b2x"
+    },
+    {
+      "from": "traffic-17-05",
+      "to": "access-0-b2x"
+    },
+    {
+      "from": "traffic-17-06",
+      "to": "access-0-b2x"
+    },
+    {
+      "from": "traffic-17-07",
+      "to": "access-0-b2x"
+    },
+    {
+      "from": "traffic-18-00",
+      "to": "dist-0-b3"
+    },
+    {
+      "from": "traffic-18-01",
+      "to": "dist-0-b3"
+    },
+    {
+      "from": "traffic-18-02",
+      "to": "dist-0-b3"
+    },
+    {
+      "from": "traffic-18-03",
+      "to": "dist-0-b3"
+    },
+    {
+      "from": "traffic-18-04",
+      "to": "dist-0-b3"
+    },
+    {
+      "from": "traffic-18-05",
+      "to": "dist-0-b3"
+    },
+    {
+      "from": "traffic-18-06",
+      "to": "dist-0-b3"
+    },
+    {
+      "from": "traffic-18-07",
+      "to": "dist-0-b3"
+    },
+    {
+      "from": "traffic-18-08",
+      "to": "dist-0-b3"
+    },
+    {
+      "from": "traffic-18-09",
+      "to": "dist-0-b3"
+    },
+    {
+      "from": "traffic-18-10",
+      "to": "dist-0-b3"
+    },
+    {
+      "from": "traffic-19-00",
+      "to": "access-0-b3x"
+    },
+    {
+      "from": "traffic-19-01",
+      "to": "access-0-b3x"
+    },
+    {
+      "from": "traffic-19-02",
+      "to": "access-0-b3x"
+    },
+    {
+      "from": "traffic-19-03",
+      "to": "access-0-b3x"
+    },
+    {
+      "from": "traffic-20-00",
+      "to": "access-0-b3x"
+    },
+    {
+      "from": "traffic-20-01",
+      "to": "access-0-b3x"
+    },
+    {
+      "from": "traffic-20-02",
+      "to": "access-0-b3x"
+    },
+    {
+      "from": "traffic-20-03",
+      "to": "access-0-b3x"
+    },
+    {
+      "from": "traffic-20-04",
+      "to": "access-0-b3x"
+    },
+    {
+      "from": "traffic-21-00",
+      "to": "access-0-b3x"
+    },
+    {
+      "from": "traffic-21-01",
+      "to": "access-0-b3x"
+    },
+    {
+      "from": "traffic-21-02",
+      "to": "access-0-b3x"
+    },
+    {
+      "from": "traffic-21-03",
+      "to": "access-0-b3x"
+    },
+    {
+      "from": "traffic-21-04",
+      "to": "access-0-b3x"
+    },
+    {
+      "from": "traffic-21-05",
+      "to": "access-0-b3x"
+    },
+    {
+      "from": "traffic-21-06",
+      "to": "access-0-b3x"
+    },
+    {
+      "from": "traffic-22-00",
+      "to": "region-0-c"
+    },
+    {
+      "from": "traffic-22-01",
+      "to": "region-0-c"
+    },
+    {
+      "from": "traffic-22-02",
+      "to": "region-0-c"
+    },
+    {
+      "from": "traffic-22-03",
+      "to": "region-0-c"
+    },
+    {
+      "from": "traffic-22-04",
+      "to": "region-0-c"
+    },
+    {
+      "from": "traffic-22-05",
+      "to": "region-0-c"
+    },
+    {
+      "from": "traffic-22-06",
+      "to": "region-0-c"
+    },
+    {
+      "from": "traffic-23-00",
+      "to": "top-1"
+    },
+    {
+      "from": "traffic-23-01",
+      "to": "top-1"
+    },
+    {
+      "from": "traffic-23-02",
+      "to": "top-1"
+    },
+    {
+      "from": "traffic-23-03",
+      "to": "top-1"
+    },
+    {
+      "from": "traffic-23-04",
+      "to": "top-1"
+    },
+    {
+      "from": "traffic-23-05",
+      "to": "top-1"
+    },
+    {
+      "from": "traffic-23-06",
+      "to": "top-1"
+    },
+    {
+      "from": "traffic-23-07",
+      "to": "top-1"
+    },
+    {
+      "from": "traffic-23-08",
+      "to": "top-1"
+    },
+    {
+      "from": "traffic-23-09",
+      "to": "top-1"
+    },
+    {
+      "from": "traffic-23-10",
+      "to": "top-1"
+    },
+    {
+      "from": "traffic-24-00",
+      "to": "region-1-a"
+    },
+    {
+      "from": "traffic-24-01",
+      "to": "region-1-a"
+    },
+    {
+      "from": "traffic-24-02",
+      "to": "region-1-a"
+    },
+    {
+      "from": "traffic-24-03",
+      "to": "region-1-a"
+    },
+    {
+      "from": "traffic-24-04",
+      "to": "region-1-a"
+    },
+    {
+      "from": "traffic-24-05",
+      "to": "region-1-a"
+    },
+    {
+      "from": "traffic-24-06",
+      "to": "region-1-a"
+    },
+    {
+      "from": "traffic-24-07",
+      "to": "region-1-a"
+    },
+    {
+      "from": "traffic-25-00",
+      "to": "access-1-a1x"
+    },
+    {
+      "from": "traffic-25-01",
+      "to": "access-1-a1x"
+    },
+    {
+      "from": "traffic-25-02",
+      "to": "access-1-a1x"
+    },
+    {
+      "from": "traffic-25-03",
+      "to": "access-1-a1x"
+    },
+    {
+      "from": "traffic-25-04",
+      "to": "access-1-a1x"
+    },
+    {
+      "from": "traffic-26-00",
+      "to": "access-1-a1x"
+    },
+    {
+      "from": "traffic-26-01",
+      "to": "access-1-a1x"
+    },
+    {
+      "from": "traffic-26-02",
+      "to": "access-1-a1x"
+    },
+    {
+      "from": "traffic-26-03",
+      "to": "access-1-a1x"
+    },
+    {
+      "from": "traffic-26-04",
+      "to": "access-1-a1x"
+    },
+    {
+      "from": "traffic-26-05",
+      "to": "access-1-a1x"
+    },
+    {
+      "from": "traffic-26-06",
+      "to": "access-1-a1x"
+    },
+    {
+      "from": "traffic-26-07",
+      "to": "access-1-a1x"
+    },
+    {
+      "from": "traffic-27-00",
+      "to": "access-1-a1x"
+    },
+    {
+      "from": "traffic-27-01",
+      "to": "access-1-a1x"
+    },
+    {
+      "from": "traffic-27-02",
+      "to": "access-1-a1x"
+    },
+    {
+      "from": "traffic-27-03",
+      "to": "access-1-a1x"
+    },
+    {
+      "from": "traffic-27-04",
+      "to": "access-1-a1x"
+    },
+    {
+      "from": "traffic-28-00",
+      "to": "leaf-1-a1x1"
+    },
+    {
+      "from": "traffic-28-01",
+      "to": "leaf-1-a1x1"
+    },
+    {
+      "from": "traffic-28-02",
+      "to": "leaf-1-a1x1"
+    },
+    {
+      "from": "traffic-28-03",
+      "to": "leaf-1-a1x1"
+    },
+    {
+      "from": "traffic-28-04",
+      "to": "leaf-1-a1x1"
+    },
+    {
+      "from": "traffic-29-00",
+      "to": "leaf-1-a1x1"
+    },
+    {
+      "from": "traffic-29-01",
+      "to": "leaf-1-a1x1"
+    },
+    {
+      "from": "traffic-29-02",
+      "to": "leaf-1-a1x1"
+    },
+    {
+      "from": "traffic-29-03",
+      "to": "leaf-1-a1x1"
+    },
+    {
+      "from": "traffic-29-04",
+      "to": "leaf-1-a1x1"
+    },
+    {
+      "from": "traffic-29-05",
+      "to": "leaf-1-a1x1"
+    },
+    {
+      "from": "traffic-29-06",
+      "to": "leaf-1-a1x1"
+    },
+    {
+      "from": "traffic-29-07",
+      "to": "leaf-1-a1x1"
+    },
+    {
+      "from": "traffic-29-08",
+      "to": "leaf-1-a1x1"
+    },
+    {
+      "from": "traffic-29-09",
+      "to": "leaf-1-a1x1"
+    },
+    {
+      "from": "traffic-29-10",
+      "to": "leaf-1-a1x1"
+    },
+    {
+      "from": "traffic-29-11",
+      "to": "leaf-1-a1x1"
+    },
+    {
+      "from": "traffic-30-00",
+      "to": "stub-1-a1x1a"
+    },
+    {
+      "from": "traffic-30-01",
+      "to": "stub-1-a1x1a"
+    },
+    {
+      "from": "traffic-30-02",
+      "to": "stub-1-a1x1a"
+    },
+    {
+      "from": "traffic-30-03",
+      "to": "stub-1-a1x1a"
+    },
+    {
+      "from": "traffic-30-04",
+      "to": "stub-1-a1x1a"
+    },
+    {
+      "from": "traffic-30-05",
+      "to": "stub-1-a1x1a"
+    },
+    {
+      "from": "traffic-30-06",
+      "to": "stub-1-a1x1a"
+    },
+    {
+      "from": "traffic-30-07",
+      "to": "stub-1-a1x1a"
+    },
+    {
+      "from": "traffic-31-00",
+      "to": "dist-1-a2"
+    },
+    {
+      "from": "traffic-31-01",
+      "to": "dist-1-a2"
+    },
+    {
+      "from": "traffic-31-02",
+      "to": "dist-1-a2"
+    },
+    {
+      "from": "traffic-31-03",
+      "to": "dist-1-a2"
+    },
+    {
+      "from": "traffic-31-04",
+      "to": "dist-1-a2"
+    },
+    {
+      "from": "traffic-31-05",
+      "to": "dist-1-a2"
+    },
+    {
+      "from": "traffic-31-06",
+      "to": "dist-1-a2"
+    },
+    {
+      "from": "traffic-32-00",
+      "to": "dist-1-a2"
+    },
+    {
+      "from": "traffic-32-01",
+      "to": "dist-1-a2"
+    },
+    {
+      "from": "traffic-32-02",
+      "to": "dist-1-a2"
+    },
+    {
+      "from": "traffic-32-03",
+      "to": "dist-1-a2"
+    },
+    {
+      "from": "traffic-32-04",
+      "to": "dist-1-a2"
+    },
+    {
+      "from": "traffic-32-05",
+      "to": "dist-1-a2"
+    },
+    {
+      "from": "traffic-32-06",
+      "to": "dist-1-a2"
+    },
+    {
+      "from": "traffic-32-07",
+      "to": "dist-1-a2"
+    },
+    {
+      "from": "traffic-32-08",
+      "to": "dist-1-a2"
+    },
+    {
+      "from": "traffic-32-09",
+      "to": "dist-1-a2"
+    },
+    {
+      "from": "traffic-32-10",
+      "to": "dist-1-a2"
+    },
+    {
+      "from": "traffic-32-11",
+      "to": "dist-1-a2"
+    },
+    {
+      "from": "traffic-33-00",
+      "to": "region-1-b"
+    },
+    {
+      "from": "traffic-33-01",
+      "to": "region-1-b"
+    },
+    {
+      "from": "traffic-33-02",
+      "to": "region-1-b"
+    },
+    {
+      "from": "traffic-34-00",
+      "to": "dist-1-b1"
+    },
+    {
+      "from": "traffic-34-01",
+      "to": "dist-1-b1"
+    },
+    {
+      "from": "traffic-34-02",
+      "to": "dist-1-b1"
+    },
+    {
+      "from": "traffic-34-03",
+      "to": "dist-1-b1"
+    },
+    {
+      "from": "traffic-34-04",
+      "to": "dist-1-b1"
+    },
+    {
+      "from": "traffic-34-05",
+      "to": "dist-1-b1"
+    },
+    {
+      "from": "traffic-34-06",
+      "to": "dist-1-b1"
+    },
+    {
+      "from": "traffic-34-07",
+      "to": "dist-1-b1"
+    },
+    {
+      "from": "traffic-34-08",
+      "to": "dist-1-b1"
+    },
+    {
+      "from": "traffic-34-09",
+      "to": "dist-1-b1"
+    },
+    {
+      "from": "traffic-35-00",
+      "to": "access-1-b1x"
+    },
+    {
+      "from": "traffic-35-01",
+      "to": "access-1-b1x"
+    },
+    {
+      "from": "traffic-35-02",
+      "to": "access-1-b1x"
+    },
+    {
+      "from": "traffic-35-03",
+      "to": "access-1-b1x"
+    },
+    {
+      "from": "traffic-35-04",
+      "to": "access-1-b1x"
+    },
+    {
+      "from": "traffic-35-05",
+      "to": "access-1-b1x"
+    },
+    {
+      "from": "traffic-36-00",
+      "to": "access-1-b1x"
+    },
+    {
+      "from": "traffic-36-01",
+      "to": "access-1-b1x"
+    },
+    {
+      "from": "traffic-36-02",
+      "to": "access-1-b1x"
+    },
+    {
+      "from": "traffic-36-03",
+      "to": "access-1-b1x"
+    },
+    {
+      "from": "traffic-36-04",
+      "to": "access-1-b1x"
+    },
+    {
+      "from": "traffic-36-05",
+      "to": "access-1-b1x"
+    },
+    {
+      "from": "traffic-37-00",
+      "to": "access-1-b1x"
+    },
+    {
+      "from": "traffic-37-01",
+      "to": "access-1-b1x"
+    },
+    {
+      "from": "traffic-37-02",
+      "to": "access-1-b1x"
+    },
+    {
+      "from": "traffic-37-03",
+      "to": "access-1-b1x"
+    },
+    {
+      "from": "traffic-37-04",
+      "to": "access-1-b1x"
+    },
+    {
+      "from": "traffic-37-05",
+      "to": "access-1-b1x"
+    },
+    {
+      "from": "traffic-37-06",
+      "to": "access-1-b1x"
+    },
+    {
+      "from": "traffic-37-07",
+      "to": "access-1-b1x"
+    },
+    {
+      "from": "traffic-37-08",
+      "to": "access-1-b1x"
+    },
+    {
+      "from": "traffic-38-00",
+      "to": "dist-1-b2"
+    },
+    {
+      "from": "traffic-38-01",
+      "to": "dist-1-b2"
+    },
+    {
+      "from": "traffic-38-02",
+      "to": "dist-1-b2"
+    },
+    {
+      "from": "traffic-38-03",
+      "to": "dist-1-b2"
+    },
+    {
+      "from": "traffic-38-04",
+      "to": "dist-1-b2"
+    },
+    {
+      "from": "traffic-38-05",
+      "to": "dist-1-b2"
+    },
+    {
+      "from": "traffic-38-06",
+      "to": "dist-1-b2"
+    },
+    {
+      "from": "traffic-38-07",
+      "to": "dist-1-b2"
+    },
+    {
+      "from": "traffic-38-08",
+      "to": "dist-1-b2"
+    },
+    {
+      "from": "traffic-38-09",
+      "to": "dist-1-b2"
+    },
+    {
+      "from": "traffic-38-10",
+      "to": "dist-1-b2"
+    },
+    {
+      "from": "traffic-39-00",
+      "to": "dist-1-b2"
+    },
+    {
+      "from": "traffic-39-01",
+      "to": "dist-1-b2"
+    },
+    {
+      "from": "traffic-39-02",
+      "to": "dist-1-b2"
+    },
+    {
+      "from": "traffic-39-03",
+      "to": "dist-1-b2"
+    },
+    {
+      "from": "traffic-39-04",
+      "to": "dist-1-b2"
+    },
+    {
+      "from": "traffic-39-05",
+      "to": "dist-1-b2"
+    },
+    {
+      "from": "traffic-39-06",
+      "to": "dist-1-b2"
+    },
+    {
+      "from": "traffic-39-07",
+      "to": "dist-1-b2"
+    },
+    {
+      "from": "traffic-39-08",
+      "to": "dist-1-b2"
+    },
+    {
+      "from": "traffic-39-09",
+      "to": "dist-1-b2"
+    },
+    {
+      "from": "traffic-39-10",
+      "to": "dist-1-b2"
+    },
+    {
+      "from": "traffic-39-11",
+      "to": "dist-1-b2"
+    }
+  ],
+  "sources": [
+    {
+      "host": "traffic-00-00",
+      "configured_subnet": "10.0.0.0/16",
+      "original_address": "10.0.107.61",
+      "observed_address": "10.0.107.61",
+      "path_to_upstream": [
+        "traffic-00-00",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 63,
+      "packets": 3,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-00-01",
+      "configured_subnet": "10.0.0.0/16",
+      "original_address": "10.0.112.71",
+      "observed_address": "10.0.112.71",
+      "path_to_upstream": [
+        "traffic-00-01",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 63,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-00-02",
+      "configured_subnet": "10.0.0.0/16",
+      "original_address": "10.0.228.43",
+      "observed_address": "10.0.228.43",
+      "path_to_upstream": [
+        "traffic-00-02",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 128,
+      "observed_ttl": 127,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-00-03",
+      "configured_subnet": "10.0.0.0/16",
+      "original_address": "10.0.204.223",
+      "observed_address": "10.0.204.223",
+      "path_to_upstream": [
+        "traffic-00-03",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 128,
+      "observed_ttl": 127,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-00-04",
+      "configured_subnet": "10.0.0.0/16",
+      "original_address": "10.0.85.15",
+      "observed_address": "10.0.85.15",
+      "path_to_upstream": [
+        "traffic-00-04",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 128,
+      "observed_ttl": 127,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-00-05",
+      "configured_subnet": "10.0.0.0/16",
+      "original_address": "10.0.48.250",
+      "observed_address": "10.0.48.250",
+      "path_to_upstream": [
+        "traffic-00-05",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 63,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-00-06",
+      "configured_subnet": "10.0.0.0/16",
+      "original_address": "10.0.221.233",
+      "observed_address": "10.0.221.233",
+      "path_to_upstream": [
+        "traffic-00-06",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 255,
+      "observed_ttl": 254,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-00-07",
+      "configured_subnet": "10.0.0.0/16",
+      "original_address": "10.0.190.9",
+      "observed_address": "10.0.190.9",
+      "path_to_upstream": [
+        "traffic-00-07",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 255,
+      "observed_ttl": 254,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-00-08",
+      "configured_subnet": "10.0.0.0/16",
+      "original_address": "10.0.29.223",
+      "observed_address": "10.0.29.223",
+      "path_to_upstream": [
+        "traffic-00-08",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 255,
+      "observed_ttl": 254,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-01-00",
+      "configured_subnet": "10.16.0.0/16",
+      "original_address": "10.16.48.232",
+      "observed_address": "10.16.48.232",
+      "path_to_upstream": [
+        "traffic-01-00",
+        "region-0-a",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 62,
+      "packets": 4,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-01-01",
+      "configured_subnet": "10.16.0.0/16",
+      "original_address": "10.16.129.207",
+      "observed_address": "10.16.129.207",
+      "path_to_upstream": [
+        "traffic-01-01",
+        "region-0-a",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 62,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-01-02",
+      "configured_subnet": "10.16.0.0/16",
+      "original_address": "10.16.31.81",
+      "observed_address": "10.16.31.81",
+      "path_to_upstream": [
+        "traffic-01-02",
+        "region-0-a",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 255,
+      "observed_ttl": 253,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-01-03",
+      "configured_subnet": "10.16.0.0/16",
+      "original_address": "10.16.214.40",
+      "observed_address": "10.16.214.40",
+      "path_to_upstream": [
+        "traffic-01-03",
+        "region-0-a",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 255,
+      "observed_ttl": 253,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-01-04",
+      "configured_subnet": "10.16.0.0/16",
+      "original_address": "10.16.63.54",
+      "observed_address": "10.16.63.54",
+      "path_to_upstream": [
+        "traffic-01-04",
+        "region-0-a",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 255,
+      "observed_ttl": 253,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-01-05",
+      "configured_subnet": "10.16.0.0/16",
+      "original_address": "10.16.25.125",
+      "observed_address": "10.16.25.125",
+      "path_to_upstream": [
+        "traffic-01-05",
+        "region-0-a",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 128,
+      "observed_ttl": 126,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-01-06",
+      "configured_subnet": "10.16.0.0/16",
+      "original_address": "10.16.234.109",
+      "observed_address": "10.16.234.109",
+      "path_to_upstream": [
+        "traffic-01-06",
+        "region-0-a",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 255,
+      "observed_ttl": 253,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-01-07",
+      "configured_subnet": "10.16.0.0/16",
+      "original_address": "10.16.106.179",
+      "observed_address": "10.16.106.179",
+      "path_to_upstream": [
+        "traffic-01-07",
+        "region-0-a",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 128,
+      "observed_ttl": 126,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-02-00",
+      "configured_subnet": "10.17.0.0/20",
+      "original_address": "10.17.4.173",
+      "observed_address": "10.17.4.173",
+      "path_to_upstream": [
+        "traffic-02-00",
+        "dist-0-a1",
+        "region-0-a",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 128,
+      "observed_ttl": 125,
+      "packets": 30,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "chatty"
+    },
+    {
+      "host": "traffic-02-01",
+      "configured_subnet": "10.17.0.0/20",
+      "original_address": "10.17.1.198",
+      "observed_address": "10.17.1.198",
+      "path_to_upstream": [
+        "traffic-02-01",
+        "dist-0-a1",
+        "region-0-a",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 255,
+      "observed_ttl": 252,
+      "packets": 3,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-02-02",
+      "configured_subnet": "10.17.0.0/20",
+      "original_address": "10.17.1.64",
+      "observed_address": "10.17.1.64",
+      "path_to_upstream": [
+        "traffic-02-02",
+        "dist-0-a1",
+        "region-0-a",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 255,
+      "observed_ttl": 252,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-02-03",
+      "configured_subnet": "10.17.0.0/20",
+      "original_address": "10.17.7.185",
+      "observed_address": "10.17.7.185",
+      "path_to_upstream": [
+        "traffic-02-03",
+        "dist-0-a1",
+        "region-0-a",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 128,
+      "observed_ttl": 125,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-02-04",
+      "configured_subnet": "10.17.0.0/20",
+      "original_address": "10.17.7.163",
+      "observed_address": "10.17.7.163",
+      "path_to_upstream": [
+        "traffic-02-04",
+        "dist-0-a1",
+        "region-0-a",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 128,
+      "observed_ttl": 125,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-02-05",
+      "configured_subnet": "10.17.0.0/20",
+      "original_address": "10.17.8.117",
+      "observed_address": "10.17.8.117",
+      "path_to_upstream": [
+        "traffic-02-05",
+        "dist-0-a1",
+        "region-0-a",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 61,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-03-00",
+      "configured_subnet": "10.17.16.0/22",
+      "original_address": "10.17.19.191",
+      "observed_address": "10.17.19.191",
+      "path_to_upstream": [
+        "traffic-03-00",
+        "dist-0-a1",
+        "region-0-a",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 255,
+      "observed_ttl": 252,
+      "packets": 40,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "chatty"
+    },
+    {
+      "host": "traffic-03-01",
+      "configured_subnet": "10.17.16.0/22",
+      "original_address": "10.17.17.218",
+      "observed_address": "10.17.17.218",
+      "path_to_upstream": [
+        "traffic-03-01",
+        "dist-0-a1",
+        "region-0-a",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 61,
+      "packets": 4,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-03-02",
+      "configured_subnet": "10.17.16.0/22",
+      "original_address": "10.17.17.154",
+      "observed_address": "10.17.17.154",
+      "path_to_upstream": [
+        "traffic-03-02",
+        "dist-0-a1",
+        "region-0-a",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 61,
+      "packets": 4,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-03-03",
+      "configured_subnet": "10.17.16.0/22",
+      "original_address": "10.17.18.95",
+      "observed_address": "10.17.18.95",
+      "path_to_upstream": [
+        "traffic-03-03",
+        "dist-0-a1",
+        "region-0-a",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 61,
+      "packets": 3,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-03-04",
+      "configured_subnet": "10.17.16.0/22",
+      "original_address": "10.17.19.229",
+      "observed_address": "10.17.19.229",
+      "path_to_upstream": [
+        "traffic-03-04",
+        "dist-0-a1",
+        "region-0-a",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 61,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-03-05",
+      "configured_subnet": "10.17.16.0/22",
+      "original_address": "10.17.19.169",
+      "observed_address": "10.17.19.169",
+      "path_to_upstream": [
+        "traffic-03-05",
+        "dist-0-a1",
+        "region-0-a",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 255,
+      "observed_ttl": 252,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-04-00",
+      "configured_subnet": "10.17.64.0/24",
+      "original_address": "10.17.64.79",
+      "observed_address": "10.17.64.79",
+      "path_to_upstream": [
+        "traffic-04-00",
+        "access-0-a1x",
+        "dist-0-a1",
+        "region-0-a",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 255,
+      "observed_ttl": 251,
+      "packets": 38,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "chatty"
+    },
+    {
+      "host": "traffic-04-01",
+      "configured_subnet": "10.17.64.0/24",
+      "original_address": "10.17.64.68",
+      "observed_address": "10.17.64.68",
+      "path_to_upstream": [
+        "traffic-04-01",
+        "access-0-a1x",
+        "dist-0-a1",
+        "region-0-a",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 60,
+      "packets": 2,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-04-02",
+      "configured_subnet": "10.17.64.0/24",
+      "original_address": "10.17.64.70",
+      "observed_address": "10.17.64.70",
+      "path_to_upstream": [
+        "traffic-04-02",
+        "access-0-a1x",
+        "dist-0-a1",
+        "region-0-a",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 60,
+      "packets": 2,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-04-03",
+      "configured_subnet": "10.17.64.0/24",
+      "original_address": "10.17.64.160",
+      "observed_address": "10.17.64.160",
+      "path_to_upstream": [
+        "traffic-04-03",
+        "access-0-a1x",
+        "dist-0-a1",
+        "region-0-a",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 255,
+      "observed_ttl": 251,
+      "packets": 2,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-04-04",
+      "configured_subnet": "10.17.64.0/24",
+      "original_address": "10.17.64.91",
+      "observed_address": "10.17.64.91",
+      "path_to_upstream": [
+        "traffic-04-04",
+        "access-0-a1x",
+        "dist-0-a1",
+        "region-0-a",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 255,
+      "observed_ttl": 251,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-04-05",
+      "configured_subnet": "10.17.64.0/24",
+      "original_address": "10.17.64.43",
+      "observed_address": "10.17.64.43",
+      "path_to_upstream": [
+        "traffic-04-05",
+        "access-0-a1x",
+        "dist-0-a1",
+        "region-0-a",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 60,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-05-00",
+      "configured_subnet": "10.17.65.0/25",
+      "original_address": "10.17.65.104",
+      "observed_address": "10.17.65.104",
+      "path_to_upstream": [
+        "traffic-05-00",
+        "access-0-a1x",
+        "dist-0-a1",
+        "region-0-a",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 255,
+      "observed_ttl": 251,
+      "packets": 67,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "chatty"
+    },
+    {
+      "host": "traffic-05-01",
+      "configured_subnet": "10.17.65.0/25",
+      "original_address": "10.17.65.51",
+      "observed_address": "10.17.65.51",
+      "path_to_upstream": [
+        "traffic-05-01",
+        "access-0-a1x",
+        "dist-0-a1",
+        "region-0-a",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 255,
+      "observed_ttl": 251,
+      "packets": 4,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-05-02",
+      "configured_subnet": "10.17.65.0/25",
+      "original_address": "10.17.65.26",
+      "observed_address": "10.17.65.26",
+      "path_to_upstream": [
+        "traffic-05-02",
+        "access-0-a1x",
+        "dist-0-a1",
+        "region-0-a",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 255,
+      "observed_ttl": 251,
+      "packets": 1,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-05-03",
+      "configured_subnet": "10.17.65.0/25",
+      "original_address": "10.17.65.1",
+      "observed_address": "10.17.65.1",
+      "path_to_upstream": [
+        "traffic-05-03",
+        "access-0-a1x",
+        "dist-0-a1",
+        "region-0-a",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 128,
+      "observed_ttl": 124,
+      "packets": 4,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-05-04",
+      "configured_subnet": "10.17.65.0/25",
+      "original_address": "10.17.65.17",
+      "observed_address": "10.17.65.17",
+      "path_to_upstream": [
+        "traffic-05-04",
+        "access-0-a1x",
+        "dist-0-a1",
+        "region-0-a",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 128,
+      "observed_ttl": 124,
+      "packets": 2,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-05-05",
+      "configured_subnet": "10.17.65.0/25",
+      "original_address": "10.17.65.116",
+      "observed_address": "10.17.65.116",
+      "path_to_upstream": [
+        "traffic-05-05",
+        "access-0-a1x",
+        "dist-0-a1",
+        "region-0-a",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 128,
+      "observed_ttl": 124,
+      "packets": 3,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-05-06",
+      "configured_subnet": "10.17.65.0/25",
+      "original_address": "10.17.65.56",
+      "observed_address": "10.17.65.56",
+      "path_to_upstream": [
+        "traffic-05-06",
+        "access-0-a1x",
+        "dist-0-a1",
+        "region-0-a",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 255,
+      "observed_ttl": 251,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-05-07",
+      "configured_subnet": "10.17.65.0/25",
+      "original_address": "10.17.65.3",
+      "observed_address": "10.17.65.3",
+      "path_to_upstream": [
+        "traffic-05-07",
+        "access-0-a1x",
+        "dist-0-a1",
+        "region-0-a",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 128,
+      "observed_ttl": 124,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-06-00",
+      "configured_subnet": "10.17.66.0/26",
+      "original_address": "10.17.66.20",
+      "observed_address": "10.17.66.20",
+      "path_to_upstream": [
+        "traffic-06-00",
+        "access-0-a1x",
+        "dist-0-a1",
+        "region-0-a",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 60,
+      "packets": 44,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "chatty"
+    },
+    {
+      "host": "traffic-06-01",
+      "configured_subnet": "10.17.66.0/26",
+      "original_address": "10.17.66.59",
+      "observed_address": "10.17.66.59",
+      "path_to_upstream": [
+        "traffic-06-01",
+        "access-0-a1x",
+        "dist-0-a1",
+        "region-0-a",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 60,
+      "packets": 4,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-06-02",
+      "configured_subnet": "10.17.66.0/26",
+      "original_address": "10.17.66.10",
+      "observed_address": "10.17.66.10",
+      "path_to_upstream": [
+        "traffic-06-02",
+        "access-0-a1x",
+        "dist-0-a1",
+        "region-0-a",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 128,
+      "observed_ttl": 124,
+      "packets": 1,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-06-03",
+      "configured_subnet": "10.17.66.0/26",
+      "original_address": "10.17.66.21",
+      "observed_address": "10.17.66.21",
+      "path_to_upstream": [
+        "traffic-06-03",
+        "access-0-a1x",
+        "dist-0-a1",
+        "region-0-a",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 128,
+      "observed_ttl": 124,
+      "packets": 2,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-06-04",
+      "configured_subnet": "10.17.66.0/26",
+      "original_address": "10.17.66.17",
+      "observed_address": "10.17.66.17",
+      "path_to_upstream": [
+        "traffic-06-04",
+        "access-0-a1x",
+        "dist-0-a1",
+        "region-0-a",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 128,
+      "observed_ttl": 124,
+      "packets": 4,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-06-05",
+      "configured_subnet": "10.17.66.0/26",
+      "original_address": "10.17.66.31",
+      "observed_address": "10.17.66.31",
+      "path_to_upstream": [
+        "traffic-06-05",
+        "access-0-a1x",
+        "dist-0-a1",
+        "region-0-a",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 128,
+      "observed_ttl": 124,
+      "packets": 4,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-06-06",
+      "configured_subnet": "10.17.66.0/26",
+      "original_address": "10.17.66.28",
+      "observed_address": "10.17.66.28",
+      "path_to_upstream": [
+        "traffic-06-06",
+        "access-0-a1x",
+        "dist-0-a1",
+        "region-0-a",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 60,
+      "packets": 1,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-06-07",
+      "configured_subnet": "10.17.66.0/26",
+      "original_address": "10.17.66.62",
+      "observed_address": "10.17.66.62",
+      "path_to_upstream": [
+        "traffic-06-07",
+        "access-0-a1x",
+        "dist-0-a1",
+        "region-0-a",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 60,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-06-08",
+      "configured_subnet": "10.17.66.0/26",
+      "original_address": "10.17.66.51",
+      "observed_address": "10.17.66.51",
+      "path_to_upstream": [
+        "traffic-06-08",
+        "access-0-a1x",
+        "dist-0-a1",
+        "region-0-a",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 60,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-06-09",
+      "configured_subnet": "10.17.66.0/26",
+      "original_address": "10.17.66.56",
+      "observed_address": "10.17.66.56",
+      "path_to_upstream": [
+        "traffic-06-09",
+        "access-0-a1x",
+        "dist-0-a1",
+        "region-0-a",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 60,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-07-00",
+      "configured_subnet": "10.17.67.0/24",
+      "original_address": "10.17.67.110",
+      "observed_address": "10.17.67.110",
+      "path_to_upstream": [
+        "traffic-07-00",
+        "access-0-a1x",
+        "dist-0-a1",
+        "region-0-a",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 60,
+      "packets": 84,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "chatty"
+    },
+    {
+      "host": "traffic-07-01",
+      "configured_subnet": "10.17.67.0/24",
+      "original_address": "10.17.67.179",
+      "observed_address": "10.17.67.179",
+      "path_to_upstream": [
+        "traffic-07-01",
+        "access-0-a1x",
+        "dist-0-a1",
+        "region-0-a",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 255,
+      "observed_ttl": 251,
+      "packets": 2,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-07-02",
+      "configured_subnet": "10.17.67.0/24",
+      "original_address": "10.17.67.13",
+      "observed_address": "10.17.67.13",
+      "path_to_upstream": [
+        "traffic-07-02",
+        "access-0-a1x",
+        "dist-0-a1",
+        "region-0-a",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 255,
+      "observed_ttl": 251,
+      "packets": 1,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-08-00",
+      "configured_subnet": "10.17.128.0/24",
+      "original_address": "10.17.128.244",
+      "observed_address": "10.17.128.244",
+      "path_to_upstream": [
+        "traffic-08-00",
+        "access-0-a1y",
+        "dist-0-a1",
+        "region-0-a",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 60,
+      "packets": 67,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "chatty"
+    },
+    {
+      "host": "traffic-08-01",
+      "configured_subnet": "10.17.128.0/24",
+      "original_address": "10.17.128.180",
+      "observed_address": "10.17.128.180",
+      "path_to_upstream": [
+        "traffic-08-01",
+        "access-0-a1y",
+        "dist-0-a1",
+        "region-0-a",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 60,
+      "packets": 1,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-08-02",
+      "configured_subnet": "10.17.128.0/24",
+      "original_address": "10.17.128.179",
+      "observed_address": "10.17.128.179",
+      "path_to_upstream": [
+        "traffic-08-02",
+        "access-0-a1y",
+        "dist-0-a1",
+        "region-0-a",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 255,
+      "observed_ttl": 251,
+      "packets": 3,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-08-03",
+      "configured_subnet": "10.17.128.0/24",
+      "original_address": "10.17.128.84",
+      "observed_address": "10.17.128.84",
+      "path_to_upstream": [
+        "traffic-08-03",
+        "access-0-a1y",
+        "dist-0-a1",
+        "region-0-a",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 128,
+      "observed_ttl": 124,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-09-00",
+      "configured_subnet": "10.17.136.0/26",
+      "original_address": "10.17.136.62",
+      "observed_address": "10.17.136.62",
+      "path_to_upstream": [
+        "traffic-09-00",
+        "leaf-0-a1y1",
+        "access-0-a1y",
+        "dist-0-a1",
+        "region-0-a",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 255,
+      "observed_ttl": 250,
+      "packets": 36,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "chatty"
+    },
+    {
+      "host": "traffic-09-01",
+      "configured_subnet": "10.17.136.0/26",
+      "original_address": "10.17.136.24",
+      "observed_address": "10.17.136.24",
+      "path_to_upstream": [
+        "traffic-09-01",
+        "leaf-0-a1y1",
+        "access-0-a1y",
+        "dist-0-a1",
+        "region-0-a",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 59,
+      "packets": 2,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-09-02",
+      "configured_subnet": "10.17.136.0/26",
+      "original_address": "10.17.136.6",
+      "observed_address": "10.17.136.6",
+      "path_to_upstream": [
+        "traffic-09-02",
+        "leaf-0-a1y1",
+        "access-0-a1y",
+        "dist-0-a1",
+        "region-0-a",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 255,
+      "observed_ttl": 250,
+      "packets": 1,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-09-03",
+      "configured_subnet": "10.17.136.0/26",
+      "original_address": "10.17.136.21",
+      "observed_address": "10.17.136.21",
+      "path_to_upstream": [
+        "traffic-09-03",
+        "leaf-0-a1y1",
+        "access-0-a1y",
+        "dist-0-a1",
+        "region-0-a",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 255,
+      "observed_ttl": 250,
+      "packets": 2,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-10-00",
+      "configured_subnet": "10.17.136.64/26",
+      "original_address": "10.17.136.100",
+      "observed_address": "10.17.136.100",
+      "path_to_upstream": [
+        "traffic-10-00",
+        "leaf-0-a1y1",
+        "access-0-a1y",
+        "dist-0-a1",
+        "region-0-a",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 59,
+      "packets": 95,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "chatty"
+    },
+    {
+      "host": "traffic-10-01",
+      "configured_subnet": "10.17.136.64/26",
+      "original_address": "10.17.136.98",
+      "observed_address": "10.17.136.98",
+      "path_to_upstream": [
+        "traffic-10-01",
+        "leaf-0-a1y1",
+        "access-0-a1y",
+        "dist-0-a1",
+        "region-0-a",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 59,
+      "packets": 2,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-10-02",
+      "configured_subnet": "10.17.136.64/26",
+      "original_address": "10.17.136.125",
+      "observed_address": "10.17.136.125",
+      "path_to_upstream": [
+        "traffic-10-02",
+        "leaf-0-a1y1",
+        "access-0-a1y",
+        "dist-0-a1",
+        "region-0-a",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 59,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-11-00",
+      "configured_subnet": "10.18.0.0/24",
+      "original_address": "10.18.0.254",
+      "observed_address": "10.18.0.254",
+      "path_to_upstream": [
+        "traffic-11-00",
+        "dist-0-a2",
+        "region-0-a",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 255,
+      "observed_ttl": 252,
+      "packets": 2,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-11-01",
+      "configured_subnet": "10.18.0.0/24",
+      "original_address": "10.18.0.85",
+      "observed_address": "10.18.0.85",
+      "path_to_upstream": [
+        "traffic-11-01",
+        "dist-0-a2",
+        "region-0-a",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 128,
+      "observed_ttl": 125,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-11-02",
+      "configured_subnet": "10.18.0.0/24",
+      "original_address": "10.18.0.146",
+      "observed_address": "10.18.0.146",
+      "path_to_upstream": [
+        "traffic-11-02",
+        "dist-0-a2",
+        "region-0-a",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 255,
+      "observed_ttl": 252,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-11-03",
+      "configured_subnet": "10.18.0.0/24",
+      "original_address": "10.18.0.173",
+      "observed_address": "10.18.0.173",
+      "path_to_upstream": [
+        "traffic-11-03",
+        "dist-0-a2",
+        "region-0-a",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 128,
+      "observed_ttl": 125,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-11-04",
+      "configured_subnet": "10.18.0.0/24",
+      "original_address": "10.18.0.33",
+      "observed_address": "10.18.0.33",
+      "path_to_upstream": [
+        "traffic-11-04",
+        "dist-0-a2",
+        "region-0-a",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 255,
+      "observed_ttl": 252,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-11-05",
+      "configured_subnet": "10.18.0.0/24",
+      "original_address": "10.18.0.130",
+      "observed_address": "10.18.0.130",
+      "path_to_upstream": [
+        "traffic-11-05",
+        "dist-0-a2",
+        "region-0-a",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 255,
+      "observed_ttl": 252,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-12-00",
+      "configured_subnet": "10.32.0.0/20",
+      "original_address": "10.32.9.92",
+      "observed_address": "10.32.9.92",
+      "path_to_upstream": [
+        "traffic-12-00",
+        "region-0-b",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 62,
+      "packets": 4,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-12-01",
+      "configured_subnet": "10.32.0.0/20",
+      "original_address": "10.32.6.240",
+      "observed_address": "10.32.6.240",
+      "path_to_upstream": [
+        "traffic-12-01",
+        "region-0-b",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 255,
+      "observed_ttl": 253,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-12-02",
+      "configured_subnet": "10.32.0.0/20",
+      "original_address": "10.32.0.237",
+      "observed_address": "10.32.0.237",
+      "path_to_upstream": [
+        "traffic-12-02",
+        "region-0-b",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 255,
+      "observed_ttl": 253,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-12-03",
+      "configured_subnet": "10.32.0.0/20",
+      "original_address": "10.32.11.108",
+      "observed_address": "10.32.11.108",
+      "path_to_upstream": [
+        "traffic-12-03",
+        "region-0-b",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 255,
+      "observed_ttl": 253,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-13-00",
+      "configured_subnet": "10.33.0.0/24",
+      "original_address": "10.33.0.131",
+      "observed_address": "10.33.0.131",
+      "path_to_upstream": [
+        "traffic-13-00",
+        "dist-0-b1",
+        "region-0-b",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 128,
+      "observed_ttl": 125,
+      "packets": 59,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "chatty"
+    },
+    {
+      "host": "traffic-13-01",
+      "configured_subnet": "10.33.0.0/24",
+      "original_address": "10.33.0.22",
+      "observed_address": "10.33.0.22",
+      "path_to_upstream": [
+        "traffic-13-01",
+        "dist-0-b1",
+        "region-0-b",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 128,
+      "observed_ttl": 125,
+      "packets": 2,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-13-02",
+      "configured_subnet": "10.33.0.0/24",
+      "original_address": "10.33.0.103",
+      "observed_address": "10.33.0.103",
+      "path_to_upstream": [
+        "traffic-13-02",
+        "dist-0-b1",
+        "region-0-b",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 255,
+      "observed_ttl": 252,
+      "packets": 1,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-13-03",
+      "configured_subnet": "10.33.0.0/24",
+      "original_address": "10.33.0.29",
+      "observed_address": "10.33.0.29",
+      "path_to_upstream": [
+        "traffic-13-03",
+        "dist-0-b1",
+        "region-0-b",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 255,
+      "observed_ttl": 252,
+      "packets": 1,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-13-04",
+      "configured_subnet": "10.33.0.0/24",
+      "original_address": "10.33.0.155",
+      "observed_address": "10.33.0.155",
+      "path_to_upstream": [
+        "traffic-13-04",
+        "dist-0-b1",
+        "region-0-b",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 255,
+      "observed_ttl": 252,
+      "packets": 1,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-13-05",
+      "configured_subnet": "10.33.0.0/24",
+      "original_address": "10.33.0.72",
+      "observed_address": "10.33.0.72",
+      "path_to_upstream": [
+        "traffic-13-05",
+        "dist-0-b1",
+        "region-0-b",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 128,
+      "observed_ttl": 125,
+      "packets": 1,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-14-00",
+      "configured_subnet": "10.33.1.0/24",
+      "original_address": "10.33.1.83",
+      "observed_address": "10.33.1.83",
+      "path_to_upstream": [
+        "traffic-14-00",
+        "dist-0-b1",
+        "region-0-b",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 61,
+      "packets": 76,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "chatty"
+    },
+    {
+      "host": "traffic-14-01",
+      "configured_subnet": "10.33.1.0/24",
+      "original_address": "10.33.1.153",
+      "observed_address": "10.33.1.153",
+      "path_to_upstream": [
+        "traffic-14-01",
+        "dist-0-b1",
+        "region-0-b",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 61,
+      "packets": 3,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-14-02",
+      "configured_subnet": "10.33.1.0/24",
+      "original_address": "10.33.1.171",
+      "observed_address": "10.33.1.171",
+      "path_to_upstream": [
+        "traffic-14-02",
+        "dist-0-b1",
+        "region-0-b",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 128,
+      "observed_ttl": 125,
+      "packets": 4,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-14-03",
+      "configured_subnet": "10.33.1.0/24",
+      "original_address": "10.33.1.228",
+      "observed_address": "10.33.1.228",
+      "path_to_upstream": [
+        "traffic-14-03",
+        "dist-0-b1",
+        "region-0-b",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 255,
+      "observed_ttl": 252,
+      "packets": 1,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-14-04",
+      "configured_subnet": "10.33.1.0/24",
+      "original_address": "10.33.1.232",
+      "observed_address": "10.33.1.232",
+      "path_to_upstream": [
+        "traffic-14-04",
+        "dist-0-b1",
+        "region-0-b",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 61,
+      "packets": 3,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-14-05",
+      "configured_subnet": "10.33.1.0/24",
+      "original_address": "10.33.1.51",
+      "observed_address": "10.33.1.51",
+      "path_to_upstream": [
+        "traffic-14-05",
+        "dist-0-b1",
+        "region-0-b",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 128,
+      "observed_ttl": 125,
+      "packets": 1,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-14-06",
+      "configured_subnet": "10.33.1.0/24",
+      "original_address": "10.33.1.230",
+      "observed_address": "10.33.1.230",
+      "path_to_upstream": [
+        "traffic-14-06",
+        "dist-0-b1",
+        "region-0-b",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 255,
+      "observed_ttl": 252,
+      "packets": 1,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-15-00",
+      "configured_subnet": "10.34.0.0/22",
+      "original_address": "10.34.2.215",
+      "observed_address": "10.34.2.215",
+      "path_to_upstream": [
+        "traffic-15-00",
+        "dist-0-b2",
+        "region-0-b",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 255,
+      "observed_ttl": 252,
+      "packets": 88,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "chatty"
+    },
+    {
+      "host": "traffic-15-01",
+      "configured_subnet": "10.34.0.0/22",
+      "original_address": "10.34.2.216",
+      "observed_address": "10.34.2.216",
+      "path_to_upstream": [
+        "traffic-15-01",
+        "dist-0-b2",
+        "region-0-b",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 255,
+      "observed_ttl": 252,
+      "packets": 4,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-15-02",
+      "configured_subnet": "10.34.0.0/22",
+      "original_address": "10.34.0.205",
+      "observed_address": "10.34.0.205",
+      "path_to_upstream": [
+        "traffic-15-02",
+        "dist-0-b2",
+        "region-0-b",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 255,
+      "observed_ttl": 252,
+      "packets": 3,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-15-03",
+      "configured_subnet": "10.34.0.0/22",
+      "original_address": "10.34.1.232",
+      "observed_address": "10.34.1.232",
+      "path_to_upstream": [
+        "traffic-15-03",
+        "dist-0-b2",
+        "region-0-b",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 255,
+      "observed_ttl": 252,
+      "packets": 1,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-15-04",
+      "configured_subnet": "10.34.0.0/22",
+      "original_address": "10.34.2.0",
+      "observed_address": "10.34.2.0",
+      "path_to_upstream": [
+        "traffic-15-04",
+        "dist-0-b2",
+        "region-0-b",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 128,
+      "observed_ttl": 125,
+      "packets": 2,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-15-05",
+      "configured_subnet": "10.34.0.0/22",
+      "original_address": "10.34.0.245",
+      "observed_address": "10.34.0.245",
+      "path_to_upstream": [
+        "traffic-15-05",
+        "dist-0-b2",
+        "region-0-b",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 255,
+      "observed_ttl": 252,
+      "packets": 1,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-15-06",
+      "configured_subnet": "10.34.0.0/22",
+      "original_address": "10.34.0.196",
+      "observed_address": "10.34.0.196",
+      "path_to_upstream": [
+        "traffic-15-06",
+        "dist-0-b2",
+        "region-0-b",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 61,
+      "packets": 3,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-15-07",
+      "configured_subnet": "10.34.0.0/22",
+      "original_address": "10.34.2.85",
+      "observed_address": "10.34.2.85",
+      "path_to_upstream": [
+        "traffic-15-07",
+        "dist-0-b2",
+        "region-0-b",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 255,
+      "observed_ttl": 252,
+      "packets": 2,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-15-08",
+      "configured_subnet": "10.34.0.0/22",
+      "original_address": "10.34.1.161",
+      "observed_address": "10.34.1.161",
+      "path_to_upstream": [
+        "traffic-15-08",
+        "dist-0-b2",
+        "region-0-b",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 255,
+      "observed_ttl": 252,
+      "packets": 4,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-15-09",
+      "configured_subnet": "10.34.0.0/22",
+      "original_address": "10.34.0.169",
+      "observed_address": "10.34.0.169",
+      "path_to_upstream": [
+        "traffic-15-09",
+        "dist-0-b2",
+        "region-0-b",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 128,
+      "observed_ttl": 125,
+      "packets": 1,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-15-10",
+      "configured_subnet": "10.34.0.0/22",
+      "original_address": "10.34.2.27",
+      "observed_address": "10.34.2.27",
+      "path_to_upstream": [
+        "traffic-15-10",
+        "dist-0-b2",
+        "region-0-b",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 128,
+      "observed_ttl": 125,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-15-11",
+      "configured_subnet": "10.34.0.0/22",
+      "original_address": "10.34.2.10",
+      "observed_address": "10.34.2.10",
+      "path_to_upstream": [
+        "traffic-15-11",
+        "dist-0-b2",
+        "region-0-b",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 128,
+      "observed_ttl": 125,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-16-00",
+      "configured_subnet": "10.34.32.0/24",
+      "original_address": "10.34.32.169",
+      "observed_address": "10.34.32.169",
+      "path_to_upstream": [
+        "traffic-16-00",
+        "access-0-b2x",
+        "dist-0-b2",
+        "region-0-b",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 60,
+      "packets": 66,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "chatty"
+    },
+    {
+      "host": "traffic-16-01",
+      "configured_subnet": "10.34.32.0/24",
+      "original_address": "10.34.32.168",
+      "observed_address": "10.34.32.168",
+      "path_to_upstream": [
+        "traffic-16-01",
+        "access-0-b2x",
+        "dist-0-b2",
+        "region-0-b",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 255,
+      "observed_ttl": 251,
+      "packets": 1,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-16-02",
+      "configured_subnet": "10.34.32.0/24",
+      "original_address": "10.34.32.138",
+      "observed_address": "10.34.32.138",
+      "path_to_upstream": [
+        "traffic-16-02",
+        "access-0-b2x",
+        "dist-0-b2",
+        "region-0-b",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 255,
+      "observed_ttl": 251,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-16-03",
+      "configured_subnet": "10.34.32.0/24",
+      "original_address": "10.34.32.199",
+      "observed_address": "10.34.32.199",
+      "path_to_upstream": [
+        "traffic-16-03",
+        "access-0-b2x",
+        "dist-0-b2",
+        "region-0-b",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 60,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-16-04",
+      "configured_subnet": "10.34.32.0/24",
+      "original_address": "10.34.32.155",
+      "observed_address": "10.34.32.155",
+      "path_to_upstream": [
+        "traffic-16-04",
+        "access-0-b2x",
+        "dist-0-b2",
+        "region-0-b",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 255,
+      "observed_ttl": 251,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-16-05",
+      "configured_subnet": "10.34.32.0/24",
+      "original_address": "10.34.32.252",
+      "observed_address": "10.34.32.252",
+      "path_to_upstream": [
+        "traffic-16-05",
+        "access-0-b2x",
+        "dist-0-b2",
+        "region-0-b",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 255,
+      "observed_ttl": 251,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-17-00",
+      "configured_subnet": "10.34.33.0/24",
+      "original_address": "10.34.33.102",
+      "observed_address": "10.34.33.102",
+      "path_to_upstream": [
+        "traffic-17-00",
+        "access-0-b2x",
+        "dist-0-b2",
+        "region-0-b",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 128,
+      "observed_ttl": 124,
+      "packets": 87,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "chatty"
+    },
+    {
+      "host": "traffic-17-01",
+      "configured_subnet": "10.34.33.0/24",
+      "original_address": "10.34.33.218",
+      "observed_address": "10.34.33.218",
+      "path_to_upstream": [
+        "traffic-17-01",
+        "access-0-b2x",
+        "dist-0-b2",
+        "region-0-b",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 60,
+      "packets": 4,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-17-02",
+      "configured_subnet": "10.34.33.0/24",
+      "original_address": "10.34.33.153",
+      "observed_address": "10.34.33.153",
+      "path_to_upstream": [
+        "traffic-17-02",
+        "access-0-b2x",
+        "dist-0-b2",
+        "region-0-b",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 128,
+      "observed_ttl": 124,
+      "packets": 2,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-17-03",
+      "configured_subnet": "10.34.33.0/24",
+      "original_address": "10.34.33.167",
+      "observed_address": "10.34.33.167",
+      "path_to_upstream": [
+        "traffic-17-03",
+        "access-0-b2x",
+        "dist-0-b2",
+        "region-0-b",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 255,
+      "observed_ttl": 251,
+      "packets": 1,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-17-04",
+      "configured_subnet": "10.34.33.0/24",
+      "original_address": "10.34.33.154",
+      "observed_address": "10.34.33.154",
+      "path_to_upstream": [
+        "traffic-17-04",
+        "access-0-b2x",
+        "dist-0-b2",
+        "region-0-b",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 60,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-17-05",
+      "configured_subnet": "10.34.33.0/24",
+      "original_address": "10.34.33.195",
+      "observed_address": "10.34.33.195",
+      "path_to_upstream": [
+        "traffic-17-05",
+        "access-0-b2x",
+        "dist-0-b2",
+        "region-0-b",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 255,
+      "observed_ttl": 251,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-17-06",
+      "configured_subnet": "10.34.33.0/24",
+      "original_address": "10.34.33.12",
+      "observed_address": "10.34.33.12",
+      "path_to_upstream": [
+        "traffic-17-06",
+        "access-0-b2x",
+        "dist-0-b2",
+        "region-0-b",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 128,
+      "observed_ttl": 124,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-17-07",
+      "configured_subnet": "10.34.33.0/24",
+      "original_address": "10.34.33.19",
+      "observed_address": "10.34.33.19",
+      "path_to_upstream": [
+        "traffic-17-07",
+        "access-0-b2x",
+        "dist-0-b2",
+        "region-0-b",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 255,
+      "observed_ttl": 251,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-18-00",
+      "configured_subnet": "10.35.0.0/24",
+      "original_address": "10.35.0.65",
+      "observed_address": "10.35.0.65",
+      "path_to_upstream": [
+        "traffic-18-00",
+        "dist-0-b3",
+        "region-0-b",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 128,
+      "observed_ttl": 125,
+      "packets": 49,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "chatty"
+    },
+    {
+      "host": "traffic-18-01",
+      "configured_subnet": "10.35.0.0/24",
+      "original_address": "10.35.0.79",
+      "observed_address": "10.35.0.79",
+      "path_to_upstream": [
+        "traffic-18-01",
+        "dist-0-b3",
+        "region-0-b",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 128,
+      "observed_ttl": 125,
+      "packets": 1,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-18-02",
+      "configured_subnet": "10.35.0.0/24",
+      "original_address": "10.35.0.244",
+      "observed_address": "10.35.0.244",
+      "path_to_upstream": [
+        "traffic-18-02",
+        "dist-0-b3",
+        "region-0-b",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 128,
+      "observed_ttl": 125,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-18-03",
+      "configured_subnet": "10.35.0.0/24",
+      "original_address": "10.35.0.66",
+      "observed_address": "10.35.0.66",
+      "path_to_upstream": [
+        "traffic-18-03",
+        "dist-0-b3",
+        "region-0-b",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 61,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-18-04",
+      "configured_subnet": "10.35.0.0/24",
+      "original_address": "10.35.0.138",
+      "observed_address": "10.35.0.138",
+      "path_to_upstream": [
+        "traffic-18-04",
+        "dist-0-b3",
+        "region-0-b",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 61,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-18-05",
+      "configured_subnet": "10.35.0.0/24",
+      "original_address": "10.35.0.233",
+      "observed_address": "10.35.0.233",
+      "path_to_upstream": [
+        "traffic-18-05",
+        "dist-0-b3",
+        "region-0-b",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 61,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-18-06",
+      "configured_subnet": "10.35.0.0/24",
+      "original_address": "10.35.0.18",
+      "observed_address": "10.35.0.18",
+      "path_to_upstream": [
+        "traffic-18-06",
+        "dist-0-b3",
+        "region-0-b",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 128,
+      "observed_ttl": 125,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-18-07",
+      "configured_subnet": "10.35.0.0/24",
+      "original_address": "10.35.0.171",
+      "observed_address": "10.35.0.171",
+      "path_to_upstream": [
+        "traffic-18-07",
+        "dist-0-b3",
+        "region-0-b",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 61,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-18-08",
+      "configured_subnet": "10.35.0.0/24",
+      "original_address": "10.35.0.120",
+      "observed_address": "10.35.0.120",
+      "path_to_upstream": [
+        "traffic-18-08",
+        "dist-0-b3",
+        "region-0-b",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 128,
+      "observed_ttl": 125,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-18-09",
+      "configured_subnet": "10.35.0.0/24",
+      "original_address": "10.35.0.38",
+      "observed_address": "10.35.0.38",
+      "path_to_upstream": [
+        "traffic-18-09",
+        "dist-0-b3",
+        "region-0-b",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 255,
+      "observed_ttl": 252,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-18-10",
+      "configured_subnet": "10.35.0.0/24",
+      "original_address": "10.35.0.32",
+      "observed_address": "10.35.0.32",
+      "path_to_upstream": [
+        "traffic-18-10",
+        "dist-0-b3",
+        "region-0-b",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 255,
+      "observed_ttl": 252,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-19-00",
+      "configured_subnet": "10.35.64.0/24",
+      "original_address": "10.35.64.108",
+      "observed_address": "10.35.64.108",
+      "path_to_upstream": [
+        "traffic-19-00",
+        "access-0-b3x",
+        "dist-0-b3",
+        "region-0-b",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 255,
+      "observed_ttl": 251,
+      "packets": 71,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "chatty"
+    },
+    {
+      "host": "traffic-19-01",
+      "configured_subnet": "10.35.64.0/24",
+      "original_address": "10.35.64.98",
+      "observed_address": "10.35.64.98",
+      "path_to_upstream": [
+        "traffic-19-01",
+        "access-0-b3x",
+        "dist-0-b3",
+        "region-0-b",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 255,
+      "observed_ttl": 251,
+      "packets": 4,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-19-02",
+      "configured_subnet": "10.35.64.0/24",
+      "original_address": "10.35.64.232",
+      "observed_address": "10.35.64.232",
+      "path_to_upstream": [
+        "traffic-19-02",
+        "access-0-b3x",
+        "dist-0-b3",
+        "region-0-b",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 60,
+      "packets": 4,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-19-03",
+      "configured_subnet": "10.35.64.0/24",
+      "original_address": "10.35.64.71",
+      "observed_address": "10.35.64.71",
+      "path_to_upstream": [
+        "traffic-19-03",
+        "access-0-b3x",
+        "dist-0-b3",
+        "region-0-b",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 255,
+      "observed_ttl": 251,
+      "packets": 2,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-20-00",
+      "configured_subnet": "10.35.65.0/24",
+      "original_address": "10.35.65.91",
+      "observed_address": "10.35.65.91",
+      "path_to_upstream": [
+        "traffic-20-00",
+        "access-0-b3x",
+        "dist-0-b3",
+        "region-0-b",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 128,
+      "observed_ttl": 124,
+      "packets": 86,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "chatty"
+    },
+    {
+      "host": "traffic-20-01",
+      "configured_subnet": "10.35.65.0/24",
+      "original_address": "10.35.65.56",
+      "observed_address": "10.35.65.56",
+      "path_to_upstream": [
+        "traffic-20-01",
+        "access-0-b3x",
+        "dist-0-b3",
+        "region-0-b",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 128,
+      "observed_ttl": 124,
+      "packets": 2,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-20-02",
+      "configured_subnet": "10.35.65.0/24",
+      "original_address": "10.35.65.236",
+      "observed_address": "10.35.65.236",
+      "path_to_upstream": [
+        "traffic-20-02",
+        "access-0-b3x",
+        "dist-0-b3",
+        "region-0-b",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 60,
+      "packets": 3,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-20-03",
+      "configured_subnet": "10.35.65.0/24",
+      "original_address": "10.35.65.96",
+      "observed_address": "10.35.65.96",
+      "path_to_upstream": [
+        "traffic-20-03",
+        "access-0-b3x",
+        "dist-0-b3",
+        "region-0-b",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 255,
+      "observed_ttl": 251,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-20-04",
+      "configured_subnet": "10.35.65.0/24",
+      "original_address": "10.35.65.182",
+      "observed_address": "10.35.65.182",
+      "path_to_upstream": [
+        "traffic-20-04",
+        "access-0-b3x",
+        "dist-0-b3",
+        "region-0-b",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 60,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-21-00",
+      "configured_subnet": "10.35.66.0/24",
+      "original_address": "10.35.66.252",
+      "observed_address": "10.35.66.252",
+      "path_to_upstream": [
+        "traffic-21-00",
+        "access-0-b3x",
+        "dist-0-b3",
+        "region-0-b",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 60,
+      "packets": 43,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "chatty"
+    },
+    {
+      "host": "traffic-21-01",
+      "configured_subnet": "10.35.66.0/24",
+      "original_address": "10.35.66.212",
+      "observed_address": "10.35.66.212",
+      "path_to_upstream": [
+        "traffic-21-01",
+        "access-0-b3x",
+        "dist-0-b3",
+        "region-0-b",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 60,
+      "packets": 1,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-21-02",
+      "configured_subnet": "10.35.66.0/24",
+      "original_address": "10.35.66.40",
+      "observed_address": "10.35.66.40",
+      "path_to_upstream": [
+        "traffic-21-02",
+        "access-0-b3x",
+        "dist-0-b3",
+        "region-0-b",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 60,
+      "packets": 4,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-21-03",
+      "configured_subnet": "10.35.66.0/24",
+      "original_address": "10.35.66.247",
+      "observed_address": "10.35.66.247",
+      "path_to_upstream": [
+        "traffic-21-03",
+        "access-0-b3x",
+        "dist-0-b3",
+        "region-0-b",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 60,
+      "packets": 3,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-21-04",
+      "configured_subnet": "10.35.66.0/24",
+      "original_address": "10.35.66.113",
+      "observed_address": "10.35.66.113",
+      "path_to_upstream": [
+        "traffic-21-04",
+        "access-0-b3x",
+        "dist-0-b3",
+        "region-0-b",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 128,
+      "observed_ttl": 124,
+      "packets": 1,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-21-05",
+      "configured_subnet": "10.35.66.0/24",
+      "original_address": "10.35.66.51",
+      "observed_address": "10.35.66.51",
+      "path_to_upstream": [
+        "traffic-21-05",
+        "access-0-b3x",
+        "dist-0-b3",
+        "region-0-b",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 128,
+      "observed_ttl": 124,
+      "packets": 3,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-21-06",
+      "configured_subnet": "10.35.66.0/24",
+      "original_address": "10.35.66.211",
+      "observed_address": "10.35.66.211",
+      "path_to_upstream": [
+        "traffic-21-06",
+        "access-0-b3x",
+        "dist-0-b3",
+        "region-0-b",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 255,
+      "observed_ttl": 251,
+      "packets": 1,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-22-00",
+      "configured_subnet": "10.48.0.0/16",
+      "original_address": "10.48.244.139",
+      "observed_address": "10.48.244.139",
+      "path_to_upstream": [
+        "traffic-22-00",
+        "region-0-c",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 62,
+      "packets": 45,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "chatty"
+    },
+    {
+      "host": "traffic-22-01",
+      "configured_subnet": "10.48.0.0/16",
+      "original_address": "10.48.241.86",
+      "observed_address": "10.48.241.86",
+      "path_to_upstream": [
+        "traffic-22-01",
+        "region-0-c",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 128,
+      "observed_ttl": 126,
+      "packets": 1,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-22-02",
+      "configured_subnet": "10.48.0.0/16",
+      "original_address": "10.48.153.229",
+      "observed_address": "10.48.153.229",
+      "path_to_upstream": [
+        "traffic-22-02",
+        "region-0-c",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 62,
+      "packets": 3,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-22-03",
+      "configured_subnet": "10.48.0.0/16",
+      "original_address": "10.48.30.253",
+      "observed_address": "10.48.30.253",
+      "path_to_upstream": [
+        "traffic-22-03",
+        "region-0-c",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 255,
+      "observed_ttl": 253,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-22-04",
+      "configured_subnet": "10.48.0.0/16",
+      "original_address": "10.48.137.211",
+      "observed_address": "10.48.137.211",
+      "path_to_upstream": [
+        "traffic-22-04",
+        "region-0-c",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 128,
+      "observed_ttl": 126,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-22-05",
+      "configured_subnet": "10.48.0.0/16",
+      "original_address": "10.48.172.165",
+      "observed_address": "10.48.172.165",
+      "path_to_upstream": [
+        "traffic-22-05",
+        "region-0-c",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 128,
+      "observed_ttl": 126,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-22-06",
+      "configured_subnet": "10.48.0.0/16",
+      "original_address": "10.48.163.104",
+      "observed_address": "10.48.163.104",
+      "path_to_upstream": [
+        "traffic-22-06",
+        "region-0-c",
+        "top-0",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 62,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:02",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-23-00",
+      "configured_subnet": "11.0.0.0/24",
+      "original_address": "11.0.0.112",
+      "observed_address": "11.0.0.112",
+      "path_to_upstream": [
+        "traffic-23-00",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 63,
+      "packets": 71,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "chatty"
+    },
+    {
+      "host": "traffic-23-01",
+      "configured_subnet": "11.0.0.0/24",
+      "original_address": "11.0.0.155",
+      "observed_address": "11.0.0.155",
+      "path_to_upstream": [
+        "traffic-23-01",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 128,
+      "observed_ttl": 127,
+      "packets": 4,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-23-02",
+      "configured_subnet": "11.0.0.0/24",
+      "original_address": "11.0.0.203",
+      "observed_address": "11.0.0.203",
+      "path_to_upstream": [
+        "traffic-23-02",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 63,
+      "packets": 4,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-23-03",
+      "configured_subnet": "11.0.0.0/24",
+      "original_address": "11.0.0.25",
+      "observed_address": "11.0.0.25",
+      "path_to_upstream": [
+        "traffic-23-03",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 255,
+      "observed_ttl": 254,
+      "packets": 4,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-23-04",
+      "configured_subnet": "11.0.0.0/24",
+      "original_address": "11.0.0.59",
+      "observed_address": "11.0.0.59",
+      "path_to_upstream": [
+        "traffic-23-04",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 63,
+      "packets": 1,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-23-05",
+      "configured_subnet": "11.0.0.0/24",
+      "original_address": "11.0.0.178",
+      "observed_address": "11.0.0.178",
+      "path_to_upstream": [
+        "traffic-23-05",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 63,
+      "packets": 3,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-23-06",
+      "configured_subnet": "11.0.0.0/24",
+      "original_address": "11.0.0.136",
+      "observed_address": "11.0.0.136",
+      "path_to_upstream": [
+        "traffic-23-06",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 63,
+      "packets": 3,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-23-07",
+      "configured_subnet": "11.0.0.0/24",
+      "original_address": "11.0.0.153",
+      "observed_address": "11.0.0.153",
+      "path_to_upstream": [
+        "traffic-23-07",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 255,
+      "observed_ttl": 254,
+      "packets": 3,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-23-08",
+      "configured_subnet": "11.0.0.0/24",
+      "original_address": "11.0.0.76",
+      "observed_address": "11.0.0.76",
+      "path_to_upstream": [
+        "traffic-23-08",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 255,
+      "observed_ttl": 254,
+      "packets": 3,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-23-09",
+      "configured_subnet": "11.0.0.0/24",
+      "original_address": "11.0.0.134",
+      "observed_address": "11.0.0.134",
+      "path_to_upstream": [
+        "traffic-23-09",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 128,
+      "observed_ttl": 127,
+      "packets": 4,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-23-10",
+      "configured_subnet": "11.0.0.0/24",
+      "original_address": "11.0.0.14",
+      "observed_address": "11.0.0.14",
+      "path_to_upstream": [
+        "traffic-23-10",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 255,
+      "observed_ttl": 254,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-24-00",
+      "configured_subnet": "11.16.0.0/20",
+      "original_address": "11.16.6.254",
+      "observed_address": "11.16.6.254",
+      "path_to_upstream": [
+        "traffic-24-00",
+        "region-1-a",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 128,
+      "observed_ttl": 126,
+      "packets": 1,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-24-01",
+      "configured_subnet": "11.16.0.0/20",
+      "original_address": "11.16.11.224",
+      "observed_address": "11.16.11.224",
+      "path_to_upstream": [
+        "traffic-24-01",
+        "region-1-a",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 128,
+      "observed_ttl": 126,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-24-02",
+      "configured_subnet": "11.16.0.0/20",
+      "original_address": "11.16.5.140",
+      "observed_address": "11.16.5.140",
+      "path_to_upstream": [
+        "traffic-24-02",
+        "region-1-a",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 255,
+      "observed_ttl": 253,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-24-03",
+      "configured_subnet": "11.16.0.0/20",
+      "original_address": "11.16.14.25",
+      "observed_address": "11.16.14.25",
+      "path_to_upstream": [
+        "traffic-24-03",
+        "region-1-a",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 255,
+      "observed_ttl": 253,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-24-04",
+      "configured_subnet": "11.16.0.0/20",
+      "original_address": "11.16.12.36",
+      "observed_address": "11.16.12.36",
+      "path_to_upstream": [
+        "traffic-24-04",
+        "region-1-a",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 128,
+      "observed_ttl": 126,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-24-05",
+      "configured_subnet": "11.16.0.0/20",
+      "original_address": "11.16.4.74",
+      "observed_address": "11.16.4.74",
+      "path_to_upstream": [
+        "traffic-24-05",
+        "region-1-a",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 62,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-24-06",
+      "configured_subnet": "11.16.0.0/20",
+      "original_address": "11.16.14.208",
+      "observed_address": "11.16.14.208",
+      "path_to_upstream": [
+        "traffic-24-06",
+        "region-1-a",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 255,
+      "observed_ttl": 253,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-24-07",
+      "configured_subnet": "11.16.0.0/20",
+      "original_address": "11.16.11.245",
+      "observed_address": "11.16.11.245",
+      "path_to_upstream": [
+        "traffic-24-07",
+        "region-1-a",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 255,
+      "observed_ttl": 253,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-25-00",
+      "configured_subnet": "11.17.0.0/24",
+      "original_address": "11.17.0.128",
+      "observed_address": "11.17.0.128",
+      "path_to_upstream": [
+        "traffic-25-00",
+        "access-1-a1x",
+        "dist-1-a1",
+        "region-1-a",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 128,
+      "observed_ttl": 124,
+      "packets": 37,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "chatty"
+    },
+    {
+      "host": "traffic-25-01",
+      "configured_subnet": "11.17.0.0/24",
+      "original_address": "11.17.0.32",
+      "observed_address": "11.17.0.32",
+      "path_to_upstream": [
+        "traffic-25-01",
+        "access-1-a1x",
+        "dist-1-a1",
+        "region-1-a",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 128,
+      "observed_ttl": 124,
+      "packets": 1,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-25-02",
+      "configured_subnet": "11.17.0.0/24",
+      "original_address": "11.17.0.140",
+      "observed_address": "11.17.0.140",
+      "path_to_upstream": [
+        "traffic-25-02",
+        "access-1-a1x",
+        "dist-1-a1",
+        "region-1-a",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 128,
+      "observed_ttl": 124,
+      "packets": 1,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-25-03",
+      "configured_subnet": "11.17.0.0/24",
+      "original_address": "11.17.0.68",
+      "observed_address": "11.17.0.68",
+      "path_to_upstream": [
+        "traffic-25-03",
+        "access-1-a1x",
+        "dist-1-a1",
+        "region-1-a",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 60,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-25-04",
+      "configured_subnet": "11.17.0.0/24",
+      "original_address": "11.17.0.69",
+      "observed_address": "11.17.0.69",
+      "path_to_upstream": [
+        "traffic-25-04",
+        "access-1-a1x",
+        "dist-1-a1",
+        "region-1-a",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 128,
+      "observed_ttl": 124,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-26-00",
+      "configured_subnet": "11.17.1.0/26",
+      "original_address": "11.17.1.43",
+      "observed_address": "11.17.1.43",
+      "path_to_upstream": [
+        "traffic-26-00",
+        "access-1-a1x",
+        "dist-1-a1",
+        "region-1-a",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 60,
+      "packets": 69,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "chatty"
+    },
+    {
+      "host": "traffic-26-01",
+      "configured_subnet": "11.17.1.0/26",
+      "original_address": "11.17.1.14",
+      "observed_address": "11.17.1.14",
+      "path_to_upstream": [
+        "traffic-26-01",
+        "access-1-a1x",
+        "dist-1-a1",
+        "region-1-a",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 255,
+      "observed_ttl": 251,
+      "packets": 2,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-26-02",
+      "configured_subnet": "11.17.1.0/26",
+      "original_address": "11.17.1.40",
+      "observed_address": "11.17.1.40",
+      "path_to_upstream": [
+        "traffic-26-02",
+        "access-1-a1x",
+        "dist-1-a1",
+        "region-1-a",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 60,
+      "packets": 2,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-26-03",
+      "configured_subnet": "11.17.1.0/26",
+      "original_address": "11.17.1.24",
+      "observed_address": "11.17.1.24",
+      "path_to_upstream": [
+        "traffic-26-03",
+        "access-1-a1x",
+        "dist-1-a1",
+        "region-1-a",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 60,
+      "packets": 1,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-26-04",
+      "configured_subnet": "11.17.1.0/26",
+      "original_address": "11.17.1.56",
+      "observed_address": "11.17.1.56",
+      "path_to_upstream": [
+        "traffic-26-04",
+        "access-1-a1x",
+        "dist-1-a1",
+        "region-1-a",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 128,
+      "observed_ttl": 124,
+      "packets": 4,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-26-05",
+      "configured_subnet": "11.17.1.0/26",
+      "original_address": "11.17.1.31",
+      "observed_address": "11.17.1.31",
+      "path_to_upstream": [
+        "traffic-26-05",
+        "access-1-a1x",
+        "dist-1-a1",
+        "region-1-a",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 128,
+      "observed_ttl": 124,
+      "packets": 1,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-26-06",
+      "configured_subnet": "11.17.1.0/26",
+      "original_address": "11.17.1.12",
+      "observed_address": "11.17.1.12",
+      "path_to_upstream": [
+        "traffic-26-06",
+        "access-1-a1x",
+        "dist-1-a1",
+        "region-1-a",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 255,
+      "observed_ttl": 251,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-26-07",
+      "configured_subnet": "11.17.1.0/26",
+      "original_address": "11.17.1.23",
+      "observed_address": "11.17.1.23",
+      "path_to_upstream": [
+        "traffic-26-07",
+        "access-1-a1x",
+        "dist-1-a1",
+        "region-1-a",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 255,
+      "observed_ttl": 251,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-27-00",
+      "configured_subnet": "11.17.1.64/26",
+      "original_address": "11.17.1.69",
+      "observed_address": "11.17.1.69",
+      "path_to_upstream": [
+        "traffic-27-00",
+        "access-1-a1x",
+        "dist-1-a1",
+        "region-1-a",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 128,
+      "observed_ttl": 124,
+      "packets": 47,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "chatty"
+    },
+    {
+      "host": "traffic-27-01",
+      "configured_subnet": "11.17.1.64/26",
+      "original_address": "11.17.1.117",
+      "observed_address": "11.17.1.117",
+      "path_to_upstream": [
+        "traffic-27-01",
+        "access-1-a1x",
+        "dist-1-a1",
+        "region-1-a",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 60,
+      "packets": 3,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-27-02",
+      "configured_subnet": "11.17.1.64/26",
+      "original_address": "11.17.1.116",
+      "observed_address": "11.17.1.116",
+      "path_to_upstream": [
+        "traffic-27-02",
+        "access-1-a1x",
+        "dist-1-a1",
+        "region-1-a",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 255,
+      "observed_ttl": 251,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-27-03",
+      "configured_subnet": "11.17.1.64/26",
+      "original_address": "11.17.1.90",
+      "observed_address": "11.17.1.90",
+      "path_to_upstream": [
+        "traffic-27-03",
+        "access-1-a1x",
+        "dist-1-a1",
+        "region-1-a",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 128,
+      "observed_ttl": 124,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-27-04",
+      "configured_subnet": "11.17.1.64/26",
+      "original_address": "11.17.1.84",
+      "observed_address": "11.17.1.84",
+      "path_to_upstream": [
+        "traffic-27-04",
+        "access-1-a1x",
+        "dist-1-a1",
+        "region-1-a",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 128,
+      "observed_ttl": 124,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-28-00",
+      "configured_subnet": "11.17.32.0/24",
+      "original_address": "11.17.32.182",
+      "observed_address": "11.17.32.182",
+      "path_to_upstream": [
+        "traffic-28-00",
+        "leaf-1-a1x1",
+        "access-1-a1x",
+        "dist-1-a1",
+        "region-1-a",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 59,
+      "packets": 60,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "chatty"
+    },
+    {
+      "host": "traffic-28-01",
+      "configured_subnet": "11.17.32.0/24",
+      "original_address": "11.17.32.223",
+      "observed_address": "11.17.32.223",
+      "path_to_upstream": [
+        "traffic-28-01",
+        "leaf-1-a1x1",
+        "access-1-a1x",
+        "dist-1-a1",
+        "region-1-a",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 128,
+      "observed_ttl": 123,
+      "packets": 4,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-28-02",
+      "configured_subnet": "11.17.32.0/24",
+      "original_address": "11.17.32.10",
+      "observed_address": "11.17.32.10",
+      "path_to_upstream": [
+        "traffic-28-02",
+        "leaf-1-a1x1",
+        "access-1-a1x",
+        "dist-1-a1",
+        "region-1-a",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 59,
+      "packets": 1,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-28-03",
+      "configured_subnet": "11.17.32.0/24",
+      "original_address": "11.17.32.109",
+      "observed_address": "11.17.32.109",
+      "path_to_upstream": [
+        "traffic-28-03",
+        "leaf-1-a1x1",
+        "access-1-a1x",
+        "dist-1-a1",
+        "region-1-a",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 59,
+      "packets": 2,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-28-04",
+      "configured_subnet": "11.17.32.0/24",
+      "original_address": "11.17.32.62",
+      "observed_address": "11.17.32.62",
+      "path_to_upstream": [
+        "traffic-28-04",
+        "leaf-1-a1x1",
+        "access-1-a1x",
+        "dist-1-a1",
+        "region-1-a",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 128,
+      "observed_ttl": 123,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-29-00",
+      "configured_subnet": "11.17.33.0/25",
+      "original_address": "11.17.33.120",
+      "observed_address": "11.17.33.120",
+      "path_to_upstream": [
+        "traffic-29-00",
+        "leaf-1-a1x1",
+        "access-1-a1x",
+        "dist-1-a1",
+        "region-1-a",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 255,
+      "observed_ttl": 250,
+      "packets": 82,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "chatty"
+    },
+    {
+      "host": "traffic-29-01",
+      "configured_subnet": "11.17.33.0/25",
+      "original_address": "11.17.33.59",
+      "observed_address": "11.17.33.59",
+      "path_to_upstream": [
+        "traffic-29-01",
+        "leaf-1-a1x1",
+        "access-1-a1x",
+        "dist-1-a1",
+        "region-1-a",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 59,
+      "packets": 2,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-29-02",
+      "configured_subnet": "11.17.33.0/25",
+      "original_address": "11.17.33.11",
+      "observed_address": "11.17.33.11",
+      "path_to_upstream": [
+        "traffic-29-02",
+        "leaf-1-a1x1",
+        "access-1-a1x",
+        "dist-1-a1",
+        "region-1-a",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 128,
+      "observed_ttl": 123,
+      "packets": 4,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-29-03",
+      "configured_subnet": "11.17.33.0/25",
+      "original_address": "11.17.33.27",
+      "observed_address": "11.17.33.27",
+      "path_to_upstream": [
+        "traffic-29-03",
+        "leaf-1-a1x1",
+        "access-1-a1x",
+        "dist-1-a1",
+        "region-1-a",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 128,
+      "observed_ttl": 123,
+      "packets": 1,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-29-04",
+      "configured_subnet": "11.17.33.0/25",
+      "original_address": "11.17.33.125",
+      "observed_address": "11.17.33.125",
+      "path_to_upstream": [
+        "traffic-29-04",
+        "leaf-1-a1x1",
+        "access-1-a1x",
+        "dist-1-a1",
+        "region-1-a",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 255,
+      "observed_ttl": 250,
+      "packets": 1,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-29-05",
+      "configured_subnet": "11.17.33.0/25",
+      "original_address": "11.17.33.3",
+      "observed_address": "11.17.33.3",
+      "path_to_upstream": [
+        "traffic-29-05",
+        "leaf-1-a1x1",
+        "access-1-a1x",
+        "dist-1-a1",
+        "region-1-a",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 59,
+      "packets": 1,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-29-06",
+      "configured_subnet": "11.17.33.0/25",
+      "original_address": "11.17.33.121",
+      "observed_address": "11.17.33.121",
+      "path_to_upstream": [
+        "traffic-29-06",
+        "leaf-1-a1x1",
+        "access-1-a1x",
+        "dist-1-a1",
+        "region-1-a",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 59,
+      "packets": 1,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-29-07",
+      "configured_subnet": "11.17.33.0/25",
+      "original_address": "11.17.33.50",
+      "observed_address": "11.17.33.50",
+      "path_to_upstream": [
+        "traffic-29-07",
+        "leaf-1-a1x1",
+        "access-1-a1x",
+        "dist-1-a1",
+        "region-1-a",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 128,
+      "observed_ttl": 123,
+      "packets": 3,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-29-08",
+      "configured_subnet": "11.17.33.0/25",
+      "original_address": "11.17.33.58",
+      "observed_address": "11.17.33.58",
+      "path_to_upstream": [
+        "traffic-29-08",
+        "leaf-1-a1x1",
+        "access-1-a1x",
+        "dist-1-a1",
+        "region-1-a",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 128,
+      "observed_ttl": 123,
+      "packets": 1,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-29-09",
+      "configured_subnet": "11.17.33.0/25",
+      "original_address": "11.17.33.57",
+      "observed_address": "11.17.33.57",
+      "path_to_upstream": [
+        "traffic-29-09",
+        "leaf-1-a1x1",
+        "access-1-a1x",
+        "dist-1-a1",
+        "region-1-a",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 255,
+      "observed_ttl": 250,
+      "packets": 3,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-29-10",
+      "configured_subnet": "11.17.33.0/25",
+      "original_address": "11.17.33.82",
+      "observed_address": "11.17.33.82",
+      "path_to_upstream": [
+        "traffic-29-10",
+        "leaf-1-a1x1",
+        "access-1-a1x",
+        "dist-1-a1",
+        "region-1-a",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 255,
+      "observed_ttl": 250,
+      "packets": 4,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-29-11",
+      "configured_subnet": "11.17.33.0/25",
+      "original_address": "11.17.33.107",
+      "observed_address": "11.17.33.107",
+      "path_to_upstream": [
+        "traffic-29-11",
+        "leaf-1-a1x1",
+        "access-1-a1x",
+        "dist-1-a1",
+        "region-1-a",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 59,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-30-00",
+      "configured_subnet": "11.17.40.0/26",
+      "original_address": "11.17.40.6",
+      "observed_address": "11.17.40.6",
+      "path_to_upstream": [
+        "traffic-30-00",
+        "stub-1-a1x1a",
+        "leaf-1-a1x1",
+        "access-1-a1x",
+        "dist-1-a1",
+        "region-1-a",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 58,
+      "packets": 85,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "chatty"
+    },
+    {
+      "host": "traffic-30-01",
+      "configured_subnet": "11.17.40.0/26",
+      "original_address": "11.17.40.10",
+      "observed_address": "11.17.40.10",
+      "path_to_upstream": [
+        "traffic-30-01",
+        "stub-1-a1x1a",
+        "leaf-1-a1x1",
+        "access-1-a1x",
+        "dist-1-a1",
+        "region-1-a",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 58,
+      "packets": 2,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-30-02",
+      "configured_subnet": "11.17.40.0/26",
+      "original_address": "11.17.40.60",
+      "observed_address": "11.17.40.60",
+      "path_to_upstream": [
+        "traffic-30-02",
+        "stub-1-a1x1a",
+        "leaf-1-a1x1",
+        "access-1-a1x",
+        "dist-1-a1",
+        "region-1-a",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 255,
+      "observed_ttl": 249,
+      "packets": 4,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-30-03",
+      "configured_subnet": "11.17.40.0/26",
+      "original_address": "11.17.40.34",
+      "observed_address": "11.17.40.34",
+      "path_to_upstream": [
+        "traffic-30-03",
+        "stub-1-a1x1a",
+        "leaf-1-a1x1",
+        "access-1-a1x",
+        "dist-1-a1",
+        "region-1-a",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 58,
+      "packets": 3,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-30-04",
+      "configured_subnet": "11.17.40.0/26",
+      "original_address": "11.17.40.52",
+      "observed_address": "11.17.40.52",
+      "path_to_upstream": [
+        "traffic-30-04",
+        "stub-1-a1x1a",
+        "leaf-1-a1x1",
+        "access-1-a1x",
+        "dist-1-a1",
+        "region-1-a",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 128,
+      "observed_ttl": 122,
+      "packets": 3,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-30-05",
+      "configured_subnet": "11.17.40.0/26",
+      "original_address": "11.17.40.19",
+      "observed_address": "11.17.40.19",
+      "path_to_upstream": [
+        "traffic-30-05",
+        "stub-1-a1x1a",
+        "leaf-1-a1x1",
+        "access-1-a1x",
+        "dist-1-a1",
+        "region-1-a",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 128,
+      "observed_ttl": 122,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-30-06",
+      "configured_subnet": "11.17.40.0/26",
+      "original_address": "11.17.40.16",
+      "observed_address": "11.17.40.16",
+      "path_to_upstream": [
+        "traffic-30-06",
+        "stub-1-a1x1a",
+        "leaf-1-a1x1",
+        "access-1-a1x",
+        "dist-1-a1",
+        "region-1-a",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 58,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-30-07",
+      "configured_subnet": "11.17.40.0/26",
+      "original_address": "11.17.40.17",
+      "observed_address": "11.17.40.17",
+      "path_to_upstream": [
+        "traffic-30-07",
+        "stub-1-a1x1a",
+        "leaf-1-a1x1",
+        "access-1-a1x",
+        "dist-1-a1",
+        "region-1-a",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 58,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-31-00",
+      "configured_subnet": "11.18.0.0/22",
+      "original_address": "11.18.2.245",
+      "observed_address": "11.18.2.245",
+      "path_to_upstream": [
+        "traffic-31-00",
+        "dist-1-a2",
+        "region-1-a",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 128,
+      "observed_ttl": 125,
+      "packets": 44,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "chatty"
+    },
+    {
+      "host": "traffic-31-01",
+      "configured_subnet": "11.18.0.0/22",
+      "original_address": "11.18.1.123",
+      "observed_address": "11.18.1.123",
+      "path_to_upstream": [
+        "traffic-31-01",
+        "dist-1-a2",
+        "region-1-a",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 61,
+      "packets": 4,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-31-02",
+      "configured_subnet": "11.18.0.0/22",
+      "original_address": "11.18.0.201",
+      "observed_address": "11.18.0.201",
+      "path_to_upstream": [
+        "traffic-31-02",
+        "dist-1-a2",
+        "region-1-a",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 255,
+      "observed_ttl": 252,
+      "packets": 4,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-31-03",
+      "configured_subnet": "11.18.0.0/22",
+      "original_address": "11.18.1.130",
+      "observed_address": "11.18.1.130",
+      "path_to_upstream": [
+        "traffic-31-03",
+        "dist-1-a2",
+        "region-1-a",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 128,
+      "observed_ttl": 125,
+      "packets": 3,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-31-04",
+      "configured_subnet": "11.18.0.0/22",
+      "original_address": "11.18.2.215",
+      "observed_address": "11.18.2.215",
+      "path_to_upstream": [
+        "traffic-31-04",
+        "dist-1-a2",
+        "region-1-a",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 128,
+      "observed_ttl": 125,
+      "packets": 1,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-31-05",
+      "configured_subnet": "11.18.0.0/22",
+      "original_address": "11.18.2.153",
+      "observed_address": "11.18.2.153",
+      "path_to_upstream": [
+        "traffic-31-05",
+        "dist-1-a2",
+        "region-1-a",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 128,
+      "observed_ttl": 125,
+      "packets": 1,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-31-06",
+      "configured_subnet": "11.18.0.0/22",
+      "original_address": "11.18.1.204",
+      "observed_address": "11.18.1.204",
+      "path_to_upstream": [
+        "traffic-31-06",
+        "dist-1-a2",
+        "region-1-a",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 61,
+      "packets": 4,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-32-00",
+      "configured_subnet": "11.18.4.0/24",
+      "original_address": "11.18.4.3",
+      "observed_address": "11.18.4.3",
+      "path_to_upstream": [
+        "traffic-32-00",
+        "dist-1-a2",
+        "region-1-a",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 128,
+      "observed_ttl": 125,
+      "packets": 54,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "chatty"
+    },
+    {
+      "host": "traffic-32-01",
+      "configured_subnet": "11.18.4.0/24",
+      "original_address": "11.18.4.36",
+      "observed_address": "11.18.4.36",
+      "path_to_upstream": [
+        "traffic-32-01",
+        "dist-1-a2",
+        "region-1-a",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 128,
+      "observed_ttl": 125,
+      "packets": 1,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-32-02",
+      "configured_subnet": "11.18.4.0/24",
+      "original_address": "11.18.4.38",
+      "observed_address": "11.18.4.38",
+      "path_to_upstream": [
+        "traffic-32-02",
+        "dist-1-a2",
+        "region-1-a",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 61,
+      "packets": 3,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-32-03",
+      "configured_subnet": "11.18.4.0/24",
+      "original_address": "11.18.4.226",
+      "observed_address": "11.18.4.226",
+      "path_to_upstream": [
+        "traffic-32-03",
+        "dist-1-a2",
+        "region-1-a",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 128,
+      "observed_ttl": 125,
+      "packets": 2,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-32-04",
+      "configured_subnet": "11.18.4.0/24",
+      "original_address": "11.18.4.236",
+      "observed_address": "11.18.4.236",
+      "path_to_upstream": [
+        "traffic-32-04",
+        "dist-1-a2",
+        "region-1-a",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 255,
+      "observed_ttl": 252,
+      "packets": 2,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-32-05",
+      "configured_subnet": "11.18.4.0/24",
+      "original_address": "11.18.4.248",
+      "observed_address": "11.18.4.248",
+      "path_to_upstream": [
+        "traffic-32-05",
+        "dist-1-a2",
+        "region-1-a",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 61,
+      "packets": 3,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-32-06",
+      "configured_subnet": "11.18.4.0/24",
+      "original_address": "11.18.4.156",
+      "observed_address": "11.18.4.156",
+      "path_to_upstream": [
+        "traffic-32-06",
+        "dist-1-a2",
+        "region-1-a",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 128,
+      "observed_ttl": 125,
+      "packets": 2,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-32-07",
+      "configured_subnet": "11.18.4.0/24",
+      "original_address": "11.18.4.11",
+      "observed_address": "11.18.4.11",
+      "path_to_upstream": [
+        "traffic-32-07",
+        "dist-1-a2",
+        "region-1-a",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 61,
+      "packets": 1,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-32-08",
+      "configured_subnet": "11.18.4.0/24",
+      "original_address": "11.18.4.72",
+      "observed_address": "11.18.4.72",
+      "path_to_upstream": [
+        "traffic-32-08",
+        "dist-1-a2",
+        "region-1-a",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 255,
+      "observed_ttl": 252,
+      "packets": 3,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-32-09",
+      "configured_subnet": "11.18.4.0/24",
+      "original_address": "11.18.4.176",
+      "observed_address": "11.18.4.176",
+      "path_to_upstream": [
+        "traffic-32-09",
+        "dist-1-a2",
+        "region-1-a",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 255,
+      "observed_ttl": 252,
+      "packets": 1,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-32-10",
+      "configured_subnet": "11.18.4.0/24",
+      "original_address": "11.18.4.94",
+      "observed_address": "11.18.4.94",
+      "path_to_upstream": [
+        "traffic-32-10",
+        "dist-1-a2",
+        "region-1-a",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 128,
+      "observed_ttl": 125,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-32-11",
+      "configured_subnet": "11.18.4.0/24",
+      "original_address": "11.18.4.160",
+      "observed_address": "11.18.4.160",
+      "path_to_upstream": [
+        "traffic-32-11",
+        "dist-1-a2",
+        "region-1-a",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 255,
+      "observed_ttl": 252,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-33-00",
+      "configured_subnet": "11.32.0.0/16",
+      "original_address": "11.32.62.249",
+      "observed_address": "11.32.62.249",
+      "path_to_upstream": [
+        "traffic-33-00",
+        "region-1-b",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 62,
+      "packets": 31,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "chatty"
+    },
+    {
+      "host": "traffic-33-01",
+      "configured_subnet": "11.32.0.0/16",
+      "original_address": "11.32.17.244",
+      "observed_address": "11.32.17.244",
+      "path_to_upstream": [
+        "traffic-33-01",
+        "region-1-b",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 255,
+      "observed_ttl": 253,
+      "packets": 3,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-33-02",
+      "configured_subnet": "11.32.0.0/16",
+      "original_address": "11.32.130.218",
+      "observed_address": "11.32.130.218",
+      "path_to_upstream": [
+        "traffic-33-02",
+        "region-1-b",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 62,
+      "packets": 1,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-34-00",
+      "configured_subnet": "11.33.0.0/24",
+      "original_address": "11.33.0.148",
+      "observed_address": "11.33.0.148",
+      "path_to_upstream": [
+        "traffic-34-00",
+        "dist-1-b1",
+        "region-1-b",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 61,
+      "packets": 87,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "chatty"
+    },
+    {
+      "host": "traffic-34-01",
+      "configured_subnet": "11.33.0.0/24",
+      "original_address": "11.33.0.122",
+      "observed_address": "11.33.0.122",
+      "path_to_upstream": [
+        "traffic-34-01",
+        "dist-1-b1",
+        "region-1-b",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 61,
+      "packets": 2,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-34-02",
+      "configured_subnet": "11.33.0.0/24",
+      "original_address": "11.33.0.59",
+      "observed_address": "11.33.0.59",
+      "path_to_upstream": [
+        "traffic-34-02",
+        "dist-1-b1",
+        "region-1-b",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 255,
+      "observed_ttl": 252,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-34-03",
+      "configured_subnet": "11.33.0.0/24",
+      "original_address": "11.33.0.127",
+      "observed_address": "11.33.0.127",
+      "path_to_upstream": [
+        "traffic-34-03",
+        "dist-1-b1",
+        "region-1-b",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 128,
+      "observed_ttl": 125,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-34-04",
+      "configured_subnet": "11.33.0.0/24",
+      "original_address": "11.33.0.223",
+      "observed_address": "11.33.0.223",
+      "path_to_upstream": [
+        "traffic-34-04",
+        "dist-1-b1",
+        "region-1-b",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 128,
+      "observed_ttl": 125,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-34-05",
+      "configured_subnet": "11.33.0.0/24",
+      "original_address": "11.33.0.30",
+      "observed_address": "11.33.0.30",
+      "path_to_upstream": [
+        "traffic-34-05",
+        "dist-1-b1",
+        "region-1-b",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 61,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-34-06",
+      "configured_subnet": "11.33.0.0/24",
+      "original_address": "11.33.0.240",
+      "observed_address": "11.33.0.240",
+      "path_to_upstream": [
+        "traffic-34-06",
+        "dist-1-b1",
+        "region-1-b",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 255,
+      "observed_ttl": 252,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-34-07",
+      "configured_subnet": "11.33.0.0/24",
+      "original_address": "11.33.0.123",
+      "observed_address": "11.33.0.123",
+      "path_to_upstream": [
+        "traffic-34-07",
+        "dist-1-b1",
+        "region-1-b",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 128,
+      "observed_ttl": 125,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-34-08",
+      "configured_subnet": "11.33.0.0/24",
+      "original_address": "11.33.0.93",
+      "observed_address": "11.33.0.93",
+      "path_to_upstream": [
+        "traffic-34-08",
+        "dist-1-b1",
+        "region-1-b",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 61,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-34-09",
+      "configured_subnet": "11.33.0.0/24",
+      "original_address": "11.33.0.107",
+      "observed_address": "11.33.0.107",
+      "path_to_upstream": [
+        "traffic-34-09",
+        "dist-1-b1",
+        "region-1-b",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 61,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-35-00",
+      "configured_subnet": "11.33.128.0/24",
+      "original_address": "11.33.128.58",
+      "observed_address": "11.33.128.58",
+      "path_to_upstream": [
+        "traffic-35-00",
+        "access-1-b1x",
+        "dist-1-b1",
+        "region-1-b",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 255,
+      "observed_ttl": 251,
+      "packets": 100,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "chatty"
+    },
+    {
+      "host": "traffic-35-01",
+      "configured_subnet": "11.33.128.0/24",
+      "original_address": "11.33.128.252",
+      "observed_address": "11.33.128.252",
+      "path_to_upstream": [
+        "traffic-35-01",
+        "access-1-b1x",
+        "dist-1-b1",
+        "region-1-b",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 255,
+      "observed_ttl": 251,
+      "packets": 3,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-35-02",
+      "configured_subnet": "11.33.128.0/24",
+      "original_address": "11.33.128.107",
+      "observed_address": "11.33.128.107",
+      "path_to_upstream": [
+        "traffic-35-02",
+        "access-1-b1x",
+        "dist-1-b1",
+        "region-1-b",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 60,
+      "packets": 4,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-35-03",
+      "configured_subnet": "11.33.128.0/24",
+      "original_address": "11.33.128.17",
+      "observed_address": "11.33.128.17",
+      "path_to_upstream": [
+        "traffic-35-03",
+        "access-1-b1x",
+        "dist-1-b1",
+        "region-1-b",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 128,
+      "observed_ttl": 124,
+      "packets": 3,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-35-04",
+      "configured_subnet": "11.33.128.0/24",
+      "original_address": "11.33.128.95",
+      "observed_address": "11.33.128.95",
+      "path_to_upstream": [
+        "traffic-35-04",
+        "access-1-b1x",
+        "dist-1-b1",
+        "region-1-b",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 128,
+      "observed_ttl": 124,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-35-05",
+      "configured_subnet": "11.33.128.0/24",
+      "original_address": "11.33.128.6",
+      "observed_address": "11.33.128.6",
+      "path_to_upstream": [
+        "traffic-35-05",
+        "access-1-b1x",
+        "dist-1-b1",
+        "region-1-b",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 128,
+      "observed_ttl": 124,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-36-00",
+      "configured_subnet": "11.33.129.0/24",
+      "original_address": "11.33.129.195",
+      "observed_address": "11.33.129.195",
+      "path_to_upstream": [
+        "traffic-36-00",
+        "access-1-b1x",
+        "dist-1-b1",
+        "region-1-b",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 128,
+      "observed_ttl": 124,
+      "packets": 55,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "chatty"
+    },
+    {
+      "host": "traffic-36-01",
+      "configured_subnet": "11.33.129.0/24",
+      "original_address": "11.33.129.36",
+      "observed_address": "11.33.129.36",
+      "path_to_upstream": [
+        "traffic-36-01",
+        "access-1-b1x",
+        "dist-1-b1",
+        "region-1-b",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 60,
+      "packets": 4,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-36-02",
+      "configured_subnet": "11.33.129.0/24",
+      "original_address": "11.33.129.8",
+      "observed_address": "11.33.129.8",
+      "path_to_upstream": [
+        "traffic-36-02",
+        "access-1-b1x",
+        "dist-1-b1",
+        "region-1-b",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 60,
+      "packets": 3,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-36-03",
+      "configured_subnet": "11.33.129.0/24",
+      "original_address": "11.33.129.184",
+      "observed_address": "11.33.129.184",
+      "path_to_upstream": [
+        "traffic-36-03",
+        "access-1-b1x",
+        "dist-1-b1",
+        "region-1-b",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 255,
+      "observed_ttl": 251,
+      "packets": 4,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-36-04",
+      "configured_subnet": "11.33.129.0/24",
+      "original_address": "11.33.129.220",
+      "observed_address": "11.33.129.220",
+      "path_to_upstream": [
+        "traffic-36-04",
+        "access-1-b1x",
+        "dist-1-b1",
+        "region-1-b",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 255,
+      "observed_ttl": 251,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-36-05",
+      "configured_subnet": "11.33.129.0/24",
+      "original_address": "11.33.129.131",
+      "observed_address": "11.33.129.131",
+      "path_to_upstream": [
+        "traffic-36-05",
+        "access-1-b1x",
+        "dist-1-b1",
+        "region-1-b",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 60,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-37-00",
+      "configured_subnet": "11.33.130.0/25",
+      "original_address": "11.33.130.98",
+      "observed_address": "11.33.130.98",
+      "path_to_upstream": [
+        "traffic-37-00",
+        "access-1-b1x",
+        "dist-1-b1",
+        "region-1-b",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 128,
+      "observed_ttl": 124,
+      "packets": 82,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "chatty"
+    },
+    {
+      "host": "traffic-37-01",
+      "configured_subnet": "11.33.130.0/25",
+      "original_address": "11.33.130.83",
+      "observed_address": "11.33.130.83",
+      "path_to_upstream": [
+        "traffic-37-01",
+        "access-1-b1x",
+        "dist-1-b1",
+        "region-1-b",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 60,
+      "packets": 2,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-37-02",
+      "configured_subnet": "11.33.130.0/25",
+      "original_address": "11.33.130.105",
+      "observed_address": "11.33.130.105",
+      "path_to_upstream": [
+        "traffic-37-02",
+        "access-1-b1x",
+        "dist-1-b1",
+        "region-1-b",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 255,
+      "observed_ttl": 251,
+      "packets": 4,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-37-03",
+      "configured_subnet": "11.33.130.0/25",
+      "original_address": "11.33.130.126",
+      "observed_address": "11.33.130.126",
+      "path_to_upstream": [
+        "traffic-37-03",
+        "access-1-b1x",
+        "dist-1-b1",
+        "region-1-b",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 255,
+      "observed_ttl": 251,
+      "packets": 2,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-37-04",
+      "configured_subnet": "11.33.130.0/25",
+      "original_address": "11.33.130.26",
+      "observed_address": "11.33.130.26",
+      "path_to_upstream": [
+        "traffic-37-04",
+        "access-1-b1x",
+        "dist-1-b1",
+        "region-1-b",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 128,
+      "observed_ttl": 124,
+      "packets": 1,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-37-05",
+      "configured_subnet": "11.33.130.0/25",
+      "original_address": "11.33.130.5",
+      "observed_address": "11.33.130.5",
+      "path_to_upstream": [
+        "traffic-37-05",
+        "access-1-b1x",
+        "dist-1-b1",
+        "region-1-b",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 255,
+      "observed_ttl": 251,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-37-06",
+      "configured_subnet": "11.33.130.0/25",
+      "original_address": "11.33.130.28",
+      "observed_address": "11.33.130.28",
+      "path_to_upstream": [
+        "traffic-37-06",
+        "access-1-b1x",
+        "dist-1-b1",
+        "region-1-b",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 60,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-37-07",
+      "configured_subnet": "11.33.130.0/25",
+      "original_address": "11.33.130.71",
+      "observed_address": "11.33.130.71",
+      "path_to_upstream": [
+        "traffic-37-07",
+        "access-1-b1x",
+        "dist-1-b1",
+        "region-1-b",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 60,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-37-08",
+      "configured_subnet": "11.33.130.0/25",
+      "original_address": "11.33.130.88",
+      "observed_address": "11.33.130.88",
+      "path_to_upstream": [
+        "traffic-37-08",
+        "access-1-b1x",
+        "dist-1-b1",
+        "region-1-b",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 255,
+      "observed_ttl": 251,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-38-00",
+      "configured_subnet": "11.34.0.0/24",
+      "original_address": "11.34.0.153",
+      "observed_address": "11.34.0.153",
+      "path_to_upstream": [
+        "traffic-38-00",
+        "dist-1-b2",
+        "region-1-b",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 255,
+      "observed_ttl": 252,
+      "packets": 42,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "chatty"
+    },
+    {
+      "host": "traffic-38-01",
+      "configured_subnet": "11.34.0.0/24",
+      "original_address": "11.34.0.184",
+      "observed_address": "11.34.0.184",
+      "path_to_upstream": [
+        "traffic-38-01",
+        "dist-1-b2",
+        "region-1-b",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 128,
+      "observed_ttl": 125,
+      "packets": 3,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-38-02",
+      "configured_subnet": "11.34.0.0/24",
+      "original_address": "11.34.0.243",
+      "observed_address": "11.34.0.243",
+      "path_to_upstream": [
+        "traffic-38-02",
+        "dist-1-b2",
+        "region-1-b",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 61,
+      "packets": 2,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-38-03",
+      "configured_subnet": "11.34.0.0/24",
+      "original_address": "11.34.0.77",
+      "observed_address": "11.34.0.77",
+      "path_to_upstream": [
+        "traffic-38-03",
+        "dist-1-b2",
+        "region-1-b",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 255,
+      "observed_ttl": 252,
+      "packets": 4,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-38-04",
+      "configured_subnet": "11.34.0.0/24",
+      "original_address": "11.34.0.183",
+      "observed_address": "11.34.0.183",
+      "path_to_upstream": [
+        "traffic-38-04",
+        "dist-1-b2",
+        "region-1-b",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 128,
+      "observed_ttl": 125,
+      "packets": 2,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-38-05",
+      "configured_subnet": "11.34.0.0/24",
+      "original_address": "11.34.0.202",
+      "observed_address": "11.34.0.202",
+      "path_to_upstream": [
+        "traffic-38-05",
+        "dist-1-b2",
+        "region-1-b",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 61,
+      "packets": 1,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-38-06",
+      "configured_subnet": "11.34.0.0/24",
+      "original_address": "11.34.0.198",
+      "observed_address": "11.34.0.198",
+      "path_to_upstream": [
+        "traffic-38-06",
+        "dist-1-b2",
+        "region-1-b",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 255,
+      "observed_ttl": 252,
+      "packets": 1,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-38-07",
+      "configured_subnet": "11.34.0.0/24",
+      "original_address": "11.34.0.155",
+      "observed_address": "11.34.0.155",
+      "path_to_upstream": [
+        "traffic-38-07",
+        "dist-1-b2",
+        "region-1-b",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 61,
+      "packets": 2,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-38-08",
+      "configured_subnet": "11.34.0.0/24",
+      "original_address": "11.34.0.180",
+      "observed_address": "11.34.0.180",
+      "path_to_upstream": [
+        "traffic-38-08",
+        "dist-1-b2",
+        "region-1-b",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 128,
+      "observed_ttl": 125,
+      "packets": 2,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-38-09",
+      "configured_subnet": "11.34.0.0/24",
+      "original_address": "11.34.0.34",
+      "observed_address": "11.34.0.34",
+      "path_to_upstream": [
+        "traffic-38-09",
+        "dist-1-b2",
+        "region-1-b",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 255,
+      "observed_ttl": 252,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-38-10",
+      "configured_subnet": "11.34.0.0/24",
+      "original_address": "11.34.0.219",
+      "observed_address": "11.34.0.219",
+      "path_to_upstream": [
+        "traffic-38-10",
+        "dist-1-b2",
+        "region-1-b",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 255,
+      "observed_ttl": 252,
+      "packets": 0,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "silent"
+    },
+    {
+      "host": "traffic-39-00",
+      "configured_subnet": "11.34.8.0/21",
+      "original_address": "11.34.8.172",
+      "observed_address": "11.34.8.172",
+      "path_to_upstream": [
+        "traffic-39-00",
+        "dist-1-b2",
+        "region-1-b",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 61,
+      "packets": 66,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "chatty"
+    },
+    {
+      "host": "traffic-39-01",
+      "configured_subnet": "11.34.8.0/21",
+      "original_address": "11.34.13.202",
+      "observed_address": "11.34.13.202",
+      "path_to_upstream": [
+        "traffic-39-01",
+        "dist-1-b2",
+        "region-1-b",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 61,
+      "packets": 4,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-39-02",
+      "configured_subnet": "11.34.8.0/21",
+      "original_address": "11.34.10.71",
+      "observed_address": "11.34.10.71",
+      "path_to_upstream": [
+        "traffic-39-02",
+        "dist-1-b2",
+        "region-1-b",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 128,
+      "observed_ttl": 125,
+      "packets": 2,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-39-03",
+      "configured_subnet": "11.34.8.0/21",
+      "original_address": "11.34.9.175",
+      "observed_address": "11.34.9.175",
+      "path_to_upstream": [
+        "traffic-39-03",
+        "dist-1-b2",
+        "region-1-b",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 61,
+      "packets": 3,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-39-04",
+      "configured_subnet": "11.34.8.0/21",
+      "original_address": "11.34.15.129",
+      "observed_address": "11.34.15.129",
+      "path_to_upstream": [
+        "traffic-39-04",
+        "dist-1-b2",
+        "region-1-b",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 61,
+      "packets": 2,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-39-05",
+      "configured_subnet": "11.34.8.0/21",
+      "original_address": "11.34.15.245",
+      "observed_address": "11.34.15.245",
+      "path_to_upstream": [
+        "traffic-39-05",
+        "dist-1-b2",
+        "region-1-b",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 61,
+      "packets": 1,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-39-06",
+      "configured_subnet": "11.34.8.0/21",
+      "original_address": "11.34.9.7",
+      "observed_address": "11.34.9.7",
+      "path_to_upstream": [
+        "traffic-39-06",
+        "dist-1-b2",
+        "region-1-b",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 128,
+      "observed_ttl": 125,
+      "packets": 3,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-39-07",
+      "configured_subnet": "11.34.8.0/21",
+      "original_address": "11.34.13.111",
+      "observed_address": "11.34.13.111",
+      "path_to_upstream": [
+        "traffic-39-07",
+        "dist-1-b2",
+        "region-1-b",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 128,
+      "observed_ttl": 125,
+      "packets": 3,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-39-08",
+      "configured_subnet": "11.34.8.0/21",
+      "original_address": "11.34.9.35",
+      "observed_address": "11.34.9.35",
+      "path_to_upstream": [
+        "traffic-39-08",
+        "dist-1-b2",
+        "region-1-b",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 128,
+      "observed_ttl": 125,
+      "packets": 1,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-39-09",
+      "configured_subnet": "11.34.8.0/21",
+      "original_address": "11.34.8.61",
+      "observed_address": "11.34.8.61",
+      "path_to_upstream": [
+        "traffic-39-09",
+        "dist-1-b2",
+        "region-1-b",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 255,
+      "observed_ttl": 252,
+      "packets": 2,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-39-10",
+      "configured_subnet": "11.34.8.0/21",
+      "original_address": "11.34.14.119",
+      "observed_address": "11.34.14.119",
+      "path_to_upstream": [
+        "traffic-39-10",
+        "dist-1-b2",
+        "region-1-b",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 61,
+      "packets": 4,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "occasional"
+    },
+    {
+      "host": "traffic-39-11",
+      "configured_subnet": "11.34.8.0/21",
+      "original_address": "11.34.12.204",
+      "observed_address": "11.34.12.204",
+      "path_to_upstream": [
+        "traffic-39-11",
+        "dist-1-b2",
+        "region-1-b",
+        "top-1",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 61,
+      "packets": 2,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:03",
+      "activity": "occasional"
+    }
+  ],
+  "has_source_nat": false,
+  "routes": [
+    {
+      "router": "top-0",
+      "routed_prefix": "10.0.0.0/8"
+    },
+    {
+      "router": "region-0-a",
+      "routed_prefix": "10.16.0.0/12"
+    },
+    {
+      "router": "dist-0-a1",
+      "routed_prefix": "10.17.0.0/16"
+    },
+    {
+      "router": "access-0-a1x",
+      "routed_prefix": "10.17.64.0/18"
+    },
+    {
+      "router": "access-0-a1y",
+      "routed_prefix": "10.17.128.0/20"
+    },
+    {
+      "router": "leaf-0-a1y1",
+      "routed_prefix": "10.17.136.0/22"
+    },
+    {
+      "router": "dist-0-a2",
+      "routed_prefix": "10.18.0.0/16"
+    },
+    {
+      "router": "region-0-b",
+      "routed_prefix": "10.32.0.0/12"
+    },
+    {
+      "router": "dist-0-b1",
+      "routed_prefix": "10.33.0.0/16"
+    },
+    {
+      "router": "dist-0-b2",
+      "routed_prefix": "10.34.0.0/16"
+    },
+    {
+      "router": "access-0-b2x",
+      "routed_prefix": "10.34.32.0/19"
+    },
+    {
+      "router": "dist-0-b3",
+      "routed_prefix": "10.35.0.0/16"
+    },
+    {
+      "router": "access-0-b3x",
+      "routed_prefix": "10.35.64.0/18"
+    },
+    {
+      "router": "region-0-c",
+      "routed_prefix": "10.48.0.0/12"
+    },
+    {
+      "router": "top-1",
+      "routed_prefix": "11.0.0.0/8"
+    },
+    {
+      "router": "region-1-a",
+      "routed_prefix": "11.16.0.0/12"
+    },
+    {
+      "router": "dist-1-a1",
+      "routed_prefix": "11.17.0.0/16"
+    },
+    {
+      "router": "access-1-a1x",
+      "routed_prefix": "11.17.0.0/18"
+    },
+    {
+      "router": "leaf-1-a1x1",
+      "routed_prefix": "11.17.32.0/20"
+    },
+    {
+      "router": "stub-1-a1x1a",
+      "routed_prefix": "11.17.40.0/22"
+    },
+    {
+      "router": "dist-1-a2",
+      "routed_prefix": "11.18.0.0/16"
+    },
+    {
+      "router": "region-1-b",
+      "routed_prefix": "11.32.0.0/12"
+    },
+    {
+      "router": "dist-1-b1",
+      "routed_prefix": "11.33.0.0/16"
+    },
+    {
+      "router": "access-1-b1x",
+      "routed_prefix": "11.33.128.0/17"
+    },
+    {
+      "router": "dist-1-b2",
+      "routed_prefix": "11.34.0.0/16"
+    }
+  ],
+  "capture_links": [
+    {
+      "from": "top-0",
+      "to": "core"
+    },
+    {
+      "from": "top-1",
+      "to": "core"
+    }
+  ],
+  "seed": 42017
+}

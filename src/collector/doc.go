@@ -1,6 +1,4 @@
+// Package collector reads Ethernet ARP and IPv4 traffic from a pcap file or a
+// live interface and passes the observations to an ObservationSink: a local
+// capture point, or a RemoteSink streaming to the coordinator.
 package collector
-
-// Collectors are Packet Collection Engines
-// Goatherd supports multiple distributed collector, running on disparate hosts
-// Each collector must observe at least one capture point (usually a local NIC)
-// but may support multiple, for multihomed systems

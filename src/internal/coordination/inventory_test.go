@@ -2,6 +2,7 @@ package coordination
 
 import (
 	"encoding/json"
+	"github.com/databeast/goatherd/internal/discovery"
 	"net"
 	"testing"
 
@@ -90,10 +91,13 @@ func TestInventoryEmptyAndLateGatewayEvidence(t *testing.T) {
 	if before.CapturePoints[0].InferenceError == "" || before.Addresses[0].Sources[0].Destinations[0].TowardUpstream != 0 {
 		t.Fatalf("expected unclassified evidence: %+v", before)
 	}
+	// A late connection opening identifies the upstream and classifies the
+	// earlier packet too.
 	point.point.ObserveARP(mac, net.IPv4(10, 0, 0, 1))
+	point.point.ObserveIPv4Packet(discovery.IPv4Observation{DstMAC: mac, SrcIP: net.IPv4(10, 0, 0, 9), DstIP: net.IPv4(8, 8, 8, 8), TTL: 63, SYN: true})
 	after := read()
 	if after.CapturePoints[0].UpstreamMAC != mac.String() || after.CapturePoints[0].InferenceError != "" ||
-		after.Addresses[1].Sources[0].Destinations[0].TowardUpstream != 1 {
-		t.Fatalf("late ARP did not classify evidence: %+v", after)
+		after.Addresses[1].Sources[0].Destinations[0].TowardUpstream != 2 {
+		t.Fatalf("late gateway evidence did not classify earlier traffic: %+v", after)
 	}
 }

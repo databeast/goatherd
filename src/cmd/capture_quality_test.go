@@ -36,6 +36,7 @@ func TestStandaloneEmptyCaptureReportsQuality(t *testing.T) {
 			command.Flags().String("pcap", filename, "")
 			command.Flags().String("interface", "", "")
 			command.Flags().String("upstream-mac", "", "")
+			addCaptureModeFlags(command)
 			command.Flags().Uint8("max-hops", 6, "")
 			command.Flags().String("format", format, "")
 			command.Flags().Bool("evidence", false, "")

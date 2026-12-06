@@ -1,0 +1,310 @@
+{
+  "scenario": "nat-gateway",
+  "description": "A NAT gateway at 10.10.0.77 inside 10.10.0.0/24 translates hosts with mixed initial TTLs; a routed 10.20.0.0/24 sits one hop deeper.",
+  "capture_link": {
+    "from": "edge",
+    "to": "core"
+  },
+  "upstream_mac": "02:00:00:00:00:01",
+  "previous_mac": "02:00:00:00:00:02",
+  "links": [
+    {
+      "from": "edge",
+      "to": "core"
+    },
+    {
+      "from": "access",
+      "to": "edge"
+    },
+    {
+      "from": "nat-gw",
+      "to": "edge"
+    },
+    {
+      "from": "lan-0",
+      "to": "edge"
+    },
+    {
+      "from": "lan-1",
+      "to": "edge"
+    },
+    {
+      "from": "lan-2",
+      "to": "edge"
+    },
+    {
+      "from": "lan-3",
+      "to": "edge"
+    },
+    {
+      "from": "lan-4",
+      "to": "edge"
+    },
+    {
+      "from": "lan-5",
+      "to": "edge"
+    },
+    {
+      "from": "private-0",
+      "to": "nat-gw"
+    },
+    {
+      "from": "private-1",
+      "to": "nat-gw"
+    },
+    {
+      "from": "private-2",
+      "to": "nat-gw"
+    },
+    {
+      "from": "private-3",
+      "to": "nat-gw"
+    },
+    {
+      "from": "routed-0",
+      "to": "access"
+    },
+    {
+      "from": "routed-1",
+      "to": "access"
+    },
+    {
+      "from": "routed-2",
+      "to": "access"
+    }
+  ],
+  "sources": [
+    {
+      "host": "lan-0",
+      "configured_subnet": "10.10.0.0/24",
+      "original_address": "10.10.0.5",
+      "observed_address": "10.10.0.5",
+      "path_to_upstream": [
+        "lan-0",
+        "edge",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 63,
+      "packets": 3,
+      "source_translated": false
+    },
+    {
+      "host": "lan-1",
+      "configured_subnet": "10.10.0.0/24",
+      "original_address": "10.10.0.20",
+      "observed_address": "10.10.0.20",
+      "path_to_upstream": [
+        "lan-1",
+        "edge",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 63,
+      "packets": 3,
+      "source_translated": false
+    },
+    {
+      "host": "lan-2",
+      "configured_subnet": "10.10.0.0/24",
+      "original_address": "10.10.0.60",
+      "observed_address": "10.10.0.60",
+      "path_to_upstream": [
+        "lan-2",
+        "edge",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 63,
+      "packets": 3,
+      "source_translated": false
+    },
+    {
+      "host": "lan-3",
+      "configured_subnet": "10.10.0.0/24",
+      "original_address": "10.10.0.130",
+      "observed_address": "10.10.0.130",
+      "path_to_upstream": [
+        "lan-3",
+        "edge",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 63,
+      "packets": 3,
+      "source_translated": false
+    },
+    {
+      "host": "lan-4",
+      "configured_subnet": "10.10.0.0/24",
+      "original_address": "10.10.0.180",
+      "observed_address": "10.10.0.180",
+      "path_to_upstream": [
+        "lan-4",
+        "edge",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 63,
+      "packets": 3,
+      "source_translated": false
+    },
+    {
+      "host": "lan-5",
+      "configured_subnet": "10.10.0.0/24",
+      "original_address": "10.10.0.240",
+      "observed_address": "10.10.0.240",
+      "path_to_upstream": [
+        "lan-5",
+        "edge",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 63,
+      "packets": 3,
+      "source_translated": false
+    },
+    {
+      "host": "nat-gw",
+      "configured_subnet": "10.10.0.0/24",
+      "original_address": "10.10.0.77",
+      "observed_address": "10.10.0.77",
+      "path_to_upstream": [
+        "nat-gw",
+        "edge",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 63,
+      "packets": 2,
+      "source_translated": false
+    },
+    {
+      "host": "private-0",
+      "configured_subnet": "192.168.1.0/24",
+      "original_address": "192.168.1.10",
+      "observed_address": "10.10.0.77",
+      "path_to_upstream": [
+        "private-0",
+        "nat-gw",
+        "edge",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 62,
+      "packets": 4,
+      "source_translated": true
+    },
+    {
+      "host": "private-1",
+      "configured_subnet": "192.168.1.0/24",
+      "original_address": "192.168.1.11",
+      "observed_address": "10.10.0.77",
+      "path_to_upstream": [
+        "private-1",
+        "nat-gw",
+        "edge",
+        "core"
+      ],
+      "initial_ttl": 128,
+      "observed_ttl": 126,
+      "packets": 4,
+      "source_translated": true
+    },
+    {
+      "host": "private-2",
+      "configured_subnet": "192.168.1.0/24",
+      "original_address": "192.168.1.12",
+      "observed_address": "10.10.0.77",
+      "path_to_upstream": [
+        "private-2",
+        "nat-gw",
+        "edge",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 62,
+      "packets": 4,
+      "source_translated": true
+    },
+    {
+      "host": "private-3",
+      "configured_subnet": "192.168.1.0/24",
+      "original_address": "192.168.1.13",
+      "observed_address": "10.10.0.77",
+      "path_to_upstream": [
+        "private-3",
+        "nat-gw",
+        "edge",
+        "core"
+      ],
+      "initial_ttl": 128,
+      "observed_ttl": 126,
+      "packets": 4,
+      "source_translated": true
+    },
+    {
+      "host": "routed-0",
+      "configured_subnet": "10.20.0.0/24",
+      "original_address": "10.20.0.9",
+      "observed_address": "10.20.0.9",
+      "path_to_upstream": [
+        "routed-0",
+        "access",
+        "edge",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 62,
+      "packets": 3,
+      "source_translated": false
+    },
+    {
+      "host": "routed-1",
+      "configured_subnet": "10.20.0.0/24",
+      "original_address": "10.20.0.99",
+      "observed_address": "10.20.0.99",
+      "path_to_upstream": [
+        "routed-1",
+        "access",
+        "edge",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 62,
+      "packets": 3,
+      "source_translated": false
+    },
+    {
+      "host": "routed-2",
+      "configured_subnet": "10.20.0.0/24",
+      "original_address": "10.20.0.199",
+      "observed_address": "10.20.0.199",
+      "path_to_upstream": [
+        "routed-2",
+        "access",
+        "edge",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 62,
+      "packets": 3,
+      "source_translated": false
+    }
+  ],
+  "has_source_nat": true,
+  "routes": [
+    {
+      "router": "edge",
+      "routed_prefix": "10.0.0.0/8"
+    },
+    {
+      "router": "access",
+      "routed_prefix": "10.20.0.0/24"
+    },
+    {
+      "router": "nat-gw",
+      "routed_prefix": "192.168.1.0/24"
+    }
+  ]
+}

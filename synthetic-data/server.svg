@@ -1,0 +1,361 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="4100" height="2055" viewBox="0 0 4100 2055" role="img" aria-labelledby="title desc">
+<title id="title">Goatherd logical subnet hierarchy</title>
+<desc id="desc">The posited subnet hierarchy as a tree by estimated depth, with NAT leads; not verified topology.</desc>
+<style>text{font-family:monospace;font-size:14px;fill:#dce7f3}.title{font-size:25px;font-weight:bold;fill:#fff}.subtitle,.muted{fill:#aebfd0}.heading{font-weight:bold;fill:#79c9e8}.warning{fill:#ffd17a;font-weight:bold}.small{font-size:12px;fill:#aebfd0}.tree-prefix{font-size:13px;font-weight:bold;fill:#fff}</style>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#79c9e8"/></marker></defs>
+<rect width="4100" height="2055" fill="#101c2a"/>
+<text x="36" y="42" class="title">Goatherd | Logical subnet hierarchy</text>
+<text x="36" y="63" class="subtitle">Posited logical networks by previous Ethernet hop, from TTL steps and boundary evidence.</text>
+<text x="36" y="96" class="heading">RADIAL NETWORK OVERVIEW</text>
+<text x="36" y="117" class="muted">The previous sender is at the centre, and branches fan out where networks divide.</text>
+<text x="36" y="138" class="muted">Line width represents distinct source addresses (log scale).</text>
+<text x="36" y="159" class="muted">White: capture host | light blue: previous sender | blue: range | yellow: subnet | hollow: host</text>
+<text x="36" y="188" class="heading">Ethernet sender 02:00:00:00:00:01</text>
+<text x="36" y="209" class="small">80 distinct source IP addresses | labels are posited networks, not confirmed subnet boundaries</text>
+<line class="overview-edge" data-sources="80" x1="600.0" y1="560.0" x2="615.9" y2="639.7" stroke="#79c9e8" stroke-opacity=".7" stroke-width="6.00"/>
+<line class="overview-edge" data-sources="2" x1="615.9" y1="639.7" x2="612.7" y2="463.3" stroke="#79c9e8" stroke-opacity=".7" stroke-width="2.25"/>
+<line class="overview-edge" data-sources="22" x1="615.9" y1="639.7" x2="698.5" y2="503.1" stroke="#79c9e8" stroke-opacity=".7" stroke-width="4.57"/>
+<line class="overview-edge" data-sources="2" x1="698.5" y1="503.1" x2="649.7" y2="439.9" stroke="#79c9e8" stroke-opacity=".7" stroke-width="2.25"/>
+<line class="overview-edge" data-sources="18" x1="698.5" y1="503.1" x2="721.6" y2="478.7" stroke="#79c9e8" stroke-opacity=".7" stroke-width="4.35"/>
+<line class="overview-edge" data-sources="4" x1="721.6" y1="478.7" x2="698.9" y2="431.1" stroke="#79c9e8" stroke-opacity=".7" stroke-width="2.83"/>
+<line class="overview-edge" data-sources="8" x1="721.6" y1="478.7" x2="754.7" y2="441.3" stroke="#79c9e8" stroke-opacity=".7" stroke-width="3.50"/>
+<line class="overview-edge" data-sources="6" x1="721.6" y1="478.7" x2="772.7" y2="513.7" stroke="#79c9e8" stroke-opacity=".7" stroke-width="3.21"/>
+<line class="overview-edge" data-sources="2" x1="772.7" y1="513.7" x2="780.2" y2="485.4" stroke="#79c9e8" stroke-opacity=".7" stroke-width="2.25"/>
+<line class="overview-edge" data-sources="4" x1="772.7" y1="513.7" x2="825.6" y2="530.3" stroke="#79c9e8" stroke-opacity=".7" stroke-width="2.83"/>
+<line class="overview-edge" data-sources="2" x1="698.5" y1="503.1" x2="761.1" y2="581.2" stroke="#79c9e8" stroke-opacity=".7" stroke-width="2.25"/>
+<line class="overview-edge" data-sources="22" x1="615.9" y1="639.7" x2="643.5" y2="665.1" stroke="#79c9e8" stroke-opacity=".7" stroke-width="4.57"/>
+<line class="overview-edge" data-sources="2" x1="643.5" y1="665.1" x2="720.1" y2="609.7" stroke="#79c9e8" stroke-opacity=".7" stroke-width="2.25"/>
+<line class="overview-edge" data-sources="4" x1="643.5" y1="665.1" x2="728.9" y2="658.9" stroke="#79c9e8" stroke-opacity=".7" stroke-width="2.83"/>
+<line class="overview-edge" data-sources="14" x1="643.5" y1="665.1" x2="637.9" y2="701.3" stroke="#79c9e8" stroke-opacity=".7" stroke-width="4.08"/>
+<line class="overview-edge" data-sources="2" x1="637.9" y1="701.3" x2="698.9" y2="688.9" stroke="#79c9e8" stroke-opacity=".7" stroke-width="2.25"/>
+<line class="overview-edge" data-sources="4" x1="637.9" y1="701.3" x2="674.6" y2="740.2" stroke="#79c9e8" stroke-opacity=".7" stroke-width="2.83"/>
+<line class="overview-edge" data-sources="2" x1="637.9" y1="701.3" x2="621.2" y2="721.1" stroke="#79c9e8" stroke-opacity=".7" stroke-width="2.25"/>
+<line class="overview-edge" data-sources="6" x1="637.9" y1="701.3" x2="574.5" y2="753.3" stroke="#79c9e8" stroke-opacity=".7" stroke-width="3.21"/>
+<line class="overview-edge" data-sources="2" x1="643.5" y1="665.1" x2="550.3" y2="680.1" stroke="#79c9e8" stroke-opacity=".7" stroke-width="2.25"/>
+<line class="overview-edge" data-sources="2" x1="615.9" y1="639.7" x2="540.6" y2="637.4" stroke="#79c9e8" stroke-opacity=".7" stroke-width="2.25"/>
+<line class="overview-edge" data-sources="18" x1="615.9" y1="639.7" x2="487.2" y2="574.8" stroke="#79c9e8" stroke-opacity=".7" stroke-width="4.35"/>
+<line class="overview-edge" data-sources="2" x1="487.2" y1="574.8" x2="496.9" y2="639.1" stroke="#79c9e8" stroke-opacity=".7" stroke-width="2.25"/>
+<line class="overview-edge" data-sources="12" x1="487.2" y1="574.8" x2="424.7" y2="594.9" stroke="#79c9e8" stroke-opacity=".7" stroke-width="3.92"/>
+<line class="overview-edge" data-sources="6" x1="424.7" y1="594.9" x2="419.8" y2="634.6" stroke="#79c9e8" stroke-opacity=".7" stroke-width="3.21"/>
+<line class="overview-edge" data-sources="6" x1="424.7" y1="594.9" x2="388.8" y2="560.0" stroke="#79c9e8" stroke-opacity=".7" stroke-width="3.21"/>
+<line class="overview-edge" data-sources="4" x1="388.8" y1="560.0" x2="374.4" y2="589.7" stroke="#79c9e8" stroke-opacity=".7" stroke-width="2.83"/>
+<line class="overview-edge" data-sources="2" x1="388.8" y1="560.0" x2="342.2" y2="526.1" stroke="#79c9e8" stroke-opacity=".7" stroke-width="2.25"/>
+<line class="overview-edge" data-sources="4" x1="487.2" y1="574.8" x2="449.9" y2="497.8" stroke="#79c9e8" stroke-opacity=".7" stroke-width="2.83"/>
+<line class="overview-edge" data-sources="14" x1="615.9" y1="639.7" x2="543.1" y2="461.5" stroke="#79c9e8" stroke-opacity=".7" stroke-width="4.08"/>
+<line class="overview-edge" data-sources="2" x1="543.1" y1="461.5" x2="496.9" y2="480.9" stroke="#79c9e8" stroke-opacity=".7" stroke-width="2.25"/>
+<line class="overview-edge" data-sources="8" x1="543.1" y1="461.5" x2="526.9" y2="433.3" stroke="#79c9e8" stroke-opacity=".7" stroke-width="3.50"/>
+<line class="overview-edge" data-sources="2" x1="526.9" y1="433.3" x2="501.1" y2="431.1" stroke="#79c9e8" stroke-opacity=".7" stroke-width="2.25"/>
+<line class="overview-edge" data-sources="6" x1="526.9" y1="433.3" x2="525.4" y2="379.8" stroke="#79c9e8" stroke-opacity=".7" stroke-width="3.21"/>
+<line class="overview-edge" data-sources="4" x1="543.1" y1="461.5" x2="578.8" y2="398.9" stroke="#79c9e8" stroke-opacity=".7" stroke-width="2.83"/>
+<line class="overview-upstream-edge" data-sources="80" x1="600.0" y1="530.0" x2="600.0" y2="560.0" stroke="#79c9e8" stroke-width="6.00"/>
+<circle class="overview-upstream" cx="600.0" cy="530.0" r="8" fill="#fff"><title>Capture host: 02:00:00:00:00:10</title></circle>
+<circle class="overview-sender" cx="600.0" cy="560.0" r="11" fill="#79c9e8"><title>Ethernet sender 02:00:00:00:00:01</title></circle>
+<circle class="overview-range" data-prefix="10.0.0.0/7" cx="615.9" cy="639.7" r="7.0" fill="#3d7fb0" stroke="#79c9e8" stroke-width="2"><title>10.0.0.0/7 range, depth 2, weight n/a, 80 distinct source IP addresses (hops:sources 2:4 3:10 4:24 5:32 6:8 7:2)</title></circle>
+<text class="small" x="625.9" y="631.7">10.0.0.0/7</text>
+<circle class="overview-subnet" data-prefix="10.0.0.0/16" cx="612.7" cy="463.3" r="6.0" fill="#ffd17a" stroke="#ffd17a" stroke-width="2"><title>10.0.0.0/16 subnet, depth 2, weight 1.00, 2 distinct source IP addresses (hops:sources 2:2)</title></circle>
+<circle class="overview-range" data-prefix="10.16.0.0/14" cx="698.5" cy="503.1" r="7.0" fill="#3d7fb0" stroke="#79c9e8" stroke-width="2"><title>10.16.0.0/14 range, depth 3, weight 1.00, 22 distinct source IP addresses (hops:sources 3:2 4:6 5:10 6:4)</title></circle>
+<text class="small" x="708.5" y="495.1">10.16.0.0/14</text>
+<circle class="overview-subnet" data-prefix="10.16.0.0/16" cx="649.7" cy="439.9" r="6.0" fill="#ffd17a" stroke="#ffd17a" stroke-width="2"><title>10.16.0.0/16 subnet, depth 3, weight 1.00, 2 distinct source IP addresses (hops:sources 3:2)</title></circle>
+<circle class="overview-range" data-prefix="10.17.0.0/16" cx="721.6" cy="478.7" r="7.0" fill="#3d7fb0" stroke="#79c9e8" stroke-width="2"><title>10.17.0.0/16 range, depth 4, weight 1.00, 18 distinct source IP addresses (hops:sources 4:4 5:10 6:4)</title></circle>
+<text class="small" x="731.6" y="470.7">10.17.0.0/16</text>
+<circle class="overview-subnet" data-prefix="10.17.0.0/19" cx="698.9" cy="431.1" r="6.0" fill="#ffd17a" stroke="#ffd17a" stroke-width="2"><title>10.17.0.0/19 subnet, depth 4, weight 1.00, 4 distinct source IP addresses (hops:sources 4:4)</title></circle>
+<circle class="overview-subnet" data-prefix="10.17.64.0/22" cx="754.7" cy="441.3" r="6.0" fill="#ffd17a" stroke="#ffd17a" stroke-width="2"><title>10.17.64.0/22 subnet, depth 5, weight 1.00, 8 distinct source IP addresses (hops:sources 5:8)</title></circle>
+<circle class="overview-range" data-prefix="10.17.128.0/20" cx="772.7" cy="513.7" r="7.0" fill="#3d7fb0" stroke="#79c9e8" stroke-width="2"><title>10.17.128.0/20 range, depth 5, weight 0.67, 6 distinct source IP addresses (hops:sources 5:2 6:4)</title></circle>
+<text class="small" x="782.7" y="505.7">10.17.128.0/20</text>
+<circle class="overview-subnet" data-prefix="10.17.128.0/24" cx="780.2" cy="485.4" r="6.0" fill="#ffd17a" stroke="#ffd17a" stroke-width="2"><title>10.17.128.0/24 subnet, depth 5, weight 1.00, 2 distinct source IP addresses (hops:sources 5:2)</title></circle>
+<circle class="overview-subnet" data-prefix="10.17.136.0/25" cx="825.6" cy="530.3" r="6.0" fill="#ffd17a" stroke="#ffd17a" stroke-width="2"><title>10.17.136.0/25 subnet, depth 6, weight 1.00, 4 distinct source IP addresses (hops:sources 6:4)</title></circle>
+<circle class="overview-subnet" data-prefix="10.18.0.0/24" cx="761.1" cy="581.2" r="6.0" fill="#ffd17a" stroke="#ffd17a" stroke-width="2"><title>10.18.0.0/24 subnet, depth 4, weight 0.80, 2 distinct source IP addresses (hops:sources 4:2)</title></circle>
+<circle class="overview-range" data-prefix="10.32.0.0/11" cx="643.5" cy="665.1" r="7.0" fill="#3d7fb0" stroke="#79c9e8" stroke-width="2"><title>10.32.0.0/11 range, depth 3, weight 0.25, 22 distinct source IP addresses (hops:sources 3:4 4:8 5:10)</title></circle>
+<text class="small" x="653.5" y="657.1">10.32.0.0/11</text>
+<circle class="overview-subnet" data-prefix="10.32.0.0/20" cx="720.1" cy="609.7" r="6.0" fill="#ffd17a" stroke="#ffd17a" stroke-width="2"><title>10.32.0.0/20 subnet, depth 3, weight 1.00, 2 distinct source IP addresses (hops:sources 3:2)</title></circle>
+<circle class="overview-subnet" data-prefix="10.33.0.0/23" cx="728.9" cy="658.9" r="6.0" fill="#ffd17a" stroke="#ffd17a" stroke-width="2"><title>10.33.0.0/23 subnet, depth 4, weight 1.00, 4 distinct source IP addresses (hops:sources 4:4)</title></circle>
+<circle class="overview-range" data-prefix="10.34.0.0/15" cx="637.9" cy="701.3" r="7.0" fill="#3d7fb0" stroke="#79c9e8" stroke-width="2"><title>10.34.0.0/15 range, depth 4, weight 0.71, 14 distinct source IP addresses (hops:sources 4:4 5:10)</title></circle>
+<text class="small" x="647.9" y="693.3">10.34.0.0/15</text>
+<circle class="overview-subnet" data-prefix="10.34.0.0/22" cx="698.9" cy="688.9" r="6.0" fill="#ffd17a" stroke="#ffd17a" stroke-width="2"><title>10.34.0.0/22 subnet, depth 4, weight 1.00, 2 distinct source IP addresses (hops:sources 4:2)</title></circle>
+<circle class="overview-subnet" data-prefix="10.34.32.0/23" cx="674.6" cy="740.2" r="6.0" fill="#ffd17a" stroke="#ffd17a" stroke-width="2"><title>10.34.32.0/23 subnet, depth 5, weight 1.00, 4 distinct source IP addresses (hops:sources 5:4)</title></circle>
+<circle class="overview-subnet" data-prefix="10.35.0.0/24" cx="621.2" cy="721.1" r="6.0" fill="#ffd17a" stroke="#ffd17a" stroke-width="2"><title>10.35.0.0/24 subnet, depth 4, weight 1.00, 2 distinct source IP addresses (hops:sources 4:2)</title></circle>
+<circle class="overview-subnet" data-prefix="10.35.64.0/22" cx="574.5" cy="753.3" r="6.0" fill="#ffd17a" stroke="#ffd17a" stroke-width="2"><title>10.35.64.0/22 subnet, depth 5, weight 1.00, 6 distinct source IP addresses (hops:sources 5:6)</title></circle>
+<circle class="overview-subnet" data-prefix="10.48.0.0/16" cx="550.3" cy="680.1" r="6.0" fill="#ffd17a" stroke="#ffd17a" stroke-width="2"><title>10.48.0.0/16 subnet, depth 3, weight 0.90, 2 distinct source IP addresses (hops:sources 3:2)</title></circle>
+<circle class="overview-subnet" data-prefix="11.0.0.0/24" cx="540.6" cy="637.4" r="6.0" fill="#ffd17a" stroke="#ffd17a" stroke-width="2"><title>11.0.0.0/24 subnet, depth 2, weight 1.00, 2 distinct source IP addresses (hops:sources 2:2)</title></circle>
+<circle class="overview-range" data-prefix="11.16.0.0/14" cx="487.2" cy="574.8" r="7.0" fill="#3d7fb0" stroke="#79c9e8" stroke-width="2"><title>11.16.0.0/14 range, depth 3, weight 1.00, 18 distinct source IP addresses (hops:sources 3:2 4:4 5:6 6:4 7:2)</title></circle>
+<text class="small" x="497.2" y="566.8">11.16.0.0/14</text>
+<circle class="overview-subnet" data-prefix="11.16.0.0/20" cx="496.9" cy="639.1" r="6.0" fill="#ffd17a" stroke="#ffd17a" stroke-width="2"><title>11.16.0.0/20 subnet, depth 3, weight 1.00, 2 distinct source IP addresses (hops:sources 3:2)</title></circle>
+<circle class="overview-range" data-prefix="11.17.0.0/18" cx="424.7" cy="594.9" r="7.0" fill="#3d7fb0" stroke="#79c9e8" stroke-width="2"><title>11.17.0.0/18 range, depth 5, weight 1.00, 12 distinct source IP addresses (hops:sources 5:6 6:4 7:2)</title></circle>
+<text class="small" x="434.7" y="586.9">11.17.0.0/18</text>
+<circle class="overview-subnet" data-prefix="11.17.0.0/23" cx="419.8" cy="634.6" r="6.0" fill="#ffd17a" stroke="#ffd17a" stroke-width="2"><title>11.17.0.0/23 subnet, depth 5, weight 1.00, 6 distinct source IP addresses (hops:sources 5:6)</title></circle>
+<circle class="overview-range" data-prefix="11.17.32.0/20" cx="388.8" cy="560.0" r="7.0" fill="#3d7fb0" stroke="#79c9e8" stroke-width="2"><title>11.17.32.0/20 range, depth 6, weight 1.00, 6 distinct source IP addresses (hops:sources 6:4 7:2)</title></circle>
+<text class="small" x="398.8" y="552.0">11.17.32.0/20</text>
+<circle class="overview-subnet" data-prefix="11.17.32.0/23" cx="374.4" cy="589.7" r="6.0" fill="#ffd17a" stroke="#ffd17a" stroke-width="2"><title>11.17.32.0/23 subnet, depth 6, weight 1.00, 4 distinct source IP addresses (hops:sources 6:4)</title></circle>
+<circle class="overview-subnet" data-prefix="11.17.40.0/26" cx="342.2" cy="526.1" r="6.0" fill="#ffd17a" stroke="#ffd17a" stroke-width="2"><title>11.17.40.0/26 subnet, depth 7, weight 1.00, 2 distinct source IP addresses (hops:sources 7:2)</title></circle>
+<circle class="overview-subnet" data-prefix="11.18.0.0/21" cx="449.9" cy="497.8" r="6.0" fill="#ffd17a" stroke="#ffd17a" stroke-width="2"><title>11.18.0.0/21 subnet, depth 4, weight 1.00, 4 distinct source IP addresses (hops:sources 4:4)</title></circle>
+<circle class="overview-range" data-prefix="11.32.0.0/14" cx="543.1" cy="461.5" r="7.0" fill="#3d7fb0" stroke="#79c9e8" stroke-width="2"><title>11.32.0.0/14 range, depth 3, weight 0.40, 14 distinct source IP addresses (hops:sources 3:2 4:6 5:6)</title></circle>
+<text class="small" x="553.1" y="453.5">11.32.0.0/14</text>
+<circle class="overview-subnet" data-prefix="11.32.0.0/16" cx="496.9" cy="480.9" r="6.0" fill="#ffd17a" stroke="#ffd17a" stroke-width="2"><title>11.32.0.0/16 subnet, depth 3, weight 1.00, 2 distinct source IP addresses (hops:sources 3:2)</title></circle>
+<circle class="overview-range" data-prefix="11.33.0.0/16" cx="526.9" cy="433.3" r="7.0" fill="#3d7fb0" stroke="#79c9e8" stroke-width="2"><title>11.33.0.0/16 range, depth 4, weight 1.00, 8 distinct source IP addresses (hops:sources 4:2 5:6)</title></circle>
+<text class="small" x="536.9" y="425.3">11.33.0.0/16</text>
+<circle class="overview-subnet" data-prefix="11.33.0.0/24" cx="501.1" cy="431.1" r="6.0" fill="#ffd17a" stroke="#ffd17a" stroke-width="2"><title>11.33.0.0/24 subnet, depth 4, weight 1.00, 2 distinct source IP addresses (hops:sources 4:2)</title></circle>
+<circle class="overview-subnet" data-prefix="11.33.128.0/22" cx="525.4" cy="379.8" r="6.0" fill="#ffd17a" stroke="#ffd17a" stroke-width="2"><title>11.33.128.0/22 subnet, depth 5, weight 1.00, 6 distinct source IP addresses (hops:sources 5:6)</title></circle>
+<circle class="overview-subnet" data-prefix="11.34.0.0/20" cx="578.8" cy="398.9" r="6.0" fill="#ffd17a" stroke="#ffd17a" stroke-width="2"><title>11.34.0.0/20 subnet, depth 4, weight 0.80, 4 distinct source IP addresses (hops:sources 4:4)</title></circle>
+<path class="overview-label-edge" d="M 525.4 379.8 L 250.0 439.0" fill="none" stroke="#718496" stroke-width="1"/>
+<text class="small" text-anchor="start" x="60.0" y="443.0">11.33.128.0/22</text>
+<path class="overview-label-edge" d="M 578.8 398.9 L 250.0 461.0" fill="none" stroke="#718496" stroke-width="1"/>
+<text class="small" text-anchor="start" x="60.0" y="465.0">11.34.0.0/20</text>
+<path class="overview-label-edge" d="M 501.1 431.1 L 250.0 483.0" fill="none" stroke="#718496" stroke-width="1"/>
+<text class="small" text-anchor="start" x="60.0" y="487.0">11.33.0.0/24</text>
+<path class="overview-label-edge" d="M 496.9 480.9 L 250.0 505.0" fill="none" stroke="#718496" stroke-width="1"/>
+<text class="small" text-anchor="start" x="60.0" y="509.0">11.32.0.0/16</text>
+<path class="overview-label-edge" d="M 449.9 497.8 L 250.0 527.0" fill="none" stroke="#718496" stroke-width="1"/>
+<text class="small" text-anchor="start" x="60.0" y="531.0">11.18.0.0/21</text>
+<path class="overview-label-edge" d="M 342.2 526.1 L 250.0 549.0" fill="none" stroke="#718496" stroke-width="1"/>
+<text class="small" text-anchor="start" x="60.0" y="553.0">11.17.40.0/26</text>
+<path class="overview-label-edge" d="M 374.4 589.7 L 250.0 571.0" fill="none" stroke="#718496" stroke-width="1"/>
+<text class="small" text-anchor="start" x="60.0" y="575.0">11.17.32.0/23</text>
+<path class="overview-label-edge" d="M 419.8 634.6 L 250.0 593.0" fill="none" stroke="#718496" stroke-width="1"/>
+<text class="small" text-anchor="start" x="60.0" y="597.0">11.17.0.0/23</text>
+<path class="overview-label-edge" d="M 540.6 637.4 L 250.0 615.0" fill="none" stroke="#718496" stroke-width="1"/>
+<text class="small" text-anchor="start" x="60.0" y="619.0">11.0.0.0/24</text>
+<path class="overview-label-edge" d="M 496.9 639.1 L 250.0 637.0" fill="none" stroke="#718496" stroke-width="1"/>
+<text class="small" text-anchor="start" x="60.0" y="641.0">11.16.0.0/20</text>
+<path class="overview-label-edge" d="M 550.3 680.1 L 250.0 659.0" fill="none" stroke="#718496" stroke-width="1"/>
+<text class="small" text-anchor="start" x="60.0" y="663.0">10.48.0.0/16</text>
+<path class="overview-label-edge" d="M 574.5 753.3 L 250.0 681.0" fill="none" stroke="#718496" stroke-width="1"/>
+<text class="small" text-anchor="start" x="60.0" y="685.0">10.35.64.0/22</text>
+<path class="overview-label-edge" d="M 698.9 431.1 L 950.0 439.0" fill="none" stroke="#718496" stroke-width="1"/>
+<text class="small" text-anchor="end" x="1140.0" y="443.0">10.17.0.0/19</text>
+<path class="overview-label-edge" d="M 649.7 439.9 L 950.0 461.0" fill="none" stroke="#718496" stroke-width="1"/>
+<text class="small" text-anchor="end" x="1140.0" y="465.0">10.16.0.0/16</text>
+<path class="overview-label-edge" d="M 754.7 441.3 L 950.0 483.0" fill="none" stroke="#718496" stroke-width="1"/>
+<text class="small" text-anchor="end" x="1140.0" y="487.0">10.17.64.0/22</text>
+<path class="overview-label-edge" d="M 612.7 463.3 L 950.0 505.0" fill="none" stroke="#718496" stroke-width="1"/>
+<text class="small" text-anchor="end" x="1140.0" y="509.0">10.0.0.0/16</text>
+<path class="overview-label-edge" d="M 780.2 485.4 L 950.0 527.0" fill="none" stroke="#718496" stroke-width="1"/>
+<text class="small" text-anchor="end" x="1140.0" y="531.0">10.17.128.0/24</text>
+<path class="overview-label-edge" d="M 825.6 530.3 L 950.0 549.0" fill="none" stroke="#718496" stroke-width="1"/>
+<text class="small" text-anchor="end" x="1140.0" y="553.0">10.17.136.0/25</text>
+<path class="overview-label-edge" d="M 761.1 581.2 L 950.0 571.0" fill="none" stroke="#718496" stroke-width="1"/>
+<text class="small" text-anchor="end" x="1140.0" y="575.0">10.18.0.0/24</text>
+<path class="overview-label-edge" d="M 720.1 609.7 L 950.0 593.0" fill="none" stroke="#718496" stroke-width="1"/>
+<text class="small" text-anchor="end" x="1140.0" y="597.0">10.32.0.0/20</text>
+<path class="overview-label-edge" d="M 728.9 658.9 L 950.0 615.0" fill="none" stroke="#718496" stroke-width="1"/>
+<text class="small" text-anchor="end" x="1140.0" y="619.0">10.33.0.0/23</text>
+<path class="overview-label-edge" d="M 698.9 688.9 L 950.0 637.0" fill="none" stroke="#718496" stroke-width="1"/>
+<text class="small" text-anchor="end" x="1140.0" y="641.0">10.34.0.0/22</text>
+<path class="overview-label-edge" d="M 621.2 721.1 L 950.0 659.0" fill="none" stroke="#718496" stroke-width="1"/>
+<text class="small" text-anchor="end" x="1140.0" y="663.0">10.35.0.0/24</text>
+<path class="overview-label-edge" d="M 674.6 740.2 L 950.0 681.0" fill="none" stroke="#718496" stroke-width="1"/>
+<text class="small" text-anchor="end" x="1140.0" y="685.0">10.34.32.0/23</text>
+<text x="36" y="914" class="heading">CAPTURE CONTEXT</text>
+<text x="36" y="935" class="normal">Source: /mnt/h/Code/goatherd/synthetic-data/server.pcap | status: completed | captured packets: 662</text>
+<text x="36" y="956" class="muted">Capture statistics unavailable: statistics are unavailable for offline captures</text>
+<text x="36" y="977" class="normal">Capture mode: server (detected)</text>
+<text x="36" y="998" class="normal">Capture host MAC: 02:00:00:00:00:10 (observed) | addresses: 192.0.2.10</text>
+<text x="36" y="1019" class="normal">Gateway to the capture host: 02:00:00:00:00:01 | local client packets skipped: 12</text>
+<text x="36" y="1040" class="normal">Remote client packets: 319 | TTL not estimated: 0 | without previous-hop MAC: 0</text>
+<text x="36" y="1061" class="normal">Overall observed range: 10.0.0.0/7 | 80 distinct source IP addresses</text>
+<text x="36" y="1082" class="muted">Lines represent address containment, not network links or packet paths.</text>
+<text x="36" y="1103" class="muted">Depth is the estimated prior hops of a network&#39;s shallowest sources; each TTL step is one logical gateway.</text>
+<text x="36" y="1124" class="muted">Traffic without a previous-hop MAC or an estimated TTL is not placed in a hierarchy.</text>
+<text x="36" y="1145" class="muted">The previous Ethernet sender may be a host, bridge or router; it is not automatically a TTL hop.</text>
+<text x="36" y="1181" class="heading">SUBNET HIERARCHY TOWARD CAPTURE HOST</text>
+<text x="36" y="1202" class="muted">Ranges sit above the depth they lead to; subnets and hosts sit on their depth. Hover a node for its evidence.</text>
+<text x="36" y="1223" class="muted">Blue: range | yellow: subnet | dashed: host | NAT?: possible NAT gateway | Dn: depth n | +n small: embedded</text>
+<text x="36" y="1244" class="muted">/30-or-finer networks</text>
+<line class="depth-guide" x1="96" y1="1484.0" x2="4076.0" y2="1484.0" stroke="#2a4055" stroke-dasharray="2 6"/>
+<text x="16" y="1488" class="small">Depth 2</text>
+<line class="depth-guide" x1="96" y1="1576.0" x2="4076.0" y2="1576.0" stroke="#2a4055" stroke-dasharray="2 6"/>
+<text x="16" y="1580" class="small">Depth 3</text>
+<line class="depth-guide" x1="96" y1="1668.0" x2="4076.0" y2="1668.0" stroke="#2a4055" stroke-dasharray="2 6"/>
+<text x="16" y="1672" class="small">Depth 4</text>
+<line class="depth-guide" x1="96" y1="1760.0" x2="4076.0" y2="1760.0" stroke="#2a4055" stroke-dasharray="2 6"/>
+<text x="16" y="1764" class="small">Depth 5</text>
+<line class="depth-guide" x1="96" y1="1852.0" x2="4076.0" y2="1852.0" stroke="#2a4055" stroke-dasharray="2 6"/>
+<text x="16" y="1856" class="small">Depth 6</text>
+<line class="depth-guide" x1="96" y1="1944.0" x2="4076.0" y2="1944.0" stroke="#2a4055" stroke-dasharray="2 6"/>
+<text x="16" y="1948" class="small">Depth 7</text>
+<g class="tree-upstream-node-group"><title>Capture host: 02:00:00:00:00:10</title><rect class="tree-upstream-node" x="1888.5" y="1285.0" width="154" height="50" rx="6" fill="#f4f8fb" stroke="#79c9e8"/>
+<text class="small" text-anchor="middle" x="1965.5" y="1304.0" style="fill:#101c2a">Capture host</text>
+<text class="small" text-anchor="middle" x="1965.5" y="1321.0" style="fill:#101c2a">02:00:00:00:00:10</text>
+</g>
+<path class="upstream-scope-edge" d="M 1965.5 1335.0 V 1341.0 H 1965.5 V 1347.0" fill="none" stroke="#79c9e8" stroke-width="1.5"/>
+<g class="hierarchy-root-node-group"><title>Previous Ethernet sender 02:00:00:00:00:01; it may be a host, bridge, proxy or router.</title><rect class="hierarchy-root-node" x="1888.5" y="1347.0" width="154" height="50" rx="6" fill="#1b3042" stroke="#79c9e8"/>
+<text class="small" text-anchor="middle" x="1965.5" y="1366.0">Previous sender</text>
+<text class="small" text-anchor="middle" x="1965.5" y="1383.0">02:00:00:00:00:01</text>
+</g>
+<path class="hierarchy-edge" d="M 1965.5 1397.0 V 1405.0 H 1965.5 V 1413.0" fill="none" stroke="#79c9e8" stroke-width="1.5"/>
+<path class="hierarchy-edge" d="M 1965.5 1463.0 V 1461.0 H 181.0 V 1459.0" fill="none" stroke="#79c9e8" stroke-width="1.5"/>
+<path class="hierarchy-edge" d="M 1965.5 1463.0 V 1484.0 H 762.0 V 1505.0" fill="none" stroke="#79c9e8" stroke-width="1.5"/>
+<path class="hierarchy-edge" d="M 1965.5 1463.0 V 1484.0 H 1841.0 V 1505.0" fill="none" stroke="#79c9e8" stroke-width="1.5"/>
+<path class="hierarchy-edge" d="M 1965.5 1463.0 V 1461.0 H 2505.0 V 1459.0" fill="none" stroke="#79c9e8" stroke-width="1.5"/>
+<path class="hierarchy-edge" d="M 1965.5 1463.0 V 1484.0 H 3003.0 V 1505.0" fill="none" stroke="#79c9e8" stroke-width="1.5"/>
+<path class="hierarchy-edge" d="M 1965.5 1463.0 V 1484.0 H 3750.0 V 1505.0" fill="none" stroke="#79c9e8" stroke-width="1.5"/>
+<g class="hierarchy-node" data-prefix="10.0.0.0/7" data-kind="range" data-row="4" data-x="1965.5"><title>10.0.0.0/7 range, depth 2, weight n/a, 80 distinct source IP addresses (hops:sources 2:4 3:10 4:24 5:32 6:8 7:2)</title><rect class="hierarchy-range-node" x="1888.5" y="1413.0" width="154" height="50" rx="6" fill="#1b3042" stroke="#79c9e8"/>
+<text class="tree-prefix" text-anchor="middle" x="1965.5" y="1433.0">10.0.0.0/7</text>
+<text class="small" text-anchor="middle" x="1965.5" y="1451.0">range D2 80 src</text>
+</g>
+<g class="hierarchy-node" data-prefix="10.0.0.0/16" data-kind="subnet" data-row="5" data-x="181.0"><title>10.0.0.0/16 subnet, depth 2, weight 1.00, 2 distinct source IP addresses (hops:sources 2:2)</title><rect class="hierarchy-subnet-node" x="104.0" y="1459.0" width="154" height="50" rx="6" fill="#2a3a2a" stroke="#ffd17a"/>
+<text class="tree-prefix" text-anchor="middle" x="181.0" y="1479.0">10.0.0.0/16</text>
+<text class="small" text-anchor="middle" x="181.0" y="1497.0">subnet D2 2 src</text>
+</g>
+<path class="hierarchy-edge" d="M 762.0 1555.0 V 1553.0 H 347.0 V 1551.0" fill="none" stroke="#79c9e8" stroke-width="1.5"/>
+<path class="hierarchy-edge" d="M 762.0 1555.0 V 1576.0 H 720.5 V 1597.0" fill="none" stroke="#79c9e8" stroke-width="1.5"/>
+<path class="hierarchy-edge" d="M 762.0 1555.0 V 1599.0 H 1177.0 V 1643.0" fill="none" stroke="#79c9e8" stroke-width="1.5"/>
+<g class="hierarchy-node" data-prefix="10.16.0.0/14" data-kind="range" data-row="6" data-x="762.0"><title>10.16.0.0/14 range, depth 3, weight 1.00, 22 distinct source IP addresses (hops:sources 3:2 4:6 5:10 6:4)</title><rect class="hierarchy-range-node" x="685.0" y="1505.0" width="154" height="50" rx="6" fill="#1b3042" stroke="#79c9e8"/>
+<text class="tree-prefix" text-anchor="middle" x="762.0" y="1525.0">10.16.0.0/14</text>
+<text class="small" text-anchor="middle" x="762.0" y="1543.0">range D3 22 src</text>
+</g>
+<g class="hierarchy-node" data-prefix="10.16.0.0/16" data-kind="subnet" data-row="7" data-x="347.0"><title>10.16.0.0/16 subnet, depth 3, weight 1.00, 2 distinct source IP addresses (hops:sources 3:2)</title><rect class="hierarchy-subnet-node" x="270.0" y="1551.0" width="154" height="50" rx="6" fill="#2a3a2a" stroke="#ffd17a"/>
+<text class="tree-prefix" text-anchor="middle" x="347.0" y="1571.0">10.16.0.0/16</text>
+<text class="small" text-anchor="middle" x="347.0" y="1589.0">subnet D3 2 src</text>
+</g>
+<path class="hierarchy-edge" d="M 720.5 1647.0 V 1645.0 H 513.0 V 1643.0" fill="none" stroke="#79c9e8" stroke-width="1.5"/>
+<path class="hierarchy-edge" d="M 720.5 1647.0 V 1691.0 H 679.0 V 1735.0" fill="none" stroke="#79c9e8" stroke-width="1.5"/>
+<path class="hierarchy-edge" d="M 720.5 1647.0 V 1668.0 H 928.0 V 1689.0" fill="none" stroke="#79c9e8" stroke-width="1.5"/>
+<g class="hierarchy-node" data-prefix="10.17.0.0/16" data-kind="range" data-row="8" data-x="720.5"><title>10.17.0.0/16 range, depth 4, weight 1.00, 18 distinct source IP addresses (hops:sources 4:4 5:10 6:4)</title><rect class="hierarchy-range-node" x="643.5" y="1597.0" width="154" height="50" rx="6" fill="#1b3042" stroke="#79c9e8"/>
+<text class="tree-prefix" text-anchor="middle" x="720.5" y="1617.0">10.17.0.0/16</text>
+<text class="small" text-anchor="middle" x="720.5" y="1635.0">range D4 18 src</text>
+</g>
+<g class="hierarchy-node" data-prefix="10.17.0.0/19" data-kind="subnet" data-row="9" data-x="513.0"><title>10.17.0.0/19 subnet, depth 4, weight 1.00, 4 distinct source IP addresses (hops:sources 4:4)</title><rect class="hierarchy-subnet-node" x="436.0" y="1643.0" width="154" height="50" rx="6" fill="#2a3a2a" stroke="#ffd17a"/>
+<text class="tree-prefix" text-anchor="middle" x="513.0" y="1663.0">10.17.0.0/19</text>
+<text class="small" text-anchor="middle" x="513.0" y="1681.0">subnet D4 4 src</text>
+</g>
+<g class="hierarchy-node" data-prefix="10.17.64.0/22" data-kind="subnet" data-row="11" data-x="679.0"><title>10.17.64.0/22 subnet, depth 5, weight 1.00, 8 distinct source IP addresses (hops:sources 5:8)</title><rect class="hierarchy-subnet-node" x="602.0" y="1735.0" width="154" height="50" rx="6" fill="#2a3a2a" stroke="#ffd17a"/>
+<text class="tree-prefix" text-anchor="middle" x="679.0" y="1755.0">10.17.64.0/22</text>
+<text class="small" text-anchor="middle" x="679.0" y="1773.0">subnet D5 8 src</text>
+</g>
+<path class="hierarchy-edge" d="M 928.0 1739.0 V 1737.0 H 845.0 V 1735.0" fill="none" stroke="#79c9e8" stroke-width="1.5"/>
+<path class="hierarchy-edge" d="M 928.0 1739.0 V 1783.0 H 1011.0 V 1827.0" fill="none" stroke="#79c9e8" stroke-width="1.5"/>
+<g class="hierarchy-node" data-prefix="10.17.128.0/20" data-kind="range" data-row="10" data-x="928.0"><title>10.17.128.0/20 range, depth 5, weight 0.67, 6 distinct source IP addresses (hops:sources 5:2 6:4)</title><rect class="hierarchy-range-node" x="851.0" y="1689.0" width="154" height="50" rx="6" fill="#1b3042" stroke="#79c9e8"/>
+<text class="tree-prefix" text-anchor="middle" x="928.0" y="1709.0">10.17.128.0/20</text>
+<text class="small" text-anchor="middle" x="928.0" y="1727.0">range D5 6 src</text>
+</g>
+<g class="hierarchy-node" data-prefix="10.17.128.0/24" data-kind="subnet" data-row="11" data-x="845.0"><title>10.17.128.0/24 subnet, depth 5, weight 1.00, 2 distinct source IP addresses (hops:sources 5:2)</title><rect class="hierarchy-subnet-node" x="768.0" y="1735.0" width="154" height="50" rx="6" fill="#2a3a2a" stroke="#ffd17a"/>
+<text class="tree-prefix" text-anchor="middle" x="845.0" y="1755.0">10.17.128.0/24</text>
+<text class="small" text-anchor="middle" x="845.0" y="1773.0">subnet D5 2 src</text>
+</g>
+<g class="hierarchy-node" data-prefix="10.17.136.0/25" data-kind="subnet" data-row="13" data-x="1011.0"><title>10.17.136.0/25 subnet, depth 6, weight 1.00, 4 distinct source IP addresses (hops:sources 6:4)</title><rect class="hierarchy-subnet-node" x="934.0" y="1827.0" width="154" height="50" rx="6" fill="#2a3a2a" stroke="#ffd17a"/>
+<text class="tree-prefix" text-anchor="middle" x="1011.0" y="1847.0">10.17.136.0/25</text>
+<text class="small" text-anchor="middle" x="1011.0" y="1865.0">subnet D6 4 src</text>
+</g>
+<g class="hierarchy-node" data-prefix="10.18.0.0/24" data-kind="subnet" data-row="9" data-x="1177.0"><title>10.18.0.0/24 subnet, depth 4, weight 0.80, 2 distinct source IP addresses (hops:sources 4:2)</title><rect class="hierarchy-subnet-node" x="1100.0" y="1643.0" width="154" height="50" rx="6" fill="#2a3a2a" stroke="#ffd17a"/>
+<text class="tree-prefix" text-anchor="middle" x="1177.0" y="1663.0">10.18.0.0/24</text>
+<text class="small" text-anchor="middle" x="1177.0" y="1681.0">subnet D4 2 src</text>
+</g>
+<path class="hierarchy-edge" d="M 1841.0 1555.0 V 1553.0 H 1343.0 V 1551.0" fill="none" stroke="#79c9e8" stroke-width="1.5"/>
+<path class="hierarchy-edge" d="M 1841.0 1555.0 V 1599.0 H 1509.0 V 1643.0" fill="none" stroke="#79c9e8" stroke-width="1.5"/>
+<path class="hierarchy-edge" d="M 1841.0 1555.0 V 1576.0 H 1924.0 V 1597.0" fill="none" stroke="#79c9e8" stroke-width="1.5"/>
+<path class="hierarchy-edge" d="M 1841.0 1555.0 V 1553.0 H 2339.0 V 1551.0" fill="none" stroke="#79c9e8" stroke-width="1.5"/>
+<g class="hierarchy-node" data-prefix="10.32.0.0/11" data-kind="range" data-row="6" data-x="1841.0"><title>10.32.0.0/11 range, depth 3, weight 0.25, 22 distinct source IP addresses (hops:sources 3:4 4:8 5:10)</title><rect class="hierarchy-range-node" x="1764.0" y="1505.0" width="154" height="50" rx="6" fill="#1b3042" stroke="#79c9e8"/>
+<text class="tree-prefix" text-anchor="middle" x="1841.0" y="1525.0">10.32.0.0/11</text>
+<text class="small" text-anchor="middle" x="1841.0" y="1543.0">range D3 22 src</text>
+</g>
+<g class="hierarchy-node" data-prefix="10.32.0.0/20" data-kind="subnet" data-row="7" data-x="1343.0"><title>10.32.0.0/20 subnet, depth 3, weight 1.00, 2 distinct source IP addresses (hops:sources 3:2)</title><rect class="hierarchy-subnet-node" x="1266.0" y="1551.0" width="154" height="50" rx="6" fill="#2a3a2a" stroke="#ffd17a"/>
+<text class="tree-prefix" text-anchor="middle" x="1343.0" y="1571.0">10.32.0.0/20</text>
+<text class="small" text-anchor="middle" x="1343.0" y="1589.0">subnet D3 2 src</text>
+</g>
+<g class="hierarchy-node" data-prefix="10.33.0.0/23" data-kind="subnet" data-row="9" data-x="1509.0"><title>10.33.0.0/23 subnet, depth 4, weight 1.00, 4 distinct source IP addresses (hops:sources 4:4)</title><rect class="hierarchy-subnet-node" x="1432.0" y="1643.0" width="154" height="50" rx="6" fill="#2a3a2a" stroke="#ffd17a"/>
+<text class="tree-prefix" text-anchor="middle" x="1509.0" y="1663.0">10.33.0.0/23</text>
+<text class="small" text-anchor="middle" x="1509.0" y="1681.0">subnet D4 4 src</text>
+</g>
+<path class="hierarchy-edge" d="M 1924.0 1647.0 V 1645.0 H 1675.0 V 1643.0" fill="none" stroke="#79c9e8" stroke-width="1.5"/>
+<path class="hierarchy-edge" d="M 1924.0 1647.0 V 1691.0 H 1841.0 V 1735.0" fill="none" stroke="#79c9e8" stroke-width="1.5"/>
+<path class="hierarchy-edge" d="M 1924.0 1647.0 V 1645.0 H 2007.0 V 1643.0" fill="none" stroke="#79c9e8" stroke-width="1.5"/>
+<path class="hierarchy-edge" d="M 1924.0 1647.0 V 1691.0 H 2173.0 V 1735.0" fill="none" stroke="#79c9e8" stroke-width="1.5"/>
+<g class="hierarchy-node" data-prefix="10.34.0.0/15" data-kind="range" data-row="8" data-x="1924.0"><title>10.34.0.0/15 range, depth 4, weight 0.71, 14 distinct source IP addresses (hops:sources 4:4 5:10)</title><rect class="hierarchy-range-node" x="1847.0" y="1597.0" width="154" height="50" rx="6" fill="#1b3042" stroke="#79c9e8"/>
+<text class="tree-prefix" text-anchor="middle" x="1924.0" y="1617.0">10.34.0.0/15</text>
+<text class="small" text-anchor="middle" x="1924.0" y="1635.0">range D4 14 src</text>
+</g>
+<g class="hierarchy-node" data-prefix="10.34.0.0/22" data-kind="subnet" data-row="9" data-x="1675.0"><title>10.34.0.0/22 subnet, depth 4, weight 1.00, 2 distinct source IP addresses (hops:sources 4:2)</title><rect class="hierarchy-subnet-node" x="1598.0" y="1643.0" width="154" height="50" rx="6" fill="#2a3a2a" stroke="#ffd17a"/>
+<text class="tree-prefix" text-anchor="middle" x="1675.0" y="1663.0">10.34.0.0/22</text>
+<text class="small" text-anchor="middle" x="1675.0" y="1681.0">subnet D4 2 src</text>
+</g>
+<g class="hierarchy-node" data-prefix="10.34.32.0/23" data-kind="subnet" data-row="11" data-x="1841.0"><title>10.34.32.0/23 subnet, depth 5, weight 1.00, 4 distinct source IP addresses (hops:sources 5:4)</title><rect class="hierarchy-subnet-node" x="1764.0" y="1735.0" width="154" height="50" rx="6" fill="#2a3a2a" stroke="#ffd17a"/>
+<text class="tree-prefix" text-anchor="middle" x="1841.0" y="1755.0">10.34.32.0/23</text>
+<text class="small" text-anchor="middle" x="1841.0" y="1773.0">subnet D5 4 src</text>
+</g>
+<g class="hierarchy-node" data-prefix="10.35.0.0/24" data-kind="subnet" data-row="9" data-x="2007.0"><title>10.35.0.0/24 subnet, depth 4, weight 1.00, 2 distinct source IP addresses (hops:sources 4:2)</title><rect class="hierarchy-subnet-node" x="1930.0" y="1643.0" width="154" height="50" rx="6" fill="#2a3a2a" stroke="#ffd17a"/>
+<text class="tree-prefix" text-anchor="middle" x="2007.0" y="1663.0">10.35.0.0/24</text>
+<text class="small" text-anchor="middle" x="2007.0" y="1681.0">subnet D4 2 src</text>
+</g>
+<g class="hierarchy-node" data-prefix="10.35.64.0/22" data-kind="subnet" data-row="11" data-x="2173.0"><title>10.35.64.0/22 subnet, depth 5, weight 1.00, 6 distinct source IP addresses (hops:sources 5:6)</title><rect class="hierarchy-subnet-node" x="2096.0" y="1735.0" width="154" height="50" rx="6" fill="#2a3a2a" stroke="#ffd17a"/>
+<text class="tree-prefix" text-anchor="middle" x="2173.0" y="1755.0">10.35.64.0/22</text>
+<text class="small" text-anchor="middle" x="2173.0" y="1773.0">subnet D5 6 src</text>
+</g>
+<g class="hierarchy-node" data-prefix="10.48.0.0/16" data-kind="subnet" data-row="7" data-x="2339.0"><title>10.48.0.0/16 subnet, depth 3, weight 0.90, 2 distinct source IP addresses (hops:sources 3:2)</title><rect class="hierarchy-subnet-node" x="2262.0" y="1551.0" width="154" height="50" rx="6" fill="#2a3a2a" stroke="#ffd17a"/>
+<text class="tree-prefix" text-anchor="middle" x="2339.0" y="1571.0">10.48.0.0/16</text>
+<text class="small" text-anchor="middle" x="2339.0" y="1589.0">subnet D3 2 src</text>
+</g>
+<g class="hierarchy-node" data-prefix="11.0.0.0/24" data-kind="subnet" data-row="5" data-x="2505.0"><title>11.0.0.0/24 subnet, depth 2, weight 1.00, 2 distinct source IP addresses (hops:sources 2:2)</title><rect class="hierarchy-subnet-node" x="2428.0" y="1459.0" width="154" height="50" rx="6" fill="#2a3a2a" stroke="#ffd17a"/>
+<text class="tree-prefix" text-anchor="middle" x="2505.0" y="1479.0">11.0.0.0/24</text>
+<text class="small" text-anchor="middle" x="2505.0" y="1497.0">subnet D2 2 src</text>
+</g>
+<path class="hierarchy-edge" d="M 3003.0 1555.0 V 1553.0 H 2671.0 V 1551.0" fill="none" stroke="#79c9e8" stroke-width="1.5"/>
+<path class="hierarchy-edge" d="M 3003.0 1555.0 V 1622.0 H 2961.5 V 1689.0" fill="none" stroke="#79c9e8" stroke-width="1.5"/>
+<path class="hierarchy-edge" d="M 3003.0 1555.0 V 1599.0 H 3335.0 V 1643.0" fill="none" stroke="#79c9e8" stroke-width="1.5"/>
+<g class="hierarchy-node" data-prefix="11.16.0.0/14" data-kind="range" data-row="6" data-x="3003.0"><title>11.16.0.0/14 range, depth 3, weight 1.00, 18 distinct source IP addresses (hops:sources 3:2 4:4 5:6 6:4 7:2)</title><rect class="hierarchy-range-node" x="2926.0" y="1505.0" width="154" height="50" rx="6" fill="#1b3042" stroke="#79c9e8"/>
+<text class="tree-prefix" text-anchor="middle" x="3003.0" y="1525.0">11.16.0.0/14</text>
+<text class="small" text-anchor="middle" x="3003.0" y="1543.0">range D3 18 src</text>
+</g>
+<g class="hierarchy-node" data-prefix="11.16.0.0/20" data-kind="subnet" data-row="7" data-x="2671.0"><title>11.16.0.0/20 subnet, depth 3, weight 1.00, 2 distinct source IP addresses (hops:sources 3:2)</title><rect class="hierarchy-subnet-node" x="2594.0" y="1551.0" width="154" height="50" rx="6" fill="#2a3a2a" stroke="#ffd17a"/>
+<text class="tree-prefix" text-anchor="middle" x="2671.0" y="1571.0">11.16.0.0/20</text>
+<text class="small" text-anchor="middle" x="2671.0" y="1589.0">subnet D3 2 src</text>
+</g>
+<path class="hierarchy-edge" d="M 2961.5 1739.0 V 1737.0 H 2837.0 V 1735.0" fill="none" stroke="#79c9e8" stroke-width="1.5"/>
+<path class="hierarchy-edge" d="M 2961.5 1739.0 V 1760.0 H 3086.0 V 1781.0" fill="none" stroke="#79c9e8" stroke-width="1.5"/>
+<g class="hierarchy-node" data-prefix="11.17.0.0/18" data-kind="range" data-row="10" data-x="2961.5"><title>11.17.0.0/18 range, depth 5, weight 1.00, 12 distinct source IP addresses (hops:sources 5:6 6:4 7:2)</title><rect class="hierarchy-range-node" x="2884.5" y="1689.0" width="154" height="50" rx="6" fill="#1b3042" stroke="#79c9e8"/>
+<text class="tree-prefix" text-anchor="middle" x="2961.5" y="1709.0">11.17.0.0/18</text>
+<text class="small" text-anchor="middle" x="2961.5" y="1727.0">range D5 12 src</text>
+</g>
+<g class="hierarchy-node" data-prefix="11.17.0.0/23" data-kind="subnet" data-row="11" data-x="2837.0"><title>11.17.0.0/23 subnet, depth 5, weight 1.00, 6 distinct source IP addresses (hops:sources 5:6)</title><rect class="hierarchy-subnet-node" x="2760.0" y="1735.0" width="154" height="50" rx="6" fill="#2a3a2a" stroke="#ffd17a"/>
+<text class="tree-prefix" text-anchor="middle" x="2837.0" y="1755.0">11.17.0.0/23</text>
+<text class="small" text-anchor="middle" x="2837.0" y="1773.0">subnet D5 6 src</text>
+</g>
+<path class="hierarchy-edge" d="M 3086.0 1831.0 V 1829.0 H 3003.0 V 1827.0" fill="none" stroke="#79c9e8" stroke-width="1.5"/>
+<path class="hierarchy-edge" d="M 3086.0 1831.0 V 1875.0 H 3169.0 V 1919.0" fill="none" stroke="#79c9e8" stroke-width="1.5"/>
+<g class="hierarchy-node" data-prefix="11.17.32.0/20" data-kind="range" data-row="12" data-x="3086.0"><title>11.17.32.0/20 range, depth 6, weight 1.00, 6 distinct source IP addresses (hops:sources 6:4 7:2)</title><rect class="hierarchy-range-node" x="3009.0" y="1781.0" width="154" height="50" rx="6" fill="#1b3042" stroke="#79c9e8"/>
+<text class="tree-prefix" text-anchor="middle" x="3086.0" y="1801.0">11.17.32.0/20</text>
+<text class="small" text-anchor="middle" x="3086.0" y="1819.0">range D6 6 src</text>
+</g>
+<g class="hierarchy-node" data-prefix="11.17.32.0/23" data-kind="subnet" data-row="13" data-x="3003.0"><title>11.17.32.0/23 subnet, depth 6, weight 1.00, 4 distinct source IP addresses (hops:sources 6:4)</title><rect class="hierarchy-subnet-node" x="2926.0" y="1827.0" width="154" height="50" rx="6" fill="#2a3a2a" stroke="#ffd17a"/>
+<text class="tree-prefix" text-anchor="middle" x="3003.0" y="1847.0">11.17.32.0/23</text>
+<text class="small" text-anchor="middle" x="3003.0" y="1865.0">subnet D6 4 src</text>
+</g>
+<g class="hierarchy-node" data-prefix="11.17.40.0/26" data-kind="subnet" data-row="15" data-x="3169.0"><title>11.17.40.0/26 subnet, depth 7, weight 1.00, 2 distinct source IP addresses (hops:sources 7:2)</title><rect class="hierarchy-subnet-node" x="3092.0" y="1919.0" width="154" height="50" rx="6" fill="#2a3a2a" stroke="#ffd17a"/>
+<text class="tree-prefix" text-anchor="middle" x="3169.0" y="1939.0">11.17.40.0/26</text>
+<text class="small" text-anchor="middle" x="3169.0" y="1957.0">subnet D7 2 src</text>
+</g>
+<g class="hierarchy-node" data-prefix="11.18.0.0/21" data-kind="subnet" data-row="9" data-x="3335.0"><title>11.18.0.0/21 subnet, depth 4, weight 1.00, 4 distinct source IP addresses (hops:sources 4:4)</title><rect class="hierarchy-subnet-node" x="3258.0" y="1643.0" width="154" height="50" rx="6" fill="#2a3a2a" stroke="#ffd17a"/>
+<text class="tree-prefix" text-anchor="middle" x="3335.0" y="1663.0">11.18.0.0/21</text>
+<text class="small" text-anchor="middle" x="3335.0" y="1681.0">subnet D4 4 src</text>
+</g>
+<path class="hierarchy-edge" d="M 3750.0 1555.0 V 1553.0 H 3501.0 V 1551.0" fill="none" stroke="#79c9e8" stroke-width="1.5"/>
+<path class="hierarchy-edge" d="M 3750.0 1555.0 V 1576.0 H 3750.0 V 1597.0" fill="none" stroke="#79c9e8" stroke-width="1.5"/>
+<path class="hierarchy-edge" d="M 3750.0 1555.0 V 1599.0 H 3999.0 V 1643.0" fill="none" stroke="#79c9e8" stroke-width="1.5"/>
+<g class="hierarchy-node" data-prefix="11.32.0.0/14" data-kind="range" data-row="6" data-x="3750.0"><title>11.32.0.0/14 range, depth 3, weight 0.40, 14 distinct source IP addresses (hops:sources 3:2 4:6 5:6)</title><rect class="hierarchy-range-node" x="3673.0" y="1505.0" width="154" height="50" rx="6" fill="#1b3042" stroke="#79c9e8"/>
+<text class="tree-prefix" text-anchor="middle" x="3750.0" y="1525.0">11.32.0.0/14</text>
+<text class="small" text-anchor="middle" x="3750.0" y="1543.0">range D3 14 src</text>
+</g>
+<g class="hierarchy-node" data-prefix="11.32.0.0/16" data-kind="subnet" data-row="7" data-x="3501.0"><title>11.32.0.0/16 subnet, depth 3, weight 1.00, 2 distinct source IP addresses (hops:sources 3:2)</title><rect class="hierarchy-subnet-node" x="3424.0" y="1551.0" width="154" height="50" rx="6" fill="#2a3a2a" stroke="#ffd17a"/>
+<text class="tree-prefix" text-anchor="middle" x="3501.0" y="1571.0">11.32.0.0/16</text>
+<text class="small" text-anchor="middle" x="3501.0" y="1589.0">subnet D3 2 src</text>
+</g>
+<path class="hierarchy-edge" d="M 3750.0 1647.0 V 1645.0 H 3667.0 V 1643.0" fill="none" stroke="#79c9e8" stroke-width="1.5"/>
+<path class="hierarchy-edge" d="M 3750.0 1647.0 V 1691.0 H 3833.0 V 1735.0" fill="none" stroke="#79c9e8" stroke-width="1.5"/>
+<g class="hierarchy-node" data-prefix="11.33.0.0/16" data-kind="range" data-row="8" data-x="3750.0"><title>11.33.0.0/16 range, depth 4, weight 1.00, 8 distinct source IP addresses (hops:sources 4:2 5:6)</title><rect class="hierarchy-range-node" x="3673.0" y="1597.0" width="154" height="50" rx="6" fill="#1b3042" stroke="#79c9e8"/>
+<text class="tree-prefix" text-anchor="middle" x="3750.0" y="1617.0">11.33.0.0/16</text>
+<text class="small" text-anchor="middle" x="3750.0" y="1635.0">range D4 8 src</text>
+</g>
+<g class="hierarchy-node" data-prefix="11.33.0.0/24" data-kind="subnet" data-row="9" data-x="3667.0"><title>11.33.0.0/24 subnet, depth 4, weight 1.00, 2 distinct source IP addresses (hops:sources 4:2)</title><rect class="hierarchy-subnet-node" x="3590.0" y="1643.0" width="154" height="50" rx="6" fill="#2a3a2a" stroke="#ffd17a"/>
+<text class="tree-prefix" text-anchor="middle" x="3667.0" y="1663.0">11.33.0.0/24</text>
+<text class="small" text-anchor="middle" x="3667.0" y="1681.0">subnet D4 2 src</text>
+</g>
+<g class="hierarchy-node" data-prefix="11.33.128.0/22" data-kind="subnet" data-row="11" data-x="3833.0"><title>11.33.128.0/22 subnet, depth 5, weight 1.00, 6 distinct source IP addresses (hops:sources 5:6)</title><rect class="hierarchy-subnet-node" x="3756.0" y="1735.0" width="154" height="50" rx="6" fill="#2a3a2a" stroke="#ffd17a"/>
+<text class="tree-prefix" text-anchor="middle" x="3833.0" y="1755.0">11.33.128.0/22</text>
+<text class="small" text-anchor="middle" x="3833.0" y="1773.0">subnet D5 6 src</text>
+</g>
+<g class="hierarchy-node" data-prefix="11.34.0.0/20" data-kind="subnet" data-row="9" data-x="3999.0"><title>11.34.0.0/20 subnet, depth 4, weight 0.80, 4 distinct source IP addresses (hops:sources 4:4)</title><rect class="hierarchy-subnet-node" x="3922.0" y="1643.0" width="154" height="50" rx="6" fill="#2a3a2a" stroke="#ffd17a"/>
+<text class="tree-prefix" text-anchor="middle" x="3999.0" y="1663.0">11.34.0.0/20</text>
+<text class="small" text-anchor="middle" x="3999.0" y="1681.0">subnet D4 4 src</text>
+</g>
+<text x="36" y="1989" class="muted">Networks are posited from observed addresses, not verified subnet boundaries or topology.</text>
+<text x="36" y="2010" class="muted">Possible NAT gateways are unconfirmed leads; their absence does not prove NAT is absent.</text>
+</svg>

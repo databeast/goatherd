@@ -29,7 +29,7 @@ func TestWriteText(t *testing.T) {
 	}
 	report := discovery.Report{
 		UpstreamMAC: "02:00:00:00:00:01", UpstreamIPs: []string{"192.0.2.1"},
-		Selection: "observed", Candidates: []discovery.Candidate{{MAC: "02:00:00:00:00:01", Packets: 3}},
+		Selection: "observed", Candidates: []discovery.Candidate{{MAC: "02:00:00:00:00:01", SYNPackets: 3, ARP: true}},
 		ForwardedPackets: 3, UnknownTTL: 1, Overall: layer,
 		Layers: []discovery.Layer{{Hops: &hops, Prefix: layer.Prefix, Topology: layer.Topology}},
 	}
@@ -40,7 +40,7 @@ func TestWriteText(t *testing.T) {
 	for _, expected := range []string{
 		"Upstream: 02:00:00:00:00:01 (observed)", "ARP addresses: 192.0.2.1",
 		"Forwarded packets: 3", "Unestimated TTL packets: 1",
-		"02:00:00:00:00:01: 3", "not verified routes",
+		"Upstream candidates (outbound TCP SYN packets):", "02:00:00:00:00:01: 3 (ARP advertised)", "not verified routes",
 		"Candidate: 10.0.0.0/30; packets: 3; distinct sources: 2",
 		"Reference: 10.0.0.1; XOR variance: 0.0.0.3",
 		"      10.0.0.1/32 (packets: 2; distinct sources: 1)",
@@ -62,7 +62,7 @@ func TestWriteTextNoARPAndWriteError(t *testing.T) {
 	if !strings.Contains(out.String(), "ARP addresses: none observed") {
 		t.Fatal("missing no ARP indicator")
 	}
-	if strings.Contains(out.String(), "Upstream candidates (forwarded packets):") {
+	if strings.Contains(out.String(), "Upstream candidates") {
 		t.Fatal("candidate heading displayed without candidates")
 	}
 	if err := WriteText(failingWriter{}, discovery.Report{}); !errors.Is(err, errWrite) {

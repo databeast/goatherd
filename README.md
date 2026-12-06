@@ -57,6 +57,87 @@ go build -o goatherd .
 ./goatherd --help
 ```
 
+### Synthetic topology fixtures
+
+The test suite includes deterministic Ethernet captures with a known fabric link, router paths, configured source
+subnets, packet counts, and TTLs. A routed-subnet fixture provides a no-NAT baseline. Two further fixtures produce identical
+observations: one has source NAT and the other
+has a routed `/32` host without NAT. Both produce the same observations, so neither is flagged as NAT: the single
+deeper address is an embedded small network inside `10.1.0.0/24`. The deeper sources share a depth and are grouped;
+the tests check that behavior rather than claiming that configured subnets can always be recovered from passive traffic.
+The `nat-gateway` fixture places a NAT gateway at `10.10.0.77` inside `10.10.0.0/24`. The gateway sends its own
+traffic and translates hosts behind it with initial TTLs of 64 and 128, so one address appears at two depths and
+two initial TTLs; a routed `10.20.0.0/24` sits one hop deeper.
+
+Generate the captures and their ground-truth JSON manifests for manual inspection:
+
+```sh
+mkdir synthetic-data
+cd src
+go run ./tools/synthetic -out ../synthetic-data
+go run . standalone --pcap ../synthetic-data/translated.pcap --format jsonld
+```
+
+The generator refuses to overwrite existing files. Each pcap contains Ethernet frames crossing the specified
+`edge`-to-`core` fabric link, including ARP from the upstream; each outbound packet is a TCP SYN opening a client
+connection, which drives automatic upstream selection. The `return-traffic` fixture adds inbound downloads at ten
+times the outbound volume, inbound SYNs to an internal server and ARP from `edge`, so packet volume points at `edge`
+while SYN volume still selects `core`. The manifest records original and
+observed source addresses, source NAT, configured subnets, paths and TTLs; the assumed initial TTL is 64.
+These deliberately small fixtures are controlled examples, not a representative accuracy benchmark.
+
+The `hierarchy` fixture adds a shared fabric with two downstream top routers advertising distinct `/8` blocks, each a
+separate Ethernet source MAC. Beneath them is a jagged tree of 25 routers and 40 subnets from `/16` to `/26`: stub
+regions, distribution routers with and without an access layer, several subnets on one router, and depths from one
+to six prior hops, growing less regular further down. Every router has a route. Two sources per subnet, at its first
+and last usable addresses, send toward the core with per-router TTL decrements. Its truth manifest records actual
+routes and paths; inferred prefixes are still only observed-address groupings.
+Use `go run ./tools/synthetic -out ../synthetic-data -scenario hierarchy` to generate just that fixture.
+All 40 configured subnets appear in the full evidence prefix tree. Same-depth sibling routes and subnets without
+boundary evidence between them are merged into one node: two region routers, two distribution routers and three
+groups of subnets on one router. The hierarchy reports no false positives.
+
+The `hierarchy-traffic` fixture uses the same topology with seed 42017: 3–12 hosts per subnet, at least one active
+host per subnet, chatty and occasional senders, silent hosts, initial TTLs of 64, 128 and 255, and interleaved packets.
+The truth manifest lists every configured host, including silent ones. Generate and evaluate it with:
+
+```sh
+go run ./tools/synthetic -out ../synthetic-data -scenario hierarchy-traffic
+go run ./tools/synthetic-evaluate -pcap ../synthetic-data/hierarchy-traffic.pcap \
+  -truth ../synthetic-data/hierarchy-traffic.truth.json > ../synthetic-data/hierarchy-traffic.evaluation.json
+```
+
+The evaluator checks source counts, previous-hop MACs, and aggregate observed TTLs against the manifest before
+comparing results. For each depth it reports how many configured subnets and routes the subnet hierarchy recovers:
+a node at the same depth containing exactly the prefix's observed sources counts as recovered, and exact prefix
+matches are reported separately. A configured prefix's depth is the shallowest actual depth of its observed sources.
+Every node that matches no configured prefix is classified: a merged-sibling node holds exactly the observed sources of
+two or more sibling configured prefixes (same-depth networks the model cannot separate, a loss rather than a false
+claim); any other node is a false positive. It also reports the number of contiguous fully recovered depths from the
+top, the address space of hierarchy subnets and hosts outside configured subnets (the gaps inside merged nodes),
+possible NAT gateway leads and how many cover translated sources, exact configured-subnet matches in the overall
+evidence tree, and packet-weighted hop accuracy. The results describe this one deterministic synthetic sample, not a
+general accuracy claim.
+
+The `hierarchy-traffic-dense` fixture is a paired comparison: it retains the original topology, addresses and
+traffic, activates previously silent hosts and adds randomly distributed hosts until each subnet has 16 active
+sources. Additional hosts use a separate fixed random seed (42018); this changes host population as well as activity.
+Generate it with `go run ./tools/synthetic -out ../synthetic-data -scenario hierarchy-traffic-dense` and evaluate
+it using the same evaluator. The comparison is one controlled sample, not a general detection guarantee.
+
+The `hierarchy-traffic-full` fixture populates every conventional usable address on those 40 source subnets,
+excluding each subnet's network and broadcast addresses. Each of its 285,360 hosts sends three packets, with
+initial TTLs sampled deterministically from 64, 128 and 255 and packets shuffled with seed 42019. It is an
+idealized saturation baseline, not a realistic host population. Because of its size, it is generated only when
+explicitly selected, not by the default all-scenarios command:
+
+```sh
+go run ./tools/synthetic -out ../synthetic-data -scenario hierarchy-traffic-full
+go run ./tools/synthetic-evaluate -pcap ../synthetic-data/hierarchy-traffic-full.pcap \
+  -truth ../synthetic-data/hierarchy-traffic-full.truth.json > ../synthetic-data/hierarchy-traffic-full.evaluation.json
+GOATHERD_FULL_BASELINE=1 go test ./internal/synthetic -run TestFullTrafficDiscovery
+```
+
 ## Development tools
 
 The `src` module tracks development tools using Go's `tool` directive. Run them from `src` with `go tool`; the
@@ -96,8 +177,38 @@ JSON-LD context or a claim that those terms are part of Schema.org. JSON-LD proc
 graph, so an unavailable TTL estimate is represented by absent properties there.
 
 Reports summarize capture quality, gateway selection, candidate prefixes, hop estimates, and possible NAT leads.
-Candidate prefixes are observed-address groupings, not verified subnet boundaries; a false or absent NAT flag does
-not prove NAT is absent. Use `--evidence` with `standalone` to emit the full diagnostic data, including bit/TTL
+
+### Subnet hierarchy
+
+Each previous Ethernet hop's `subnet_hierarchy` is a top-down tree of posited logical networks built from its traffic
+toward the selected upstream. Topology is logical: each TTL step is one logical gateway, and address space at the
+same estimated depth with no further step is treated as a single network. Only distinct source addresses are
+counted; packet counts are not used.
+
+The builder walks the address prefix tree from the top. At each node the split bit's two halves are compared by
+their distinct-source counts per estimated hop depth, which is the per-bit TTL evidence conditioned on the node's
+prefix. A node's `depth` is the estimated prior hops of its shallowest sources, and `depth_weight` is the total
+variation distance between its depth distribution and its sibling's: 0 when the bit says nothing about depth, 1 when
+the halves share no depth.
+
+- A `range` contains sources at more than one depth. A new range starts where the shallowest depth steps down from
+  the enclosing range; multi-depth groupings at the enclosing range's depth are transparent.
+- A `subnet` has sources at one depth. It is the smallest CIDR containing them that is not ruled out. Subnets are
+  found by elimination: a CIDR whose network or broadcast address was observed as a source cannot be the network,
+  so the builder tries the next aligned parent, staying inside the enclosing range and taking in no other observed
+  source. Only when every candidate is ruled out is the node split into its halves. An uncontradicted subnet is
+  never split, because absent boundary traffic in its halves is no evidence of two networks.
+- A `host` is a single source address with no evidence of its network size.
+- A deeper source group whose observed span is `/30` or finer, lying inside the span of a node's shallowest sources,
+  does not make that node a range: point-to-point links, loopbacks and host routes are not worth a depth. The node
+  stays one subnet and lists the group in `embedded_small_networks`.
+
+`boundary_source_observed` marks a node whose network or broadcast address was seen as a source. Accuracy is
+expected to be best at the top and to degrade with depth; more traffic can only contradict boundaries, so broader
+captures refine the result.
+
+Each estimated depth in `hop_layers` also reports its enclosing observed range. Candidate prefixes are observed-address groupings, not
+verified subnet boundaries. Use `--evidence` with `standalone` to emit the full diagnostic data, including bit/TTL
 counts and prefix trees, in the chosen format instead of the summary.
 
 Render a saved standalone JSON-LD summary (not an evidence dump) as an SVG:
@@ -108,10 +219,19 @@ Render a saved standalone JSON-LD summary (not an evidence dump) as an SVG:
 ./goatherd standalone --pcap capture.pcap --format jsonld | ./goatherd svg > report.svg
 ```
 
-The SVG is a directed evidence graph: overall groupings point to their estimated hop-layer candidates, which point to
-possible NAT evidence when present. Separate graphs show previous Ethernet hop context. Arrows represent report
-grouping and evidence, not physical links or packet paths; previous hops may be hosts, bridges, proxies, or routers.
-Candidate prefixes and NAT indicators are not confirmations.
+The SVG begins with a radial nodegraph for each previous Ethernet sender: the sender sits at the centre with the
+upstream beside it, and the hierarchy fans out from there, so branches open where networks divide. Edge widths use a
+common logarithmic scale of distinct source addresses, and every node has a hover tooltip with its evidence. Paths do not assert shared or distinct intermediate routers.
+
+After the capture context, the SVG draws each previous hop's subnet hierarchy as a tree beneath the selected
+upstream and the previous sender. Each subnet and host has its own column and every range is centred over its
+children, so siblings sit side by side. Rows follow a labelled depth axis: subnets and hosts sit on their depth, and a
+range sits half a row above the depth it leads to. Each node shows its prefix, kind, depth (`D1`, `D2`, ...) and
+distinct sources, marked `NAT?` for a possible NAT gateway and `+n small` for embedded small networks; hovering shows
+its full evidence, including weight and sources per estimated depth. The canvas widens to fit wide trees. Lines represent address containment, not
+physical links or packet paths. The previous Ethernet sender may be a
+host, bridge, proxy or router and need not correspond to a TTL-decrementing hop. Traffic without a previous-hop MAC
+or an estimated TTL is not placed in a hierarchy. NAT leads follow the hierarchy.
 The command rejects unavailable-inference reports and evidence dumps.
 
 Standalone mode uses one local mapper capture point. The local mapper keeps evidence separate per capture-point ID.
@@ -120,6 +240,10 @@ Standalone mode uses one local mapper capture point. The local mapper keeps evid
 
 The `mapper` command runs a central gRPC coordinator. Each `collector` streams Ethernet ARP and IPv4 observations to
 one named capture point; the coordinator keeps their evidence separate and runs the same discovery logic as standalone.
+Collectors aggregate identical observations and send them in batches: when 1,024 distinct observations are pending,
+before each capture quality update (about every five seconds), and when the capture ends. Live reports can therefore
+lag a collector by up to one quality interval. Reports are computed from a snapshot of a capture point's evidence, so
+building a report does not stall the observations arriving for it.
 Connections require mutual TLS: the coordinator and every client need a certificate and private key, and each side must
 trust the other side's certificate authority. The coordinator certificate must include the host name used by clients.
 
@@ -239,11 +363,37 @@ Live capture uses promiscuous mode and typically requires elevated privileges. T
 traffic forwarded toward the upstream gateway; a normal switched host interface may not see other hosts' traffic.
 IPv6 and non-Ethernet captures are not supported.
 
-Automatic gateway selection requires ARP sender advertisements in the capture. Among MAC addresses with an ARP
-association, goatherd selects the one with the most IPv4 packets whose destination is not one of that MAC's advertised
-IPs. Candidate counts are included in the report; a tie or lack of ARP evidence is an error. If the gateway is known
-but its ARP traffic is absent, use `--upstream-mac 02:00:00:00:00:01`. Without an observed ARP association, packets
-addressed directly to that gateway cannot be excluded.
+Automatic gateway selection follows outbound connection openings: browsers don't serve and servers don't browse, so
+TCP SYN packets (SYN without ACK) flow toward the default gateway. Goatherd selects the destination MAC receiving the
+most SYNs, excluding SYNs addressed to one of that MAC's ARP-advertised IPs. Download volume and other return traffic
+do not affect the choice. ARP corroborates a candidate and breaks a SYN tie in its favour, but is not required. Each
+candidate's SYN count and ARP status are included in the report; a remaining tie or a capture without outbound SYNs is
+an error, and `--upstream-mac 02:00:00:00:00:01` selects the gateway explicitly. Without an observed ARP association,
+packets addressed directly to the gateway cannot be excluded.
+
+### Server captures
+
+A capture taken on a server sees only the clients connecting to that server. Goatherd detects this from the captured
+frames alone, so it works from pcap files without ARP or knowledge of the capturing interface. The MAC receiving the
+most TCP SYNs, counting SYNs to its own addresses, is a capture host when both hold:
+
+- its SYNs come from at least three sources and at least 95% of them go to at most four destination addresses, and
+- at least 90% of the frames it sends leave from those addresses (or its ARP addresses) at zero estimated prior hops:
+  it originates its own traffic, where a gateway forwards traffic that has already crossed hops.
+
+SYN concentration alone also fits a span link whose clients all reach one remote service, so it never selects server
+mode by itself. When SYNs are concentrated but the receiver sent no frames, the report keeps span mode and adds a note
+suggesting `--server`. The receiver's share of all frames (`unicast_frame_share`) is reported and breaks a SYN tie.
+`--server` and `--span` override detection; with `--server`, `--upstream-mac` names the capture host. The
+`capture_mode` report field records the mode, whether it was configured or detected, and the evidence.
+
+In server mode the analyzed traffic is everything addressed to the capture host from remote clients. The gateway is
+the MAC delivering the most distinct source addresses to the host. Local clients are skipped, because the host knows
+its own subnet: sources delivered by any other MAC at zero prior hops (or without a TTL estimate), and sources inside
+any `--local-subnet` prefix, which handles flat networks. The capture host's addresses are its SYN destinations and
+ARP addresses. The gateway decrements TTL, so the clients' depths are one more than on a span link at the same point.
+The `server` synthetic fixture places the jagged hierarchy behind a single gateway, adds three local clients and the
+server's replies, and omits ARP; its deepest clients are seven hops away, so analyze it with `--max-hops 8`.
 
 The evidence dump includes the source-address XOR variance mask, per-bit counts by observed TTL, assumed starting TTL,
 and estimated prior hops, plus common-prefix trees for the overall observations and each hop estimate. Bit position 0
@@ -255,12 +405,10 @@ entire prefix is routed. Multiple independent networks can share a tree or a hop
 missing traffic, proxy ARP, and unusual initial TTLs can all affect the result. The first pass retains aggregated
 source/destination/TTL observations in memory until capture ends, so memory use grows with traffic diversity.
 
-Hop-layer candidates may include `may_contain_nat_gateway` and `nat_evidence`, also available in per-previous-hop
-upstream layers and the coordinator inventory. These are currently the enclosing candidates for each hop layer,
-not independent assessments of every node in a prefix tree. For a candidate formed by at least two source addresses with a prefix
-no longer than /30, its depth must have strictly more observed packets within the candidate than every other known
-depth. A deeper, lower-volume bucket is flagged when its addresses do not form a narrower candidate with at least two
-addresses and a prefix no longer than /30. Evidence includes source addresses, counts and per-address-bit TTL counts.
-Unknown TTLs are excluded. This heuristic does not establish a configured subnet or prove NAT; routed networks,
-traffic imbalance, TTL assumptions and incomplete captures can produce false positives or negatives. An omitted flag
-means the candidate was not assessed; `false` means this particular pattern was not observed, not that NAT is absent.
+NAT detection is about finding NAT hosts. The subnet hierarchy reports them per address in `possible_nat_gateways`:
+a source address seen at more than one estimated depth, or with more than one assumed initial TTL. A gateway sending its own traffic while
+translating hosts behind it produces both. Such an address counts only at its shallowest depth when the hierarchy
+tests for TTL steps, so translated traffic cannot fake a deeper network inside the gateway's subnet; the lead is
+reported on the subnet or host that contains it. A single address seen only at one deeper depth is not flagged,
+because a routed `/32` produces the same observations. Leads are unconfirmed; their absence does not prove NAT is
+absent.

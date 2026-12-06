@@ -1,0 +1,202 @@
+{
+  "@context": {
+    "@vocab": "https://github.com/databeast/goatherd#",
+    "assumed_initial_ttls": {
+      "@container": "@list",
+      "@id": "goatherd:assumed_initial_ttls"
+    },
+    "children": {
+      "@container": "@list",
+      "@id": "goatherd:children"
+    },
+    "depth_evidence": {
+      "@container": "@list",
+      "@id": "goatherd:depth_evidence"
+    },
+    "goatherd": "https://github.com/databeast/goatherd#",
+    "hop_layers": {
+      "@container": "@list",
+      "@id": "goatherd:hop_layers"
+    },
+    "name": "schema:name",
+    "possible_nat_gateways": {
+      "@container": "@list",
+      "@id": "goatherd:possible_nat_gateways"
+    },
+    "previous_hops": {
+      "@container": "@list",
+      "@id": "goatherd:previous_hops"
+    },
+    "schema": "https://schema.org/",
+    "subnet_hierarchy": {
+      "@container": "@list",
+      "@id": "goatherd:subnet_hierarchy"
+    },
+    "toward_upstream_hop_layers": {
+      "@container": "@list",
+      "@id": "goatherd:toward_upstream_hop_layers"
+    },
+    "upstream_arp_ips": {
+      "@container": "@list",
+      "@id": "goatherd:upstream_arp_ips"
+    },
+    "upstream_candidates": {
+      "@container": "@list",
+      "@id": "goatherd:upstream_candidates"
+    }
+  },
+  "@type": "schema:Dataset",
+  "name": "Goatherd network discovery report",
+  "capture": {
+    "status": "completed",
+    "source": "/mnt/h/Code/goatherd/synthetic-data/nat-gateway.pcap",
+    "started_at": "2026-12-06T20:21:09.192023634Z",
+    "updated_at": "2026-12-06T20:21:09.195372043Z",
+    "duration_ms": 3,
+    "packets": 46,
+    "arp_packets": 1,
+    "ipv4_packets": 45,
+    "pcap_stats": null,
+    "pcap_stats_unavailable": "statistics are unavailable for offline captures"
+  },
+  "capture_mode": {
+    "mode": "span",
+    "selection": "detected",
+    "server_evidence": {
+      "syn_receiver_mac": "02:00:00:00:00:01",
+      "syn_packets": 45,
+      "distinct_syn_sources": 10,
+      "syn_destination_addresses": [
+        "198.51.100.1"
+      ],
+      "syn_destination_share": 1,
+      "syns_concentrated": true,
+      "unicast_frame_share": 1,
+      "on_nearly_every_frame": true,
+      "sent_packets": 0,
+      "originated_share": 0,
+      "originates_own_frames": false
+    },
+    "note": "inbound SYNs concentrate on 198.51.100.1 but the receiver sent no frames to confirm it is their endpoint; use --server if this capture was taken on that host"
+  },
+  "upstream_mac": "02:00:00:00:00:01",
+  "upstream_arp_ips": [
+    "203.0.113.1"
+  ],
+  "selection": "observed",
+  "upstream_candidates": [
+    {
+      "mac": "02:00:00:00:00:01",
+      "outbound_syn_packets": 45,
+      "arp_advertised": true
+    }
+  ],
+  "forwarded_packets": 45,
+  "unknown_ttl_packets": 0,
+  "overall": {
+    "candidate_prefix": "10.0.0.0/11",
+    "packets": 45,
+    "distinct_source_addresses": 10
+  },
+  "hop_layers": [
+    {
+      "estimated_prior_hops": 1,
+      "candidate_prefix": "10.10.0.0/24",
+      "packets": 20,
+      "distinct_source_addresses": 7
+    },
+    {
+      "estimated_prior_hops": 2,
+      "candidate_prefix": "10.0.0.0/11",
+      "packets": 25,
+      "distinct_source_addresses": 4
+    }
+  ],
+  "previous_hops": [
+    {
+      "mac": "02:00:00:00:00:02",
+      "arp_address_count": 0,
+      "overall": {
+        "candidate_prefix": "10.0.0.0/11",
+        "packets": 45,
+        "distinct_source_addresses": 10
+      },
+      "toward_selected_upstream": {
+        "candidate_prefix": "10.0.0.0/11",
+        "packets": 45,
+        "distinct_source_addresses": 10
+      },
+      "toward_upstream_hop_layers": [
+        {
+          "estimated_prior_hops": 1,
+          "candidate_prefix": "10.10.0.0/24",
+          "packets": 20,
+          "distinct_source_addresses": 7
+        },
+        {
+          "estimated_prior_hops": 2,
+          "candidate_prefix": "10.0.0.0/11",
+          "packets": 25,
+          "distinct_source_addresses": 4
+        }
+      ],
+      "subnet_hierarchy": [
+        {
+          "candidate_prefix": "10.0.0.0/11",
+          "depth": 1,
+          "kind": "range",
+          "boundary_source_observed": false,
+          "distinct_source_addresses": 10,
+          "depth_evidence": [
+            {
+              "estimated_prior_hops": 1,
+              "distinct_source_addresses": 7
+            },
+            {
+              "estimated_prior_hops": 2,
+              "distinct_source_addresses": 3
+            }
+          ],
+          "children": [
+            {
+              "candidate_prefix": "10.10.0.0/24",
+              "depth": 1,
+              "kind": "subnet",
+              "depth_weight": 1,
+              "boundary_source_observed": false,
+              "distinct_source_addresses": 7,
+              "depth_evidence": [
+                {
+                  "estimated_prior_hops": 1,
+                  "distinct_source_addresses": 7
+                }
+              ],
+              "possible_nat_gateways": [
+                {
+                  "address": "10.10.0.77",
+                  "estimated_prior_hops": "AQI=",
+                  "assumed_initial_ttls": "QIA="
+                }
+              ]
+            },
+            {
+              "candidate_prefix": "10.20.0.0/24",
+              "depth": 2,
+              "kind": "subnet",
+              "depth_weight": 1,
+              "boundary_source_observed": false,
+              "distinct_source_addresses": 3,
+              "depth_evidence": [
+                {
+                  "estimated_prior_hops": 2,
+                  "distinct_source_addresses": 3
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "unknown_previous_hop_packets": 0
+}

@@ -14,7 +14,7 @@ func TestWriteJSONLDPreservesReportAndTypes(t *testing.T) {
 	initial, hops := uint8(64), uint8(3)
 	report := discovery.Report{
 		UpstreamMAC: "02:00:00:00:00:01", UpstreamIPs: []string{"192.0.2.1"},
-		Selection: "observed", Candidates: []discovery.Candidate{{MAC: "02:00:00:00:00:01", Packets: 1<<63 + 1}},
+		Selection: "observed", Candidates: []discovery.Candidate{{MAC: "02:00:00:00:00:01", SYNPackets: 1<<63 + 1, ARP: true}},
 		ForwardedPackets: 1<<63 + 1, UnknownTTL: 1,
 		Overall: discovery.Layer{
 			Prefix: "10.0.0.0/30", Reference: "10.0.0.1", VarianceMask: "0.0.0.3", Packets: 5,

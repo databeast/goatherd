@@ -6,6 +6,7 @@ import (
 	"sync"
 	"testing"
 
+	"github.com/databeast/goatherd/internal/discovery"
 	"github.com/databeast/goatherd/reporter"
 )
 
@@ -31,12 +32,13 @@ func TestLocalMapperCapturePoints(t *testing.T) {
 	}
 	gateway := net.HardwareAddr{2, 0, 0, 0, 0, 1}
 	dst := net.ParseIP("203.0.113.1")
-	first.ObserveIPv4(gateway, net.ParseIP("10.0.0.1"), dst, 61)
-	first.ObserveIPv4(gateway, net.ParseIP("10.0.0.2"), dst, 61)
+	for _, source := range []string{"10.0.0.1", "10.0.0.2"} {
+		first.ObserveIPv4Packet(discovery.IPv4Observation{DstMAC: gateway, SrcIP: net.ParseIP(source), DstIP: dst, TTL: 61, SYN: true})
+	}
 	second.ObserveIPv4(gateway, net.ParseIP("172.16.0.1"), dst, 61)
 	first.ObserveARP(gateway, net.ParseIP("192.0.2.1"))
 	if _, err := second.Report(nil); err == nil {
-		t.Fatal("ARP evidence leaked across capture points")
+		t.Fatal("SYN evidence leaked across capture points")
 	}
 	firstReport, err := first.Report(nil)
 	if err != nil {

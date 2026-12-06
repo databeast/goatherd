@@ -1,0 +1,21 @@
+Capture: /mnt/h/Code/goatherd/synthetic-data/routed-subnets.pcap (completed)
+Started: 2026-12-06T20:21:02Z; updated: 2026-12-06T20:21:02Z; duration: 3 ms
+Captured packets: 59; ARP: 1; IPv4: 58
+libpcap statistics unavailable: statistics are unavailable for offline captures
+Capture mode: span (detected)
+Note: inbound SYNs concentrate on 198.51.100.1 but the receiver sent no frames to confirm it is their endpoint; use --server if this capture was taken on that host
+Upstream: 02:00:00:00:00:01 (observed); ARP addresses: 203.0.113.1
+Forwarded packets: 58; unestimated TTL packets: 0
+Candidate prefixes are observed-address groupings, not verified subnet boundaries.
+Possible NAT gateways are addresses seen at several estimated depths or initial TTLs, not confirmations.
+Overall: 10.0.0.0/14 (6 distinct source IP addresses; 58 packets)
+Estimated prior hops 1: 10.1.0.0/24 (2 distinct source IP addresses; 40 packets)
+Estimated prior hops 2: 10.2.0.0/24 (2 distinct source IP addresses; 10 packets)
+Estimated prior hops 3: 10.3.0.0/24 (2 distinct source IP addresses; 8 packets)
+Previous Ethernet hop 02:00:00:00:00:02 (may be a host): 10.0.0.0/14 (6 distinct source IP addresses; 58 packets)
+  Subnet hierarchy (depth = estimated prior hops of the shallowest sources; weight = depth separation from sibling):
+    10.0.0.0/14 range, depth 1, weight n/a, 6 distinct source IP addresses (hops:sources 1:2 2:2 3:2)
+      10.1.0.0/24 subnet, depth 1, weight 1.00, 2 distinct source IP addresses (hops:sources 1:2)
+      10.2.0.0/15 range, depth 2, weight 1.00, 4 distinct source IP addresses (hops:sources 2:2 3:2)
+        10.2.0.0/24 subnet, depth 2, weight 1.00, 2 distinct source IP addresses (hops:sources 2:2)
+        10.3.0.0/24 subnet, depth 3, weight 1.00, 2 distinct source IP addresses (hops:sources 3:2)

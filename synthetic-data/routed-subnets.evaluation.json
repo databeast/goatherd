@@ -1,0 +1,83 @@
+{
+  "scenario": "routed-subnets",
+  "definition": "Hierarchy results compare posited networks with configured subnets and routes by observed source set and layer. A merged-sibling node holds exactly the sources of two or more sibling configured prefixes; a false positive matches neither a configured prefix nor such a union. Leaf address counts cover hierarchy subnets and hosts, merged. Evidence matches include all nodes, including single-host leaves, in the overall diagnostic prefix tree. Depth counts match ground-truth TTL and actual depth to reported bit counts.",
+  "configured_hosts": 6,
+  "observed_hosts": 6,
+  "silent_hosts": 0,
+  "configured_subnets": 3,
+  "active_subnets": 3,
+  "exact_overall_evidence_tree_subnets": 3,
+  "unique_overall_evidence_tree_candidates": 11,
+  "evidence_candidates_equal_configured_subnet": 3,
+  "hierarchy_leaf_ipv4_addresses": 768,
+  "configured_subnet_ipv4_addresses": 768,
+  "hierarchy_leaf_addresses_outside_configured_subnets": 0,
+  "subnet_hierarchy": {
+    "nodes": 5,
+    "merged_sibling_nodes": 0,
+    "false_positive_nodes": 0,
+    "nat_lead_addresses": 0,
+    "nat_lead_addresses_with_translated_sources": 0,
+    "depths": [
+      {
+        "depth": 1,
+        "configured_prefixes_with_observed_sources": 2,
+        "source_set_matches": 2,
+        "exact_prefix_matches": 1
+      },
+      {
+        "depth": 2,
+        "configured_prefixes_with_observed_sources": 2,
+        "source_set_matches": 2,
+        "exact_prefix_matches": 2
+      },
+      {
+        "depth": 3,
+        "configured_prefixes_with_observed_sources": 1,
+        "source_set_matches": 1,
+        "exact_prefix_matches": 1
+      }
+    ],
+    "contiguous_depths_fully_recovered_from_top": 3
+  },
+  "depths": [
+    {
+      "actual_prior_hops": 1,
+      "observed_hosts": 2,
+      "packets": 40,
+      "packets_in_correct_reported_depth": 40
+    },
+    {
+      "actual_prior_hops": 2,
+      "observed_hosts": 2,
+      "packets": 10,
+      "packets_in_correct_reported_depth": 10
+    },
+    {
+      "actual_prior_hops": 3,
+      "observed_hosts": 2,
+      "packets": 8,
+      "packets_in_correct_reported_depth": 8
+    }
+  ],
+  "subnets": [
+    {
+      "configured_subnet": "10.1.0.0/24",
+      "configured_hosts": 2,
+      "observed_hosts": 2,
+      "exact_overall_evidence_tree_candidate": true
+    },
+    {
+      "configured_subnet": "10.2.0.0/24",
+      "configured_hosts": 2,
+      "observed_hosts": 2,
+      "exact_overall_evidence_tree_candidate": true
+    },
+    {
+      "configured_subnet": "10.3.0.0/24",
+      "configured_hosts": 2,
+      "observed_hosts": 2,
+      "exact_overall_evidence_tree_candidate": true
+    }
+  ]
+}

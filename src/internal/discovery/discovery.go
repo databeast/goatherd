@@ -5,6 +5,7 @@ import (
 	"encoding/binary"
 	"errors"
 	"net"
+	"net/netip"
 	"sort"
 
 	"github.com/databeast/goatherd/internal/quality"
@@ -17,6 +18,16 @@ type observation struct {
 	dest   uint32
 	ttl    uint8
 	srcMAC string
+	syn    bool
+}
+
+// IPv4Observation is one Ethernet IPv4 frame. SYN marks a TCP connection
+// opening (SYN without ACK); outbound SYN volume identifies the upstream.
+type IPv4Observation struct {
+	SrcMAC, DstMAC net.HardwareAddr
+	SrcIP, DstIP   net.IP
+	TTL            uint8
+	SYN            bool
 }
 
 // Analyzer retains aggregated observations so late ARP evidence can change
@@ -33,6 +44,43 @@ func New(maxHops uint8) *Analyzer {
 		observations: make(map[observation]uint64),
 		maxHops:      maxHops,
 	}
+}
+
+// Snapshot copies the retained evidence so a report can be computed while
+// observations keep arriving. The copy is proportional to the number of
+// distinct observations, far cheaper than building a report.
+func (a *Analyzer) Snapshot() *Analyzer {
+	snapshot := &Analyzer{
+		arp:          make(map[string]map[uint32]bool, len(a.arp)),
+		observations: make(map[observation]uint64, len(a.observations)),
+		maxHops:      a.maxHops,
+	}
+	for mac, ips := range a.arp {
+		copied := make(map[uint32]bool, len(ips))
+		for ip := range ips {
+			copied[ip] = true
+		}
+		snapshot.arp[mac] = copied
+	}
+	for obs, count := range a.observations {
+		snapshot.observations[obs] = count
+	}
+	return snapshot
+}
+
+// ObserveIPv4Count records count identical frames at once, as sent by a
+// batching collector.
+func (a *Analyzer) ObserveIPv4Count(o IPv4Observation, count uint64) {
+	src, srcOK := ipv4(o.SrcIP)
+	dst, dstOK := ipv4(o.DstIP)
+	if count == 0 || !unicastMAC(o.DstMAC) || !srcOK || !dstOK {
+		return
+	}
+	previous := ""
+	if unicastMAC(o.SrcMAC) {
+		previous = o.SrcMAC.String()
+	}
+	a.observations[observation{mac: o.DstMAC.String(), source: src, dest: dst, ttl: o.TTL, srcMAC: previous, syn: o.SYN}] += count
 }
 
 func unicastMAC(mac net.HardwareAddr) bool {
@@ -67,16 +115,12 @@ func (a *Analyzer) ObserveIPv4(dstMAC net.HardwareAddr, srcIP, dstIP net.IP, ttl
 
 // ObserveIPv4Ethernet also records the previous Ethernet hop when available.
 func (a *Analyzer) ObserveIPv4Ethernet(srcMAC, dstMAC net.HardwareAddr, srcIP, dstIP net.IP, ttl uint8) {
-	src, srcOK := ipv4(srcIP)
-	dst, dstOK := ipv4(dstIP)
-	if !unicastMAC(dstMAC) || !srcOK || !dstOK {
-		return
-	}
-	previous := ""
-	if unicastMAC(srcMAC) {
-		previous = srcMAC.String()
-	}
-	a.observations[observation{mac: dstMAC.String(), source: src, dest: dst, ttl: ttl, srcMAC: previous}]++
+	a.ObserveIPv4Packet(IPv4Observation{SrcMAC: srcMAC, DstMAC: dstMAC, SrcIP: srcIP, DstIP: dstIP, TTL: ttl})
+}
+
+// ObserveIPv4Packet records a frame, including whether it opens a TCP connection.
+func (a *Analyzer) ObserveIPv4Packet(o IPv4Observation) {
+	a.ObserveIPv4Count(o, 1)
 }
 
 type TTLCount struct {
@@ -93,16 +137,14 @@ type Bit struct {
 }
 
 type Layer struct {
-	Hops              *uint8        `json:"estimated_prior_hops,omitempty"`
-	Prefix            string        `json:"candidate_prefix"`
-	Reference         string        `json:"reference_address"`
-	VarianceMask      string        `json:"variance_mask"`
-	Packets           uint64        `json:"packets"`
-	DistinctAddresses int           `json:"distinct_source_addresses"`
-	Bits              []Bit         `json:"bits"`
-	Topology          PrefixNode    `json:"prefix_topology"`
-	PossibleNAT       *bool         `json:"may_contain_nat_gateway,omitempty"`
-	NATEvidence       []NATEvidence `json:"nat_evidence,omitempty"`
+	Hops              *uint8     `json:"estimated_prior_hops,omitempty"`
+	Prefix            string     `json:"candidate_prefix"`
+	Reference         string     `json:"reference_address"`
+	VarianceMask      string     `json:"variance_mask"`
+	Packets           uint64     `json:"packets"`
+	DistinctAddresses int        `json:"distinct_source_addresses"`
+	Bits              []Bit      `json:"bits"`
+	Topology          PrefixNode `json:"prefix_topology"`
 }
 
 // PrefixNode is the common-prefix tree of observed source addresses. Nodes
@@ -114,8 +156,12 @@ type PrefixNode struct {
 	Children          []PrefixNode `json:"children,omitempty"`
 }
 
+// Report is the analysis of one capture point. In server mode UpstreamMAC
+// and UpstreamIPs are the capture host's, and previous hops are the MACs
+// delivering clients to it.
 type Report struct {
 	Capture                   *quality.Snapshot `json:"capture,omitempty"`
+	CaptureMode               CaptureModeReport `json:"capture_mode"`
 	UpstreamMAC               string            `json:"upstream_mac"`
 	UpstreamIPs               []string          `json:"upstream_arp_ips"`
 	Selection                 string            `json:"selection"`
@@ -126,11 +172,16 @@ type Report struct {
 	Layers                    []Layer           `json:"hop_layers"`
 	PreviousHops              []PreviousHop     `json:"previous_hops,omitempty"`
 	UnknownPreviousHopPackets uint64            `json:"unknown_previous_hop_packets"`
+	scope                     captureScope
 }
 
+// Candidate is a possible upstream gateway, scored by outbound TCP SYN volume
+// ("browsers don't serve, servers don't browse"). ARP corroborates a
+// candidate and breaks ties; it is not required.
 type Candidate struct {
-	MAC     string `json:"mac"`
-	Packets uint64 `json:"forwarded_packets"`
+	MAC        string `json:"mac"`
+	SYNPackets uint64 `json:"outbound_syn_packets"`
+	ARP        bool   `json:"arp_advertised"`
 }
 
 func ipString(addr uint32) string {
@@ -258,59 +309,131 @@ func prefixTree(addresses []uint32, counts map[uint32]uint64) PrefixNode {
 	return node
 }
 
-// Report selects the MAC with the largest volume of ARP-confirmed forwarded
-// traffic, or uses an explicitly supplied upstream MAC.
+// Report detects the capture mode and uses override, when given, as the
+// selected MAC.
 func (a *Analyzer) Report(override net.HardwareAddr) (Report, error) {
+	return a.ReportWith(ReportOptions{Selected: override})
+}
+
+// ReportWith analyzes the evidence in the configured or detected capture
+// mode. In span mode it selects the MAC receiving the most outbound TCP
+// SYNs; SYNs addressed to a MAC's own ARP addresses are not forwarded
+// traffic and do not count toward it. In server mode it selects the capture
+// host, the receiver of inbound SYNs, and analyzes its remote clients.
+func (a *Analyzer) ReportWith(options ReportOptions) (Report, error) {
+	override := options.Selected
+	if override != nil && !unicastMAC(override) {
+		return Report{}, errors.New("upstream MAC must be a unicast Ethernet address")
+	}
+	evidence := a.serverEvidence()
+	mode := CaptureModeReport{Mode: options.Mode, Selection: ModeConfigured, Evidence: evidence}
+	if options.Mode == CaptureAuto {
+		mode.Mode, mode.Note = detectMode(evidence)
+		mode.Selection = ModeDetected
+	}
+	if mode.Mode != CaptureSpan && mode.Mode != CaptureServer {
+		return Report{}, errors.New("capture mode must be span or server")
+	}
+	if mode.Mode == CaptureServer {
+		return a.serverReport(override, options.LocalSubnets, mode)
+	}
+	report, err := a.spanReport(override)
+	report.CaptureMode = mode
+	return report, err
+}
+
+// serverReport analyzes traffic addressed to the capture host. Its own
+// addresses are the destinations of its inbound SYNs and its ARP addresses.
+func (a *Analyzer) serverReport(override net.HardwareAddr, local []netip.Prefix, mode CaptureModeReport) (Report, error) {
+	host, selection := mode.Evidence.ReceiverMAC, "observed"
+	if override != nil {
+		host, selection = override.String(), "configured"
+	}
+	if host == "" {
+		return Report{}, errors.New("no capture host: no inbound TCP SYN observed; specify --upstream-mac with the capture host's MAC")
+	}
+	for _, prefix := range local {
+		mode.LocalSubnets = append(mode.LocalSubnets, prefix.String())
+	}
+	mode.GatewayMAC = a.serverGateway(host, local)
+	scope := captureScope{mac: host, server: true, gateway: mode.GatewayMAC, local: local}
+	addresses := make(map[uint32]bool)
+	for ip := range a.arp[host] {
+		addresses[ip] = true
+	}
+	if mode.Evidence.ReceiverMAC == host {
+		for ip := range mode.Evidence.addresses {
+			addresses[ip] = true
+		}
+	}
+	report := Report{UpstreamMAC: host, Selection: selection, UpstreamIPs: []string{}, Candidates: []Candidate{}}
+	for ip := range addresses {
+		report.UpstreamIPs = append(report.UpstreamIPs, ipString(ip))
+	}
+	sort.Strings(report.UpstreamIPs)
+	for obs, count := range a.observations {
+		if obs.mac == host && a.localClient(scope, obs) {
+			mode.LocalClientPackets += count
+		}
+	}
+	report.CaptureMode = mode
+	return a.analyze(report, scope)
+}
+
+// spanReport selects the upstream gateway on a span link.
+func (a *Analyzer) spanReport(override net.HardwareAddr) (Report, error) {
 	scores := make(map[string]uint64)
 	for obs, count := range a.observations {
-		if len(a.arp[obs.mac]) > 0 && !a.arp[obs.mac][obs.dest] {
+		if obs.syn && !a.arp[obs.mac][obs.dest] {
 			scores[obs.mac] += count
 		}
 	}
+	candidates := make([]Candidate, 0, len(scores))
+	for candidate, count := range scores {
+		candidates = append(candidates, Candidate{MAC: candidate, SYNPackets: count, ARP: len(a.arp[candidate]) > 0})
+	}
+	// Ranked by SYN volume; ARP-advertising MACs win ties.
+	sort.Slice(candidates, func(i, j int) bool {
+		if candidates[i].SYNPackets != candidates[j].SYNPackets {
+			return candidates[i].SYNPackets > candidates[j].SYNPackets
+		}
+		if candidates[i].ARP != candidates[j].ARP {
+			return candidates[i].ARP
+		}
+		return candidates[i].MAC < candidates[j].MAC
+	})
 	mac, selection := "", "observed"
 	if override != nil {
-		if !unicastMAC(override) {
-			return Report{}, errors.New("upstream MAC must be a unicast Ethernet address")
-		}
 		mac, selection = override.String(), "configured"
 	} else {
-		var highest uint64
-		tied := false
-		for candidate, count := range scores {
-			if count > highest {
-				mac, highest, tied = candidate, count, false
-			} else if count == highest {
-				tied = true
-			}
+		if len(candidates) == 0 {
+			return Report{}, errors.New("no upstream candidate: no outbound TCP SYN observed; specify --upstream-mac")
 		}
-		if highest == 0 {
-			return Report{}, errors.New("no upstream candidate: capture ARP traffic or specify --upstream-mac")
-		}
-		if tied {
+		if len(candidates) > 1 && candidates[0].SYNPackets == candidates[1].SYNPackets && candidates[0].ARP == candidates[1].ARP {
 			return Report{}, errors.New("upstream candidates are tied; specify --upstream-mac")
 		}
+		mac = candidates[0].MAC
 	}
 
-	report := Report{UpstreamMAC: mac, Selection: selection, UpstreamIPs: []string{}, Layers: []Layer{}, Candidates: []Candidate{}}
-	for candidate, count := range scores {
-		report.Candidates = append(report.Candidates, Candidate{MAC: candidate, Packets: count})
-	}
-	sort.Slice(report.Candidates, func(i, j int) bool {
-		if report.Candidates[i].Packets != report.Candidates[j].Packets {
-			return report.Candidates[i].Packets > report.Candidates[j].Packets
-		}
-		return report.Candidates[i].MAC < report.Candidates[j].MAC
-	})
+	report := Report{UpstreamMAC: mac, Selection: selection, UpstreamIPs: []string{}, Candidates: candidates}
 	for ip := range a.arp[mac] {
 		report.UpstreamIPs = append(report.UpstreamIPs, ipString(ip))
 	}
 	sort.Strings(report.UpstreamIPs)
+	return a.analyze(report, spanScope(mac))
+}
+
+// analyze builds the depth groups, previous hops and hierarchies from the
+// observations in scope.
+func (a *Analyzer) analyze(report Report, scope captureScope) (Report, error) {
+	report.Layers = []Layer{}
+	report.scope = scope
 	var all layerBuilder
 	weighted := make([]weightedObservation, 0)
 	// Sorting makes the chosen reference address reproducible.
 	observations := make([]observation, 0, len(a.observations))
 	for obs := range a.observations {
-		if obs.mac == mac && !a.arp[mac][obs.dest] {
+		if a.includes(scope, obs) {
 			observations = append(observations, obs)
 		}
 	}
@@ -336,11 +459,20 @@ func (a *Analyzer) Report(override net.HardwareAddr) (Report, error) {
 		}
 	}
 	if all.packets == 0 {
+		if scope.server {
+			return Report{}, errors.New("no IPv4 packets from remote clients observed for the capture host")
+		}
 		return Report{}, errors.New("no forwarded IPv4 packets observed for upstream MAC")
 	}
 	report.Overall = all.result(nil)
-	report.PreviousHops = a.previousHops(mac)
+	report.PreviousHops = a.previousHops(scope)
 	report.UnknownPreviousHopPackets = a.unknownPreviousHopPackets()
 	report.Layers = hopLayers(weighted, a.maxHops)
+	for i := range report.PreviousHops {
+		hop := &report.PreviousHops[i]
+		if hop.TowardUpstream != nil {
+			hop.Hierarchy = BuildHierarchy(*hop.TowardUpstream, report.Overall, hop.HopLayers, a.natLeads(hop.MAC, scope))
+		}
+	}
 	return report, nil
 }

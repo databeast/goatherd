@@ -42,6 +42,9 @@ func TestInventoryOverGRPC(t *testing.T) {
 			t.Fatal(err)
 		}
 		sink.ObserveIPv4Ethernet(net.HardwareAddr{2, 0, 0, 0, 0, 2}, mac, net.IPv4(198, 51, 100, 4), net.IPv4(8, 8, 8, 8), 63)
+		if err := sink.Flush(); err != nil {
+			t.Fatal(err)
+		}
 		if name == "b" {
 			for {
 				data, err := readInventory(ctx, client)

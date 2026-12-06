@@ -42,6 +42,11 @@ func TestReportsWhileCollectorIsStreaming(t *testing.T) {
 		t.Fatal(err)
 	}
 	sink.ObserveIPv4(gateway, net.IPv4(10, 0, 0, 1), net.IPv4(203, 0, 113, 1), 61)
+	// The collector batches observations; flush as a capture's periodic
+	// quality update would.
+	if err := sink.Flush(); err != nil {
+		t.Fatal(err)
+	}
 	for {
 		result, err := readReports(ctx, client)
 		if err != nil {

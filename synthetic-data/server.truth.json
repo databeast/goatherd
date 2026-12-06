@@ -1,0 +1,2117 @@
+{
+  "scenario": "server",
+  "description": "Captured on a server at 192.0.2.10: the jagged 40-subnet hierarchy connects through one gateway, three local clients connect directly, and the server replies; no ARP.",
+  "capture_link": {
+    "from": "server-gw",
+    "to": "server"
+  },
+  "upstream_mac": "02:00:00:00:00:10",
+  "previous_mac": "02:00:00:00:00:01",
+  "links": [
+    {
+      "from": "server-gw",
+      "to": "server"
+    },
+    {
+      "from": "top-0",
+      "to": "server-gw"
+    },
+    {
+      "from": "host-10.0.0.0/16-0",
+      "to": "top-0"
+    },
+    {
+      "from": "host-10.0.0.0/16-1",
+      "to": "top-0"
+    },
+    {
+      "from": "region-0-a",
+      "to": "top-0"
+    },
+    {
+      "from": "host-10.16.0.0/16-0",
+      "to": "region-0-a"
+    },
+    {
+      "from": "host-10.16.0.0/16-1",
+      "to": "region-0-a"
+    },
+    {
+      "from": "dist-0-a1",
+      "to": "region-0-a"
+    },
+    {
+      "from": "host-10.17.0.0/20-0",
+      "to": "dist-0-a1"
+    },
+    {
+      "from": "host-10.17.0.0/20-1",
+      "to": "dist-0-a1"
+    },
+    {
+      "from": "host-10.17.16.0/22-0",
+      "to": "dist-0-a1"
+    },
+    {
+      "from": "host-10.17.16.0/22-1",
+      "to": "dist-0-a1"
+    },
+    {
+      "from": "access-0-a1x",
+      "to": "dist-0-a1"
+    },
+    {
+      "from": "host-10.17.64.0/24-0",
+      "to": "access-0-a1x"
+    },
+    {
+      "from": "host-10.17.64.0/24-1",
+      "to": "access-0-a1x"
+    },
+    {
+      "from": "host-10.17.65.0/25-0",
+      "to": "access-0-a1x"
+    },
+    {
+      "from": "host-10.17.65.0/25-1",
+      "to": "access-0-a1x"
+    },
+    {
+      "from": "host-10.17.66.0/26-0",
+      "to": "access-0-a1x"
+    },
+    {
+      "from": "host-10.17.66.0/26-1",
+      "to": "access-0-a1x"
+    },
+    {
+      "from": "host-10.17.67.0/24-0",
+      "to": "access-0-a1x"
+    },
+    {
+      "from": "host-10.17.67.0/24-1",
+      "to": "access-0-a1x"
+    },
+    {
+      "from": "access-0-a1y",
+      "to": "dist-0-a1"
+    },
+    {
+      "from": "host-10.17.128.0/24-0",
+      "to": "access-0-a1y"
+    },
+    {
+      "from": "host-10.17.128.0/24-1",
+      "to": "access-0-a1y"
+    },
+    {
+      "from": "leaf-0-a1y1",
+      "to": "access-0-a1y"
+    },
+    {
+      "from": "host-10.17.136.0/26-0",
+      "to": "leaf-0-a1y1"
+    },
+    {
+      "from": "host-10.17.136.0/26-1",
+      "to": "leaf-0-a1y1"
+    },
+    {
+      "from": "host-10.17.136.64/26-0",
+      "to": "leaf-0-a1y1"
+    },
+    {
+      "from": "host-10.17.136.64/26-1",
+      "to": "leaf-0-a1y1"
+    },
+    {
+      "from": "dist-0-a2",
+      "to": "region-0-a"
+    },
+    {
+      "from": "host-10.18.0.0/24-0",
+      "to": "dist-0-a2"
+    },
+    {
+      "from": "host-10.18.0.0/24-1",
+      "to": "dist-0-a2"
+    },
+    {
+      "from": "region-0-b",
+      "to": "top-0"
+    },
+    {
+      "from": "host-10.32.0.0/20-0",
+      "to": "region-0-b"
+    },
+    {
+      "from": "host-10.32.0.0/20-1",
+      "to": "region-0-b"
+    },
+    {
+      "from": "dist-0-b1",
+      "to": "region-0-b"
+    },
+    {
+      "from": "host-10.33.0.0/24-0",
+      "to": "dist-0-b1"
+    },
+    {
+      "from": "host-10.33.0.0/24-1",
+      "to": "dist-0-b1"
+    },
+    {
+      "from": "host-10.33.1.0/24-0",
+      "to": "dist-0-b1"
+    },
+    {
+      "from": "host-10.33.1.0/24-1",
+      "to": "dist-0-b1"
+    },
+    {
+      "from": "dist-0-b2",
+      "to": "region-0-b"
+    },
+    {
+      "from": "host-10.34.0.0/22-0",
+      "to": "dist-0-b2"
+    },
+    {
+      "from": "host-10.34.0.0/22-1",
+      "to": "dist-0-b2"
+    },
+    {
+      "from": "access-0-b2x",
+      "to": "dist-0-b2"
+    },
+    {
+      "from": "host-10.34.32.0/24-0",
+      "to": "access-0-b2x"
+    },
+    {
+      "from": "host-10.34.32.0/24-1",
+      "to": "access-0-b2x"
+    },
+    {
+      "from": "host-10.34.33.0/24-0",
+      "to": "access-0-b2x"
+    },
+    {
+      "from": "host-10.34.33.0/24-1",
+      "to": "access-0-b2x"
+    },
+    {
+      "from": "dist-0-b3",
+      "to": "region-0-b"
+    },
+    {
+      "from": "host-10.35.0.0/24-0",
+      "to": "dist-0-b3"
+    },
+    {
+      "from": "host-10.35.0.0/24-1",
+      "to": "dist-0-b3"
+    },
+    {
+      "from": "access-0-b3x",
+      "to": "dist-0-b3"
+    },
+    {
+      "from": "host-10.35.64.0/24-0",
+      "to": "access-0-b3x"
+    },
+    {
+      "from": "host-10.35.64.0/24-1",
+      "to": "access-0-b3x"
+    },
+    {
+      "from": "host-10.35.65.0/24-0",
+      "to": "access-0-b3x"
+    },
+    {
+      "from": "host-10.35.65.0/24-1",
+      "to": "access-0-b3x"
+    },
+    {
+      "from": "host-10.35.66.0/24-0",
+      "to": "access-0-b3x"
+    },
+    {
+      "from": "host-10.35.66.0/24-1",
+      "to": "access-0-b3x"
+    },
+    {
+      "from": "region-0-c",
+      "to": "top-0"
+    },
+    {
+      "from": "host-10.48.0.0/16-0",
+      "to": "region-0-c"
+    },
+    {
+      "from": "host-10.48.0.0/16-1",
+      "to": "region-0-c"
+    },
+    {
+      "from": "top-1",
+      "to": "server-gw"
+    },
+    {
+      "from": "host-11.0.0.0/24-0",
+      "to": "top-1"
+    },
+    {
+      "from": "host-11.0.0.0/24-1",
+      "to": "top-1"
+    },
+    {
+      "from": "region-1-a",
+      "to": "top-1"
+    },
+    {
+      "from": "host-11.16.0.0/20-0",
+      "to": "region-1-a"
+    },
+    {
+      "from": "host-11.16.0.0/20-1",
+      "to": "region-1-a"
+    },
+    {
+      "from": "dist-1-a1",
+      "to": "region-1-a"
+    },
+    {
+      "from": "access-1-a1x",
+      "to": "dist-1-a1"
+    },
+    {
+      "from": "host-11.17.0.0/24-0",
+      "to": "access-1-a1x"
+    },
+    {
+      "from": "host-11.17.0.0/24-1",
+      "to": "access-1-a1x"
+    },
+    {
+      "from": "host-11.17.1.0/26-0",
+      "to": "access-1-a1x"
+    },
+    {
+      "from": "host-11.17.1.0/26-1",
+      "to": "access-1-a1x"
+    },
+    {
+      "from": "host-11.17.1.64/26-0",
+      "to": "access-1-a1x"
+    },
+    {
+      "from": "host-11.17.1.64/26-1",
+      "to": "access-1-a1x"
+    },
+    {
+      "from": "leaf-1-a1x1",
+      "to": "access-1-a1x"
+    },
+    {
+      "from": "host-11.17.32.0/24-0",
+      "to": "leaf-1-a1x1"
+    },
+    {
+      "from": "host-11.17.32.0/24-1",
+      "to": "leaf-1-a1x1"
+    },
+    {
+      "from": "host-11.17.33.0/25-0",
+      "to": "leaf-1-a1x1"
+    },
+    {
+      "from": "host-11.17.33.0/25-1",
+      "to": "leaf-1-a1x1"
+    },
+    {
+      "from": "stub-1-a1x1a",
+      "to": "leaf-1-a1x1"
+    },
+    {
+      "from": "host-11.17.40.0/26-0",
+      "to": "stub-1-a1x1a"
+    },
+    {
+      "from": "host-11.17.40.0/26-1",
+      "to": "stub-1-a1x1a"
+    },
+    {
+      "from": "dist-1-a2",
+      "to": "region-1-a"
+    },
+    {
+      "from": "host-11.18.0.0/22-0",
+      "to": "dist-1-a2"
+    },
+    {
+      "from": "host-11.18.0.0/22-1",
+      "to": "dist-1-a2"
+    },
+    {
+      "from": "host-11.18.4.0/24-0",
+      "to": "dist-1-a2"
+    },
+    {
+      "from": "host-11.18.4.0/24-1",
+      "to": "dist-1-a2"
+    },
+    {
+      "from": "region-1-b",
+      "to": "top-1"
+    },
+    {
+      "from": "host-11.32.0.0/16-0",
+      "to": "region-1-b"
+    },
+    {
+      "from": "host-11.32.0.0/16-1",
+      "to": "region-1-b"
+    },
+    {
+      "from": "dist-1-b1",
+      "to": "region-1-b"
+    },
+    {
+      "from": "host-11.33.0.0/24-0",
+      "to": "dist-1-b1"
+    },
+    {
+      "from": "host-11.33.0.0/24-1",
+      "to": "dist-1-b1"
+    },
+    {
+      "from": "access-1-b1x",
+      "to": "dist-1-b1"
+    },
+    {
+      "from": "host-11.33.128.0/24-0",
+      "to": "access-1-b1x"
+    },
+    {
+      "from": "host-11.33.128.0/24-1",
+      "to": "access-1-b1x"
+    },
+    {
+      "from": "host-11.33.129.0/24-0",
+      "to": "access-1-b1x"
+    },
+    {
+      "from": "host-11.33.129.0/24-1",
+      "to": "access-1-b1x"
+    },
+    {
+      "from": "host-11.33.130.0/25-0",
+      "to": "access-1-b1x"
+    },
+    {
+      "from": "host-11.33.130.0/25-1",
+      "to": "access-1-b1x"
+    },
+    {
+      "from": "dist-1-b2",
+      "to": "region-1-b"
+    },
+    {
+      "from": "host-11.34.0.0/24-0",
+      "to": "dist-1-b2"
+    },
+    {
+      "from": "host-11.34.0.0/24-1",
+      "to": "dist-1-b2"
+    },
+    {
+      "from": "host-11.34.8.0/21-0",
+      "to": "dist-1-b2"
+    },
+    {
+      "from": "host-11.34.8.0/21-1",
+      "to": "dist-1-b2"
+    }
+  ],
+  "sources": [
+    {
+      "host": "host-10.0.0.0/16-0",
+      "configured_subnet": "10.0.0.0/16",
+      "original_address": "10.0.0.1",
+      "observed_address": "10.0.0.1",
+      "path_to_upstream": [
+        "host-10.0.0.0/16-0",
+        "top-0",
+        "server-gw",
+        "server"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 62,
+      "packets": 3,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:01"
+    },
+    {
+      "host": "host-10.0.0.0/16-1",
+      "configured_subnet": "10.0.0.0/16",
+      "original_address": "10.0.255.254",
+      "observed_address": "10.0.255.254",
+      "path_to_upstream": [
+        "host-10.0.0.0/16-1",
+        "top-0",
+        "server-gw",
+        "server"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 62,
+      "packets": 4,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:01"
+    },
+    {
+      "host": "host-10.16.0.0/16-0",
+      "configured_subnet": "10.16.0.0/16",
+      "original_address": "10.16.0.1",
+      "observed_address": "10.16.0.1",
+      "path_to_upstream": [
+        "host-10.16.0.0/16-0",
+        "region-0-a",
+        "top-0",
+        "server-gw",
+        "server"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 61,
+      "packets": 5,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:01"
+    },
+    {
+      "host": "host-10.16.0.0/16-1",
+      "configured_subnet": "10.16.0.0/16",
+      "original_address": "10.16.255.254",
+      "observed_address": "10.16.255.254",
+      "path_to_upstream": [
+        "host-10.16.0.0/16-1",
+        "region-0-a",
+        "top-0",
+        "server-gw",
+        "server"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 61,
+      "packets": 3,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:01"
+    },
+    {
+      "host": "host-10.17.0.0/20-0",
+      "configured_subnet": "10.17.0.0/20",
+      "original_address": "10.17.0.1",
+      "observed_address": "10.17.0.1",
+      "path_to_upstream": [
+        "host-10.17.0.0/20-0",
+        "dist-0-a1",
+        "region-0-a",
+        "top-0",
+        "server-gw",
+        "server"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 60,
+      "packets": 4,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:01"
+    },
+    {
+      "host": "host-10.17.0.0/20-1",
+      "configured_subnet": "10.17.0.0/20",
+      "original_address": "10.17.15.254",
+      "observed_address": "10.17.15.254",
+      "path_to_upstream": [
+        "host-10.17.0.0/20-1",
+        "dist-0-a1",
+        "region-0-a",
+        "top-0",
+        "server-gw",
+        "server"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 60,
+      "packets": 5,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:01"
+    },
+    {
+      "host": "host-10.17.16.0/22-0",
+      "configured_subnet": "10.17.16.0/22",
+      "original_address": "10.17.16.1",
+      "observed_address": "10.17.16.1",
+      "path_to_upstream": [
+        "host-10.17.16.0/22-0",
+        "dist-0-a1",
+        "region-0-a",
+        "top-0",
+        "server-gw",
+        "server"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 60,
+      "packets": 3,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:01"
+    },
+    {
+      "host": "host-10.17.16.0/22-1",
+      "configured_subnet": "10.17.16.0/22",
+      "original_address": "10.17.19.254",
+      "observed_address": "10.17.19.254",
+      "path_to_upstream": [
+        "host-10.17.16.0/22-1",
+        "dist-0-a1",
+        "region-0-a",
+        "top-0",
+        "server-gw",
+        "server"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 60,
+      "packets": 4,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:01"
+    },
+    {
+      "host": "host-10.17.64.0/24-0",
+      "configured_subnet": "10.17.64.0/24",
+      "original_address": "10.17.64.1",
+      "observed_address": "10.17.64.1",
+      "path_to_upstream": [
+        "host-10.17.64.0/24-0",
+        "access-0-a1x",
+        "dist-0-a1",
+        "region-0-a",
+        "top-0",
+        "server-gw",
+        "server"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 59,
+      "packets": 5,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:01"
+    },
+    {
+      "host": "host-10.17.64.0/24-1",
+      "configured_subnet": "10.17.64.0/24",
+      "original_address": "10.17.64.254",
+      "observed_address": "10.17.64.254",
+      "path_to_upstream": [
+        "host-10.17.64.0/24-1",
+        "access-0-a1x",
+        "dist-0-a1",
+        "region-0-a",
+        "top-0",
+        "server-gw",
+        "server"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 59,
+      "packets": 3,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:01"
+    },
+    {
+      "host": "host-10.17.65.0/25-0",
+      "configured_subnet": "10.17.65.0/25",
+      "original_address": "10.17.65.1",
+      "observed_address": "10.17.65.1",
+      "path_to_upstream": [
+        "host-10.17.65.0/25-0",
+        "access-0-a1x",
+        "dist-0-a1",
+        "region-0-a",
+        "top-0",
+        "server-gw",
+        "server"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 59,
+      "packets": 4,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:01"
+    },
+    {
+      "host": "host-10.17.65.0/25-1",
+      "configured_subnet": "10.17.65.0/25",
+      "original_address": "10.17.65.126",
+      "observed_address": "10.17.65.126",
+      "path_to_upstream": [
+        "host-10.17.65.0/25-1",
+        "access-0-a1x",
+        "dist-0-a1",
+        "region-0-a",
+        "top-0",
+        "server-gw",
+        "server"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 59,
+      "packets": 5,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:01"
+    },
+    {
+      "host": "host-10.17.66.0/26-0",
+      "configured_subnet": "10.17.66.0/26",
+      "original_address": "10.17.66.1",
+      "observed_address": "10.17.66.1",
+      "path_to_upstream": [
+        "host-10.17.66.0/26-0",
+        "access-0-a1x",
+        "dist-0-a1",
+        "region-0-a",
+        "top-0",
+        "server-gw",
+        "server"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 59,
+      "packets": 3,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:01"
+    },
+    {
+      "host": "host-10.17.66.0/26-1",
+      "configured_subnet": "10.17.66.0/26",
+      "original_address": "10.17.66.62",
+      "observed_address": "10.17.66.62",
+      "path_to_upstream": [
+        "host-10.17.66.0/26-1",
+        "access-0-a1x",
+        "dist-0-a1",
+        "region-0-a",
+        "top-0",
+        "server-gw",
+        "server"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 59,
+      "packets": 4,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:01"
+    },
+    {
+      "host": "host-10.17.67.0/24-0",
+      "configured_subnet": "10.17.67.0/24",
+      "original_address": "10.17.67.1",
+      "observed_address": "10.17.67.1",
+      "path_to_upstream": [
+        "host-10.17.67.0/24-0",
+        "access-0-a1x",
+        "dist-0-a1",
+        "region-0-a",
+        "top-0",
+        "server-gw",
+        "server"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 59,
+      "packets": 5,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:01"
+    },
+    {
+      "host": "host-10.17.67.0/24-1",
+      "configured_subnet": "10.17.67.0/24",
+      "original_address": "10.17.67.254",
+      "observed_address": "10.17.67.254",
+      "path_to_upstream": [
+        "host-10.17.67.0/24-1",
+        "access-0-a1x",
+        "dist-0-a1",
+        "region-0-a",
+        "top-0",
+        "server-gw",
+        "server"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 59,
+      "packets": 3,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:01"
+    },
+    {
+      "host": "host-10.17.128.0/24-0",
+      "configured_subnet": "10.17.128.0/24",
+      "original_address": "10.17.128.1",
+      "observed_address": "10.17.128.1",
+      "path_to_upstream": [
+        "host-10.17.128.0/24-0",
+        "access-0-a1y",
+        "dist-0-a1",
+        "region-0-a",
+        "top-0",
+        "server-gw",
+        "server"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 59,
+      "packets": 4,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:01"
+    },
+    {
+      "host": "host-10.17.128.0/24-1",
+      "configured_subnet": "10.17.128.0/24",
+      "original_address": "10.17.128.254",
+      "observed_address": "10.17.128.254",
+      "path_to_upstream": [
+        "host-10.17.128.0/24-1",
+        "access-0-a1y",
+        "dist-0-a1",
+        "region-0-a",
+        "top-0",
+        "server-gw",
+        "server"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 59,
+      "packets": 5,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:01"
+    },
+    {
+      "host": "host-10.17.136.0/26-0",
+      "configured_subnet": "10.17.136.0/26",
+      "original_address": "10.17.136.1",
+      "observed_address": "10.17.136.1",
+      "path_to_upstream": [
+        "host-10.17.136.0/26-0",
+        "leaf-0-a1y1",
+        "access-0-a1y",
+        "dist-0-a1",
+        "region-0-a",
+        "top-0",
+        "server-gw",
+        "server"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 58,
+      "packets": 3,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:01"
+    },
+    {
+      "host": "host-10.17.136.0/26-1",
+      "configured_subnet": "10.17.136.0/26",
+      "original_address": "10.17.136.62",
+      "observed_address": "10.17.136.62",
+      "path_to_upstream": [
+        "host-10.17.136.0/26-1",
+        "leaf-0-a1y1",
+        "access-0-a1y",
+        "dist-0-a1",
+        "region-0-a",
+        "top-0",
+        "server-gw",
+        "server"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 58,
+      "packets": 4,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:01"
+    },
+    {
+      "host": "host-10.17.136.64/26-0",
+      "configured_subnet": "10.17.136.64/26",
+      "original_address": "10.17.136.65",
+      "observed_address": "10.17.136.65",
+      "path_to_upstream": [
+        "host-10.17.136.64/26-0",
+        "leaf-0-a1y1",
+        "access-0-a1y",
+        "dist-0-a1",
+        "region-0-a",
+        "top-0",
+        "server-gw",
+        "server"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 58,
+      "packets": 5,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:01"
+    },
+    {
+      "host": "host-10.17.136.64/26-1",
+      "configured_subnet": "10.17.136.64/26",
+      "original_address": "10.17.136.126",
+      "observed_address": "10.17.136.126",
+      "path_to_upstream": [
+        "host-10.17.136.64/26-1",
+        "leaf-0-a1y1",
+        "access-0-a1y",
+        "dist-0-a1",
+        "region-0-a",
+        "top-0",
+        "server-gw",
+        "server"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 58,
+      "packets": 3,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:01"
+    },
+    {
+      "host": "host-10.18.0.0/24-0",
+      "configured_subnet": "10.18.0.0/24",
+      "original_address": "10.18.0.1",
+      "observed_address": "10.18.0.1",
+      "path_to_upstream": [
+        "host-10.18.0.0/24-0",
+        "dist-0-a2",
+        "region-0-a",
+        "top-0",
+        "server-gw",
+        "server"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 60,
+      "packets": 4,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:01"
+    },
+    {
+      "host": "host-10.18.0.0/24-1",
+      "configured_subnet": "10.18.0.0/24",
+      "original_address": "10.18.0.254",
+      "observed_address": "10.18.0.254",
+      "path_to_upstream": [
+        "host-10.18.0.0/24-1",
+        "dist-0-a2",
+        "region-0-a",
+        "top-0",
+        "server-gw",
+        "server"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 60,
+      "packets": 5,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:01"
+    },
+    {
+      "host": "host-10.32.0.0/20-0",
+      "configured_subnet": "10.32.0.0/20",
+      "original_address": "10.32.0.1",
+      "observed_address": "10.32.0.1",
+      "path_to_upstream": [
+        "host-10.32.0.0/20-0",
+        "region-0-b",
+        "top-0",
+        "server-gw",
+        "server"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 61,
+      "packets": 3,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:01"
+    },
+    {
+      "host": "host-10.32.0.0/20-1",
+      "configured_subnet": "10.32.0.0/20",
+      "original_address": "10.32.15.254",
+      "observed_address": "10.32.15.254",
+      "path_to_upstream": [
+        "host-10.32.0.0/20-1",
+        "region-0-b",
+        "top-0",
+        "server-gw",
+        "server"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 61,
+      "packets": 4,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:01"
+    },
+    {
+      "host": "host-10.33.0.0/24-0",
+      "configured_subnet": "10.33.0.0/24",
+      "original_address": "10.33.0.1",
+      "observed_address": "10.33.0.1",
+      "path_to_upstream": [
+        "host-10.33.0.0/24-0",
+        "dist-0-b1",
+        "region-0-b",
+        "top-0",
+        "server-gw",
+        "server"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 60,
+      "packets": 5,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:01"
+    },
+    {
+      "host": "host-10.33.0.0/24-1",
+      "configured_subnet": "10.33.0.0/24",
+      "original_address": "10.33.0.254",
+      "observed_address": "10.33.0.254",
+      "path_to_upstream": [
+        "host-10.33.0.0/24-1",
+        "dist-0-b1",
+        "region-0-b",
+        "top-0",
+        "server-gw",
+        "server"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 60,
+      "packets": 3,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:01"
+    },
+    {
+      "host": "host-10.33.1.0/24-0",
+      "configured_subnet": "10.33.1.0/24",
+      "original_address": "10.33.1.1",
+      "observed_address": "10.33.1.1",
+      "path_to_upstream": [
+        "host-10.33.1.0/24-0",
+        "dist-0-b1",
+        "region-0-b",
+        "top-0",
+        "server-gw",
+        "server"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 60,
+      "packets": 4,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:01"
+    },
+    {
+      "host": "host-10.33.1.0/24-1",
+      "configured_subnet": "10.33.1.0/24",
+      "original_address": "10.33.1.254",
+      "observed_address": "10.33.1.254",
+      "path_to_upstream": [
+        "host-10.33.1.0/24-1",
+        "dist-0-b1",
+        "region-0-b",
+        "top-0",
+        "server-gw",
+        "server"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 60,
+      "packets": 5,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:01"
+    },
+    {
+      "host": "host-10.34.0.0/22-0",
+      "configured_subnet": "10.34.0.0/22",
+      "original_address": "10.34.0.1",
+      "observed_address": "10.34.0.1",
+      "path_to_upstream": [
+        "host-10.34.0.0/22-0",
+        "dist-0-b2",
+        "region-0-b",
+        "top-0",
+        "server-gw",
+        "server"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 60,
+      "packets": 3,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:01"
+    },
+    {
+      "host": "host-10.34.0.0/22-1",
+      "configured_subnet": "10.34.0.0/22",
+      "original_address": "10.34.3.254",
+      "observed_address": "10.34.3.254",
+      "path_to_upstream": [
+        "host-10.34.0.0/22-1",
+        "dist-0-b2",
+        "region-0-b",
+        "top-0",
+        "server-gw",
+        "server"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 60,
+      "packets": 4,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:01"
+    },
+    {
+      "host": "host-10.34.32.0/24-0",
+      "configured_subnet": "10.34.32.0/24",
+      "original_address": "10.34.32.1",
+      "observed_address": "10.34.32.1",
+      "path_to_upstream": [
+        "host-10.34.32.0/24-0",
+        "access-0-b2x",
+        "dist-0-b2",
+        "region-0-b",
+        "top-0",
+        "server-gw",
+        "server"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 59,
+      "packets": 5,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:01"
+    },
+    {
+      "host": "host-10.34.32.0/24-1",
+      "configured_subnet": "10.34.32.0/24",
+      "original_address": "10.34.32.254",
+      "observed_address": "10.34.32.254",
+      "path_to_upstream": [
+        "host-10.34.32.0/24-1",
+        "access-0-b2x",
+        "dist-0-b2",
+        "region-0-b",
+        "top-0",
+        "server-gw",
+        "server"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 59,
+      "packets": 3,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:01"
+    },
+    {
+      "host": "host-10.34.33.0/24-0",
+      "configured_subnet": "10.34.33.0/24",
+      "original_address": "10.34.33.1",
+      "observed_address": "10.34.33.1",
+      "path_to_upstream": [
+        "host-10.34.33.0/24-0",
+        "access-0-b2x",
+        "dist-0-b2",
+        "region-0-b",
+        "top-0",
+        "server-gw",
+        "server"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 59,
+      "packets": 4,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:01"
+    },
+    {
+      "host": "host-10.34.33.0/24-1",
+      "configured_subnet": "10.34.33.0/24",
+      "original_address": "10.34.33.254",
+      "observed_address": "10.34.33.254",
+      "path_to_upstream": [
+        "host-10.34.33.0/24-1",
+        "access-0-b2x",
+        "dist-0-b2",
+        "region-0-b",
+        "top-0",
+        "server-gw",
+        "server"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 59,
+      "packets": 5,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:01"
+    },
+    {
+      "host": "host-10.35.0.0/24-0",
+      "configured_subnet": "10.35.0.0/24",
+      "original_address": "10.35.0.1",
+      "observed_address": "10.35.0.1",
+      "path_to_upstream": [
+        "host-10.35.0.0/24-0",
+        "dist-0-b3",
+        "region-0-b",
+        "top-0",
+        "server-gw",
+        "server"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 60,
+      "packets": 3,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:01"
+    },
+    {
+      "host": "host-10.35.0.0/24-1",
+      "configured_subnet": "10.35.0.0/24",
+      "original_address": "10.35.0.254",
+      "observed_address": "10.35.0.254",
+      "path_to_upstream": [
+        "host-10.35.0.0/24-1",
+        "dist-0-b3",
+        "region-0-b",
+        "top-0",
+        "server-gw",
+        "server"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 60,
+      "packets": 4,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:01"
+    },
+    {
+      "host": "host-10.35.64.0/24-0",
+      "configured_subnet": "10.35.64.0/24",
+      "original_address": "10.35.64.1",
+      "observed_address": "10.35.64.1",
+      "path_to_upstream": [
+        "host-10.35.64.0/24-0",
+        "access-0-b3x",
+        "dist-0-b3",
+        "region-0-b",
+        "top-0",
+        "server-gw",
+        "server"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 59,
+      "packets": 5,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:01"
+    },
+    {
+      "host": "host-10.35.64.0/24-1",
+      "configured_subnet": "10.35.64.0/24",
+      "original_address": "10.35.64.254",
+      "observed_address": "10.35.64.254",
+      "path_to_upstream": [
+        "host-10.35.64.0/24-1",
+        "access-0-b3x",
+        "dist-0-b3",
+        "region-0-b",
+        "top-0",
+        "server-gw",
+        "server"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 59,
+      "packets": 3,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:01"
+    },
+    {
+      "host": "host-10.35.65.0/24-0",
+      "configured_subnet": "10.35.65.0/24",
+      "original_address": "10.35.65.1",
+      "observed_address": "10.35.65.1",
+      "path_to_upstream": [
+        "host-10.35.65.0/24-0",
+        "access-0-b3x",
+        "dist-0-b3",
+        "region-0-b",
+        "top-0",
+        "server-gw",
+        "server"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 59,
+      "packets": 4,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:01"
+    },
+    {
+      "host": "host-10.35.65.0/24-1",
+      "configured_subnet": "10.35.65.0/24",
+      "original_address": "10.35.65.254",
+      "observed_address": "10.35.65.254",
+      "path_to_upstream": [
+        "host-10.35.65.0/24-1",
+        "access-0-b3x",
+        "dist-0-b3",
+        "region-0-b",
+        "top-0",
+        "server-gw",
+        "server"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 59,
+      "packets": 5,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:01"
+    },
+    {
+      "host": "host-10.35.66.0/24-0",
+      "configured_subnet": "10.35.66.0/24",
+      "original_address": "10.35.66.1",
+      "observed_address": "10.35.66.1",
+      "path_to_upstream": [
+        "host-10.35.66.0/24-0",
+        "access-0-b3x",
+        "dist-0-b3",
+        "region-0-b",
+        "top-0",
+        "server-gw",
+        "server"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 59,
+      "packets": 3,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:01"
+    },
+    {
+      "host": "host-10.35.66.0/24-1",
+      "configured_subnet": "10.35.66.0/24",
+      "original_address": "10.35.66.254",
+      "observed_address": "10.35.66.254",
+      "path_to_upstream": [
+        "host-10.35.66.0/24-1",
+        "access-0-b3x",
+        "dist-0-b3",
+        "region-0-b",
+        "top-0",
+        "server-gw",
+        "server"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 59,
+      "packets": 4,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:01"
+    },
+    {
+      "host": "host-10.48.0.0/16-0",
+      "configured_subnet": "10.48.0.0/16",
+      "original_address": "10.48.0.1",
+      "observed_address": "10.48.0.1",
+      "path_to_upstream": [
+        "host-10.48.0.0/16-0",
+        "region-0-c",
+        "top-0",
+        "server-gw",
+        "server"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 61,
+      "packets": 5,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:01"
+    },
+    {
+      "host": "host-10.48.0.0/16-1",
+      "configured_subnet": "10.48.0.0/16",
+      "original_address": "10.48.255.254",
+      "observed_address": "10.48.255.254",
+      "path_to_upstream": [
+        "host-10.48.0.0/16-1",
+        "region-0-c",
+        "top-0",
+        "server-gw",
+        "server"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 61,
+      "packets": 3,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:01"
+    },
+    {
+      "host": "host-11.0.0.0/24-0",
+      "configured_subnet": "11.0.0.0/24",
+      "original_address": "11.0.0.1",
+      "observed_address": "11.0.0.1",
+      "path_to_upstream": [
+        "host-11.0.0.0/24-0",
+        "top-1",
+        "server-gw",
+        "server"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 62,
+      "packets": 4,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:01"
+    },
+    {
+      "host": "host-11.0.0.0/24-1",
+      "configured_subnet": "11.0.0.0/24",
+      "original_address": "11.0.0.254",
+      "observed_address": "11.0.0.254",
+      "path_to_upstream": [
+        "host-11.0.0.0/24-1",
+        "top-1",
+        "server-gw",
+        "server"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 62,
+      "packets": 5,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:01"
+    },
+    {
+      "host": "host-11.16.0.0/20-0",
+      "configured_subnet": "11.16.0.0/20",
+      "original_address": "11.16.0.1",
+      "observed_address": "11.16.0.1",
+      "path_to_upstream": [
+        "host-11.16.0.0/20-0",
+        "region-1-a",
+        "top-1",
+        "server-gw",
+        "server"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 61,
+      "packets": 3,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:01"
+    },
+    {
+      "host": "host-11.16.0.0/20-1",
+      "configured_subnet": "11.16.0.0/20",
+      "original_address": "11.16.15.254",
+      "observed_address": "11.16.15.254",
+      "path_to_upstream": [
+        "host-11.16.0.0/20-1",
+        "region-1-a",
+        "top-1",
+        "server-gw",
+        "server"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 61,
+      "packets": 4,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:01"
+    },
+    {
+      "host": "host-11.17.0.0/24-0",
+      "configured_subnet": "11.17.0.0/24",
+      "original_address": "11.17.0.1",
+      "observed_address": "11.17.0.1",
+      "path_to_upstream": [
+        "host-11.17.0.0/24-0",
+        "access-1-a1x",
+        "dist-1-a1",
+        "region-1-a",
+        "top-1",
+        "server-gw",
+        "server"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 59,
+      "packets": 5,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:01"
+    },
+    {
+      "host": "host-11.17.0.0/24-1",
+      "configured_subnet": "11.17.0.0/24",
+      "original_address": "11.17.0.254",
+      "observed_address": "11.17.0.254",
+      "path_to_upstream": [
+        "host-11.17.0.0/24-1",
+        "access-1-a1x",
+        "dist-1-a1",
+        "region-1-a",
+        "top-1",
+        "server-gw",
+        "server"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 59,
+      "packets": 3,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:01"
+    },
+    {
+      "host": "host-11.17.1.0/26-0",
+      "configured_subnet": "11.17.1.0/26",
+      "original_address": "11.17.1.1",
+      "observed_address": "11.17.1.1",
+      "path_to_upstream": [
+        "host-11.17.1.0/26-0",
+        "access-1-a1x",
+        "dist-1-a1",
+        "region-1-a",
+        "top-1",
+        "server-gw",
+        "server"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 59,
+      "packets": 4,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:01"
+    },
+    {
+      "host": "host-11.17.1.0/26-1",
+      "configured_subnet": "11.17.1.0/26",
+      "original_address": "11.17.1.62",
+      "observed_address": "11.17.1.62",
+      "path_to_upstream": [
+        "host-11.17.1.0/26-1",
+        "access-1-a1x",
+        "dist-1-a1",
+        "region-1-a",
+        "top-1",
+        "server-gw",
+        "server"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 59,
+      "packets": 5,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:01"
+    },
+    {
+      "host": "host-11.17.1.64/26-0",
+      "configured_subnet": "11.17.1.64/26",
+      "original_address": "11.17.1.65",
+      "observed_address": "11.17.1.65",
+      "path_to_upstream": [
+        "host-11.17.1.64/26-0",
+        "access-1-a1x",
+        "dist-1-a1",
+        "region-1-a",
+        "top-1",
+        "server-gw",
+        "server"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 59,
+      "packets": 3,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:01"
+    },
+    {
+      "host": "host-11.17.1.64/26-1",
+      "configured_subnet": "11.17.1.64/26",
+      "original_address": "11.17.1.126",
+      "observed_address": "11.17.1.126",
+      "path_to_upstream": [
+        "host-11.17.1.64/26-1",
+        "access-1-a1x",
+        "dist-1-a1",
+        "region-1-a",
+        "top-1",
+        "server-gw",
+        "server"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 59,
+      "packets": 4,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:01"
+    },
+    {
+      "host": "host-11.17.32.0/24-0",
+      "configured_subnet": "11.17.32.0/24",
+      "original_address": "11.17.32.1",
+      "observed_address": "11.17.32.1",
+      "path_to_upstream": [
+        "host-11.17.32.0/24-0",
+        "leaf-1-a1x1",
+        "access-1-a1x",
+        "dist-1-a1",
+        "region-1-a",
+        "top-1",
+        "server-gw",
+        "server"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 58,
+      "packets": 5,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:01"
+    },
+    {
+      "host": "host-11.17.32.0/24-1",
+      "configured_subnet": "11.17.32.0/24",
+      "original_address": "11.17.32.254",
+      "observed_address": "11.17.32.254",
+      "path_to_upstream": [
+        "host-11.17.32.0/24-1",
+        "leaf-1-a1x1",
+        "access-1-a1x",
+        "dist-1-a1",
+        "region-1-a",
+        "top-1",
+        "server-gw",
+        "server"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 58,
+      "packets": 3,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:01"
+    },
+    {
+      "host": "host-11.17.33.0/25-0",
+      "configured_subnet": "11.17.33.0/25",
+      "original_address": "11.17.33.1",
+      "observed_address": "11.17.33.1",
+      "path_to_upstream": [
+        "host-11.17.33.0/25-0",
+        "leaf-1-a1x1",
+        "access-1-a1x",
+        "dist-1-a1",
+        "region-1-a",
+        "top-1",
+        "server-gw",
+        "server"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 58,
+      "packets": 4,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:01"
+    },
+    {
+      "host": "host-11.17.33.0/25-1",
+      "configured_subnet": "11.17.33.0/25",
+      "original_address": "11.17.33.126",
+      "observed_address": "11.17.33.126",
+      "path_to_upstream": [
+        "host-11.17.33.0/25-1",
+        "leaf-1-a1x1",
+        "access-1-a1x",
+        "dist-1-a1",
+        "region-1-a",
+        "top-1",
+        "server-gw",
+        "server"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 58,
+      "packets": 5,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:01"
+    },
+    {
+      "host": "host-11.17.40.0/26-0",
+      "configured_subnet": "11.17.40.0/26",
+      "original_address": "11.17.40.1",
+      "observed_address": "11.17.40.1",
+      "path_to_upstream": [
+        "host-11.17.40.0/26-0",
+        "stub-1-a1x1a",
+        "leaf-1-a1x1",
+        "access-1-a1x",
+        "dist-1-a1",
+        "region-1-a",
+        "top-1",
+        "server-gw",
+        "server"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 57,
+      "packets": 3,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:01"
+    },
+    {
+      "host": "host-11.17.40.0/26-1",
+      "configured_subnet": "11.17.40.0/26",
+      "original_address": "11.17.40.62",
+      "observed_address": "11.17.40.62",
+      "path_to_upstream": [
+        "host-11.17.40.0/26-1",
+        "stub-1-a1x1a",
+        "leaf-1-a1x1",
+        "access-1-a1x",
+        "dist-1-a1",
+        "region-1-a",
+        "top-1",
+        "server-gw",
+        "server"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 57,
+      "packets": 4,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:01"
+    },
+    {
+      "host": "host-11.18.0.0/22-0",
+      "configured_subnet": "11.18.0.0/22",
+      "original_address": "11.18.0.1",
+      "observed_address": "11.18.0.1",
+      "path_to_upstream": [
+        "host-11.18.0.0/22-0",
+        "dist-1-a2",
+        "region-1-a",
+        "top-1",
+        "server-gw",
+        "server"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 60,
+      "packets": 5,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:01"
+    },
+    {
+      "host": "host-11.18.0.0/22-1",
+      "configured_subnet": "11.18.0.0/22",
+      "original_address": "11.18.3.254",
+      "observed_address": "11.18.3.254",
+      "path_to_upstream": [
+        "host-11.18.0.0/22-1",
+        "dist-1-a2",
+        "region-1-a",
+        "top-1",
+        "server-gw",
+        "server"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 60,
+      "packets": 3,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:01"
+    },
+    {
+      "host": "host-11.18.4.0/24-0",
+      "configured_subnet": "11.18.4.0/24",
+      "original_address": "11.18.4.1",
+      "observed_address": "11.18.4.1",
+      "path_to_upstream": [
+        "host-11.18.4.0/24-0",
+        "dist-1-a2",
+        "region-1-a",
+        "top-1",
+        "server-gw",
+        "server"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 60,
+      "packets": 4,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:01"
+    },
+    {
+      "host": "host-11.18.4.0/24-1",
+      "configured_subnet": "11.18.4.0/24",
+      "original_address": "11.18.4.254",
+      "observed_address": "11.18.4.254",
+      "path_to_upstream": [
+        "host-11.18.4.0/24-1",
+        "dist-1-a2",
+        "region-1-a",
+        "top-1",
+        "server-gw",
+        "server"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 60,
+      "packets": 5,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:01"
+    },
+    {
+      "host": "host-11.32.0.0/16-0",
+      "configured_subnet": "11.32.0.0/16",
+      "original_address": "11.32.0.1",
+      "observed_address": "11.32.0.1",
+      "path_to_upstream": [
+        "host-11.32.0.0/16-0",
+        "region-1-b",
+        "top-1",
+        "server-gw",
+        "server"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 61,
+      "packets": 3,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:01"
+    },
+    {
+      "host": "host-11.32.0.0/16-1",
+      "configured_subnet": "11.32.0.0/16",
+      "original_address": "11.32.255.254",
+      "observed_address": "11.32.255.254",
+      "path_to_upstream": [
+        "host-11.32.0.0/16-1",
+        "region-1-b",
+        "top-1",
+        "server-gw",
+        "server"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 61,
+      "packets": 4,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:01"
+    },
+    {
+      "host": "host-11.33.0.0/24-0",
+      "configured_subnet": "11.33.0.0/24",
+      "original_address": "11.33.0.1",
+      "observed_address": "11.33.0.1",
+      "path_to_upstream": [
+        "host-11.33.0.0/24-0",
+        "dist-1-b1",
+        "region-1-b",
+        "top-1",
+        "server-gw",
+        "server"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 60,
+      "packets": 5,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:01"
+    },
+    {
+      "host": "host-11.33.0.0/24-1",
+      "configured_subnet": "11.33.0.0/24",
+      "original_address": "11.33.0.254",
+      "observed_address": "11.33.0.254",
+      "path_to_upstream": [
+        "host-11.33.0.0/24-1",
+        "dist-1-b1",
+        "region-1-b",
+        "top-1",
+        "server-gw",
+        "server"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 60,
+      "packets": 3,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:01"
+    },
+    {
+      "host": "host-11.33.128.0/24-0",
+      "configured_subnet": "11.33.128.0/24",
+      "original_address": "11.33.128.1",
+      "observed_address": "11.33.128.1",
+      "path_to_upstream": [
+        "host-11.33.128.0/24-0",
+        "access-1-b1x",
+        "dist-1-b1",
+        "region-1-b",
+        "top-1",
+        "server-gw",
+        "server"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 59,
+      "packets": 4,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:01"
+    },
+    {
+      "host": "host-11.33.128.0/24-1",
+      "configured_subnet": "11.33.128.0/24",
+      "original_address": "11.33.128.254",
+      "observed_address": "11.33.128.254",
+      "path_to_upstream": [
+        "host-11.33.128.0/24-1",
+        "access-1-b1x",
+        "dist-1-b1",
+        "region-1-b",
+        "top-1",
+        "server-gw",
+        "server"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 59,
+      "packets": 5,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:01"
+    },
+    {
+      "host": "host-11.33.129.0/24-0",
+      "configured_subnet": "11.33.129.0/24",
+      "original_address": "11.33.129.1",
+      "observed_address": "11.33.129.1",
+      "path_to_upstream": [
+        "host-11.33.129.0/24-0",
+        "access-1-b1x",
+        "dist-1-b1",
+        "region-1-b",
+        "top-1",
+        "server-gw",
+        "server"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 59,
+      "packets": 3,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:01"
+    },
+    {
+      "host": "host-11.33.129.0/24-1",
+      "configured_subnet": "11.33.129.0/24",
+      "original_address": "11.33.129.254",
+      "observed_address": "11.33.129.254",
+      "path_to_upstream": [
+        "host-11.33.129.0/24-1",
+        "access-1-b1x",
+        "dist-1-b1",
+        "region-1-b",
+        "top-1",
+        "server-gw",
+        "server"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 59,
+      "packets": 4,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:01"
+    },
+    {
+      "host": "host-11.33.130.0/25-0",
+      "configured_subnet": "11.33.130.0/25",
+      "original_address": "11.33.130.1",
+      "observed_address": "11.33.130.1",
+      "path_to_upstream": [
+        "host-11.33.130.0/25-0",
+        "access-1-b1x",
+        "dist-1-b1",
+        "region-1-b",
+        "top-1",
+        "server-gw",
+        "server"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 59,
+      "packets": 5,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:01"
+    },
+    {
+      "host": "host-11.33.130.0/25-1",
+      "configured_subnet": "11.33.130.0/25",
+      "original_address": "11.33.130.126",
+      "observed_address": "11.33.130.126",
+      "path_to_upstream": [
+        "host-11.33.130.0/25-1",
+        "access-1-b1x",
+        "dist-1-b1",
+        "region-1-b",
+        "top-1",
+        "server-gw",
+        "server"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 59,
+      "packets": 3,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:01"
+    },
+    {
+      "host": "host-11.34.0.0/24-0",
+      "configured_subnet": "11.34.0.0/24",
+      "original_address": "11.34.0.1",
+      "observed_address": "11.34.0.1",
+      "path_to_upstream": [
+        "host-11.34.0.0/24-0",
+        "dist-1-b2",
+        "region-1-b",
+        "top-1",
+        "server-gw",
+        "server"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 60,
+      "packets": 4,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:01"
+    },
+    {
+      "host": "host-11.34.0.0/24-1",
+      "configured_subnet": "11.34.0.0/24",
+      "original_address": "11.34.0.254",
+      "observed_address": "11.34.0.254",
+      "path_to_upstream": [
+        "host-11.34.0.0/24-1",
+        "dist-1-b2",
+        "region-1-b",
+        "top-1",
+        "server-gw",
+        "server"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 60,
+      "packets": 5,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:01"
+    },
+    {
+      "host": "host-11.34.8.0/21-0",
+      "configured_subnet": "11.34.8.0/21",
+      "original_address": "11.34.8.1",
+      "observed_address": "11.34.8.1",
+      "path_to_upstream": [
+        "host-11.34.8.0/21-0",
+        "dist-1-b2",
+        "region-1-b",
+        "top-1",
+        "server-gw",
+        "server"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 60,
+      "packets": 3,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:01"
+    },
+    {
+      "host": "host-11.34.8.0/21-1",
+      "configured_subnet": "11.34.8.0/21",
+      "original_address": "11.34.15.254",
+      "observed_address": "11.34.15.254",
+      "path_to_upstream": [
+        "host-11.34.8.0/21-1",
+        "dist-1-b2",
+        "region-1-b",
+        "top-1",
+        "server-gw",
+        "server"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 60,
+      "packets": 4,
+      "source_translated": false,
+      "previous_mac": "02:00:00:00:00:01"
+    }
+  ],
+  "has_source_nat": false,
+  "routes": [
+    {
+      "router": "top-0",
+      "routed_prefix": "10.0.0.0/8"
+    },
+    {
+      "router": "region-0-a",
+      "routed_prefix": "10.16.0.0/12"
+    },
+    {
+      "router": "dist-0-a1",
+      "routed_prefix": "10.17.0.0/16"
+    },
+    {
+      "router": "access-0-a1x",
+      "routed_prefix": "10.17.64.0/18"
+    },
+    {
+      "router": "access-0-a1y",
+      "routed_prefix": "10.17.128.0/20"
+    },
+    {
+      "router": "leaf-0-a1y1",
+      "routed_prefix": "10.17.136.0/22"
+    },
+    {
+      "router": "dist-0-a2",
+      "routed_prefix": "10.18.0.0/16"
+    },
+    {
+      "router": "region-0-b",
+      "routed_prefix": "10.32.0.0/12"
+    },
+    {
+      "router": "dist-0-b1",
+      "routed_prefix": "10.33.0.0/16"
+    },
+    {
+      "router": "dist-0-b2",
+      "routed_prefix": "10.34.0.0/16"
+    },
+    {
+      "router": "access-0-b2x",
+      "routed_prefix": "10.34.32.0/19"
+    },
+    {
+      "router": "dist-0-b3",
+      "routed_prefix": "10.35.0.0/16"
+    },
+    {
+      "router": "access-0-b3x",
+      "routed_prefix": "10.35.64.0/18"
+    },
+    {
+      "router": "region-0-c",
+      "routed_prefix": "10.48.0.0/12"
+    },
+    {
+      "router": "top-1",
+      "routed_prefix": "11.0.0.0/8"
+    },
+    {
+      "router": "region-1-a",
+      "routed_prefix": "11.16.0.0/12"
+    },
+    {
+      "router": "dist-1-a1",
+      "routed_prefix": "11.17.0.0/16"
+    },
+    {
+      "router": "access-1-a1x",
+      "routed_prefix": "11.17.0.0/18"
+    },
+    {
+      "router": "leaf-1-a1x1",
+      "routed_prefix": "11.17.32.0/20"
+    },
+    {
+      "router": "stub-1-a1x1a",
+      "routed_prefix": "11.17.40.0/22"
+    },
+    {
+      "router": "dist-1-a2",
+      "routed_prefix": "11.18.0.0/16"
+    },
+    {
+      "router": "region-1-b",
+      "routed_prefix": "11.32.0.0/12"
+    },
+    {
+      "router": "dist-1-b1",
+      "routed_prefix": "11.33.0.0/16"
+    },
+    {
+      "router": "access-1-b1x",
+      "routed_prefix": "11.33.128.0/17"
+    },
+    {
+      "router": "dist-1-b2",
+      "routed_prefix": "11.34.0.0/16"
+    }
+  ],
+  "server_capture": {
+    "server_address": "192.0.2.10",
+    "local_clients": [
+      {
+        "mac": "02:00:00:00:01:20",
+        "address": "192.0.2.20",
+        "packets": 4
+      },
+      {
+        "mac": "02:00:00:00:01:30",
+        "address": "192.0.2.30",
+        "packets": 4
+      },
+      {
+        "mac": "02:00:00:00:01:40",
+        "address": "192.0.2.40",
+        "packets": 4
+      }
+    ]
+  }
+}

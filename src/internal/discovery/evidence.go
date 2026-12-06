@@ -85,6 +85,16 @@ func evidencePrefix(node PrefixNode) EvidencePrefix {
 // Evidence returns all accepted source-IP and ARP sender evidence, including
 // traffic whose direction cannot be established.
 func (a *Analyzer) Evidence(selected string) Evidence {
+	return a.evidence(spanScope(selected))
+}
+
+// EvidenceFor returns the evidence using the report's capture mode and
+// selected MAC.
+func (a *Analyzer) EvidenceFor(report Report) Evidence {
+	return a.evidence(report.scope)
+}
+
+func (a *Analyzer) evidence(scope captureScope) Evidence {
 	type entry struct {
 		arp  []string
 		macs map[string]*DestinationCount
@@ -110,7 +120,7 @@ func (a *Analyzer) Evidence(selected string) Evidence {
 		}
 		d := e.macs[obs.mac]
 		d.Packets += count
-		if obs.mac == selected && !a.arp[obs.mac][obs.dest] {
+		if a.includes(scope, obs) {
 			d.TowardUpstream += count
 		}
 		counts[obs.source] += count
@@ -138,7 +148,7 @@ func (a *Analyzer) Evidence(selected string) Evidence {
 		tree := evidencePrefix(prefixTree(addresses, counts))
 		result.Topology = &tree
 	}
-	result.PreviousHops = a.previousHops(selected)
+	result.PreviousHops = a.previousHops(scope)
 	result.UnknownPreviousHopPackets = a.unknownPreviousHopPackets()
 	return result
 }

@@ -1,0 +1,227 @@
+{
+  "scenario": "return-traffic",
+  "description": "Routed subnets with inbound return traffic ten times the outbound volume, inbound SYNs to 10.1.0.10, and ARP from both gateways.",
+  "capture_link": {
+    "from": "edge",
+    "to": "core"
+  },
+  "upstream_mac": "02:00:00:00:00:01",
+  "previous_mac": "02:00:00:00:00:02",
+  "links": [
+    {
+      "from": "host-a1",
+      "to": "edge"
+    },
+    {
+      "from": "host-a2",
+      "to": "edge"
+    },
+    {
+      "from": "host-b1",
+      "to": "distribution"
+    },
+    {
+      "from": "host-b2",
+      "to": "distribution"
+    },
+    {
+      "from": "distribution",
+      "to": "edge"
+    },
+    {
+      "from": "host-c1",
+      "to": "access"
+    },
+    {
+      "from": "host-c2",
+      "to": "access"
+    },
+    {
+      "from": "access",
+      "to": "distribution"
+    },
+    {
+      "from": "edge",
+      "to": "core"
+    }
+  ],
+  "sources": [
+    {
+      "host": "host-a1",
+      "configured_subnet": "10.1.0.0/24",
+      "original_address": "10.1.0.10",
+      "observed_address": "10.1.0.10",
+      "path_to_upstream": [
+        "host-a1",
+        "edge",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 63,
+      "packets": 20,
+      "source_translated": false
+    },
+    {
+      "host": "host-a2",
+      "configured_subnet": "10.1.0.0/24",
+      "original_address": "10.1.0.200",
+      "observed_address": "10.1.0.200",
+      "path_to_upstream": [
+        "host-a2",
+        "edge",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 63,
+      "packets": 20,
+      "source_translated": false
+    },
+    {
+      "host": "host-b1",
+      "configured_subnet": "10.2.0.0/24",
+      "original_address": "10.2.0.10",
+      "observed_address": "10.2.0.10",
+      "path_to_upstream": [
+        "host-b1",
+        "distribution",
+        "edge",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 62,
+      "packets": 5,
+      "source_translated": false
+    },
+    {
+      "host": "host-b2",
+      "configured_subnet": "10.2.0.0/24",
+      "original_address": "10.2.0.200",
+      "observed_address": "10.2.0.200",
+      "path_to_upstream": [
+        "host-b2",
+        "distribution",
+        "edge",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 62,
+      "packets": 5,
+      "source_translated": false
+    },
+    {
+      "host": "host-c1",
+      "configured_subnet": "10.3.0.0/24",
+      "original_address": "10.3.0.10",
+      "observed_address": "10.3.0.10",
+      "path_to_upstream": [
+        "host-c1",
+        "access",
+        "distribution",
+        "edge",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 61,
+      "packets": 4,
+      "source_translated": false
+    },
+    {
+      "host": "host-c2",
+      "configured_subnet": "10.3.0.0/24",
+      "original_address": "10.3.0.200",
+      "observed_address": "10.3.0.200",
+      "path_to_upstream": [
+        "host-c2",
+        "access",
+        "distribution",
+        "edge",
+        "core"
+      ],
+      "initial_ttl": 64,
+      "observed_ttl": 61,
+      "packets": 4,
+      "source_translated": false
+    }
+  ],
+  "has_source_nat": false,
+  "routes": [
+    {
+      "router": "edge",
+      "routed_prefix": "10.0.0.0/8"
+    },
+    {
+      "router": "distribution",
+      "routed_prefix": "10.2.0.0/15"
+    },
+    {
+      "router": "access",
+      "routed_prefix": "10.3.0.0/24"
+    }
+  ],
+  "inbound": [
+    {
+      "source_address": "198.51.100.1",
+      "destination_address": "10.1.0.10",
+      "observed_ttl": 50,
+      "packets": 200,
+      "connection_opening": false
+    },
+    {
+      "source_address": "198.51.100.1",
+      "destination_address": "10.1.0.200",
+      "observed_ttl": 50,
+      "packets": 200,
+      "connection_opening": false
+    },
+    {
+      "source_address": "198.51.100.1",
+      "destination_address": "10.2.0.10",
+      "observed_ttl": 50,
+      "packets": 50,
+      "connection_opening": false
+    },
+    {
+      "source_address": "198.51.100.1",
+      "destination_address": "10.2.0.200",
+      "observed_ttl": 50,
+      "packets": 50,
+      "connection_opening": false
+    },
+    {
+      "source_address": "198.51.100.1",
+      "destination_address": "10.3.0.10",
+      "observed_ttl": 50,
+      "packets": 40,
+      "connection_opening": false
+    },
+    {
+      "source_address": "198.51.100.1",
+      "destination_address": "10.3.0.200",
+      "observed_ttl": 50,
+      "packets": 40,
+      "connection_opening": false
+    },
+    {
+      "source_address": "192.0.2.10",
+      "destination_address": "10.1.0.10",
+      "observed_ttl": 52,
+      "packets": 2,
+      "connection_opening": true
+    },
+    {
+      "source_address": "192.0.2.20",
+      "destination_address": "10.1.0.10",
+      "observed_ttl": 52,
+      "packets": 2,
+      "connection_opening": true
+    },
+    {
+      "source_address": "192.0.2.30",
+      "destination_address": "10.1.0.10",
+      "observed_ttl": 52,
+      "packets": 2,
+      "connection_opening": true
+    }
+  ],
+  "previous_hop_arp_address": "203.0.113.2"
+}

@@ -6,20 +6,23 @@ import (
 	"testing"
 )
 
-func TestReportOrdersCandidatesAndIgnoresUnconfirmedTraffic(t *testing.T) {
+func TestReportOrdersCandidatesBySYNThenARP(t *testing.T) {
 	a := New(6)
 	first := mac(t, "02:00:00:00:00:01")
 	second := mac(t, "02:00:00:00:00:02")
 	winner := mac(t, "02:00:00:00:00:03")
-	unconfirmed := mac(t, "02:00:00:00:00:04")
+	unadvertised := mac(t, "02:00:00:00:00:04")
 	dest := net.IPv4(203, 0, 113, 1)
 	for _, gateway := range []net.HardwareAddr{first, second, winner} {
 		a.ObserveARP(gateway, net.IPv4(192, 0, 2, gateway[5]))
-		a.ObserveIPv4(gateway, net.IPv4(10, 0, 0, 1), dest, 61)
+		syn(a, gateway, net.IPv4(10, 0, 0, 1), dest, 61)
 	}
-	a.ObserveIPv4(winner, net.IPv4(10, 0, 0, 1), dest, 61)
-	for i := 0; i < 3; i++ {
-		a.ObserveIPv4(unconfirmed, net.IPv4(10, 0, 0, 2), dest, 61)
+	syn(a, winner, net.IPv4(10, 0, 0, 1), dest, 61)
+	syn(a, winner, net.IPv4(10, 0, 0, 1), dest, 61)
+	syn(a, unadvertised, net.IPv4(10, 0, 0, 2), dest, 61)
+	// Non-SYN volume does not count toward selection.
+	for i := 0; i < 20; i++ {
+		a.ObserveIPv4(unadvertised, net.IPv4(10, 0, 0, 2), dest, 61)
 	}
 
 	report, err := a.Report(nil)
@@ -27,14 +30,15 @@ func TestReportOrdersCandidatesAndIgnoresUnconfirmedTraffic(t *testing.T) {
 		t.Fatal(err)
 	}
 	want := []Candidate{
-		{MAC: winner.String(), Packets: 2},
-		{MAC: first.String(), Packets: 1},
-		{MAC: second.String(), Packets: 1},
+		{MAC: winner.String(), SYNPackets: 3, ARP: true},
+		{MAC: first.String(), SYNPackets: 1, ARP: true},
+		{MAC: second.String(), SYNPackets: 1, ARP: true},
+		{MAC: unadvertised.String(), SYNPackets: 1, ARP: false},
 	}
 	if report.UpstreamMAC != winner.String() || !reflect.DeepEqual(report.Candidates, want) {
 		t.Fatalf("selection %s, candidates %+v; want %s, %+v", report.UpstreamMAC, report.Candidates, winner, want)
 	}
-	if report.ForwardedPackets != 2 || report.Overall.Packets != 2 || report.Overall.DistinctAddresses != 1 {
+	if report.ForwardedPackets != 3 || report.Overall.Packets != 3 || report.Overall.DistinctAddresses != 1 {
 		t.Fatalf("unexpected winner evidence: %+v", report.Overall)
 	}
 }

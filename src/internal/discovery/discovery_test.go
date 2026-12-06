@@ -14,6 +14,11 @@ func mac(t *testing.T, s string) net.HardwareAddr {
 	return m
 }
 
+// syn records a TCP connection opening from src toward dst through dstMAC.
+func syn(a *Analyzer, dstMAC net.HardwareAddr, src, dst net.IP, ttl uint8) {
+	a.ObserveIPv4Packet(IPv4Observation{DstMAC: dstMAC, SrcIP: src, DstIP: dst, TTL: ttl, SYN: true})
+}
+
 func TestReportRetainsEvidenceAndSplitsHopLayers(t *testing.T) {
 	a := New(6)
 	gateway := mac(t, "02:00:00:00:00:01")
@@ -29,10 +34,11 @@ func TestReportRetainsEvidenceAndSplitsHopLayers(t *testing.T) {
 		{"10.4.2.1", 63},
 		{"10.4.3.1", 17},
 	} {
-		a.ObserveIPv4(gateway, net.ParseIP(v.source), dst, v.ttl)
+		syn(a, gateway, net.ParseIP(v.source), dst, v.ttl)
 	}
-	a.ObserveIPv4(gateway, net.ParseIP("192.0.2.20"), net.ParseIP("192.0.2.1"), 64)
-	a.ObserveIPv4(other, net.ParseIP("172.16.0.1"), dst, 64)
+	// A SYN to the gateway's own ARP address is not forwarded traffic.
+	syn(a, gateway, net.ParseIP("192.0.2.20"), net.ParseIP("192.0.2.1"), 64)
+	syn(a, other, net.ParseIP("172.16.0.1"), dst, 64)
 	// ARP arrives after the traffic and still affects both scoring and filtering.
 	a.ObserveARP(gateway, net.ParseIP("192.0.2.1"))
 	a.ObserveARP(other, net.ParseIP("192.0.2.2"))
@@ -44,7 +50,7 @@ func TestReportRetainsEvidenceAndSplitsHopLayers(t *testing.T) {
 	if report.UpstreamMAC != gateway.String() || report.ForwardedPackets != 5 || report.UnknownTTL != 1 {
 		t.Fatalf("unexpected gateway or counts: %+v", report)
 	}
-	if len(report.Candidates) != 2 || report.Candidates[0].Packets != 5 || report.Candidates[1].Packets != 1 {
+	if len(report.Candidates) != 2 || report.Candidates[0].SYNPackets != 5 || report.Candidates[1].SYNPackets != 1 {
 		t.Fatalf("unexpected candidate scores: %+v", report.Candidates)
 	}
 	if report.Overall.Prefix != "10.4.0.0/22" || report.Overall.VarianceMask != "0.0.3.3" ||
@@ -75,29 +81,55 @@ func TestReportRetainsEvidenceAndSplitsHopLayers(t *testing.T) {
 	}
 }
 
+func TestSnapshotIsIndependentAndCountsAggregate(t *testing.T) {
+	a := New(6)
+	gateway := mac(t, "02:00:00:00:00:01")
+	dst := net.ParseIP("203.0.113.1")
+	a.ObserveIPv4Count(IPv4Observation{DstMAC: gateway, SrcIP: net.ParseIP("10.0.0.1"), DstIP: dst, TTL: 63, SYN: true}, 5)
+	a.ObserveARP(gateway, net.ParseIP("192.0.2.1"))
+	snapshot := a.Snapshot()
+	syn(a, gateway, net.ParseIP("10.0.0.2"), dst, 63)
+	a.ObserveARP(gateway, net.ParseIP("192.0.2.9"))
+	before, err := snapshot.Report(nil)
+	if err != nil || before.ForwardedPackets != 5 || before.Candidates[0].SYNPackets != 5 || len(before.UpstreamIPs) != 1 {
+		t.Fatalf("snapshot changed after later observations: %+v, %v", before, err)
+	}
+	after, err := a.Report(nil)
+	if err != nil || after.ForwardedPackets != 6 || len(after.UpstreamIPs) != 2 {
+		t.Fatalf("live analyzer lost observations: %+v, %v", after, err)
+	}
+}
+
 func TestGatewaySelectionAndOverride(t *testing.T) {
 	a := New(6)
 	first := mac(t, "02:00:00:00:00:01")
 	second := mac(t, "02:00:00:00:00:02")
 	source, dest := net.ParseIP("10.0.0.1"), net.ParseIP("203.0.113.1")
-	a.ObserveIPv4(first, source, dest, 64)
-	a.ObserveIPv4(second, source, dest, 64)
-	if _, err := a.Report(nil); err == nil {
-		t.Fatal("expected missing ARP error")
+	// Non-SYN volume does not make an upstream.
+	for i := 0; i < 50; i++ {
+		a.ObserveIPv4(second, source, dest, 64)
 	}
-	report, err := a.Report(first)
-	if err != nil || report.Selection != "configured" || report.Overall.Prefix != "10.0.0.1/32" {
+	if _, err := a.Report(nil); err == nil {
+		t.Fatal("expected missing SYN error")
+	}
+	report, err := a.Report(second)
+	if err != nil || report.Selection != "configured" {
 		t.Fatalf("override: %+v, %v", report, err)
 	}
-	a.ObserveARP(first, net.ParseIP("192.0.2.1"))
-	a.ObserveARP(second, net.ParseIP("192.0.2.2"))
+	syn(a, first, source, dest, 64)
+	syn(a, second, source, dest, 64)
 	if _, err := a.Report(nil); err == nil {
 		t.Fatal("expected tie error")
 	}
-	a.ObserveIPv4(first, net.ParseIP("10.0.0.2"), dest, 64)
-	report, err = a.Report(nil)
-	if err != nil || report.UpstreamMAC != first.String() {
-		t.Fatalf("winner: %+v, %v", report, err)
+	// ARP qualifies a tied candidate.
+	a.ObserveARP(first, net.ParseIP("192.0.2.1"))
+	if report, err = a.Report(nil); err != nil || report.UpstreamMAC != first.String() {
+		t.Fatalf("ARP tie-break: %+v, %v", report, err)
+	}
+	// ARP is not a gate: more SYNs win without it.
+	syn(a, second, net.ParseIP("10.0.0.2"), dest, 64)
+	if report, err = a.Report(nil); err != nil || report.UpstreamMAC != second.String() {
+		t.Fatalf("SYN volume without ARP: %+v, %v", report, err)
 	}
 	if _, err := a.Report(mac(t, "ff:ff:ff:ff:ff:ff")); err == nil {
 		t.Fatal("expected invalid MAC error")

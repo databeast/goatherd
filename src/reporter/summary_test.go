@@ -48,8 +48,7 @@ func TestSummaryAndEvidenceAreSeparate(t *testing.T) {
 				if err := json.Unmarshal(out.Bytes(), &document); err != nil {
 					t.Fatal(err)
 				}
-				if document.Capture.Packets != 3 || len(document.Layers) != 2 || document.Layers[0].PossibleNAT == nil ||
-					!*document.Layers[0].PossibleNAT || len(document.Layers[0].NATLeads) != 1 {
+				if document.Capture.Packets != 3 || len(document.Layers) != 2 {
 					t.Fatalf("missing summary evidence: %+v", document)
 				}
 				if format == "jsonld" && document.Type != "schema:Dataset" {

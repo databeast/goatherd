@@ -1,0 +1,18 @@
+Capture: /mnt/h/Code/goatherd/synthetic-data/nat-gateway.pcap (completed)
+Started: 2026-12-06T20:21:09Z; updated: 2026-12-06T20:21:09Z; duration: 2 ms
+Captured packets: 46; ARP: 1; IPv4: 45
+libpcap statistics unavailable: statistics are unavailable for offline captures
+Capture mode: span (detected)
+Note: inbound SYNs concentrate on 198.51.100.1 but the receiver sent no frames to confirm it is their endpoint; use --server if this capture was taken on that host
+Upstream: 02:00:00:00:00:01 (observed); ARP addresses: 203.0.113.1
+Forwarded packets: 45; unestimated TTL packets: 0
+Candidate prefixes are observed-address groupings, not verified subnet boundaries.
+Possible NAT gateways are addresses seen at several estimated depths or initial TTLs, not confirmations.
+Overall: 10.0.0.0/11 (10 distinct source IP addresses; 45 packets)
+Estimated prior hops 1: 10.10.0.0/24 (7 distinct source IP addresses; 20 packets)
+Estimated prior hops 2: 10.0.0.0/11 (4 distinct source IP addresses; 25 packets)
+Previous Ethernet hop 02:00:00:00:00:02 (may be a host): 10.0.0.0/11 (10 distinct source IP addresses; 45 packets)
+  Subnet hierarchy (depth = estimated prior hops of the shallowest sources; weight = depth separation from sibling):
+    10.0.0.0/11 range, depth 1, weight n/a, 10 distinct source IP addresses (hops:sources 1:7 2:3)
+      10.10.0.0/24 subnet, depth 1, weight 1.00, 7 distinct source IP addresses (hops:sources 1:7); possible NAT gateway 10.10.0.77 (hops 1,2; initial TTLs 64,128)
+      10.20.0.0/24 subnet, depth 2, weight 1.00, 3 distinct source IP addresses (hops:sources 2:3)

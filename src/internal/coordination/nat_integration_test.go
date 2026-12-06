@@ -15,7 +15,7 @@ import (
 	"google.golang.org/grpc/test/bufconn"
 )
 
-func TestNATIndicatorInReportsAndInventory(t *testing.T) {
+func TestNATLeadInCoordinatorReport(t *testing.T) {
 	serverTLS, clientTLS := testCertificates(t)
 	listener := bufconn.Listen(1 << 20)
 	server := grpc.NewServer(grpc.Creds(credentials.NewTLS(serverTLS)))
@@ -59,28 +59,11 @@ func TestNATIndicatorInReportsAndInventory(t *testing.T) {
 	if err := json.Unmarshal(reports.Reports[0].ReportJson, &report); err != nil {
 		t.Fatal(err)
 	}
-	if len(report.Layers) != 2 || report.Layers[0].PossibleNAT == nil || !*report.Layers[0].PossibleNAT ||
-		len(report.PreviousHops) != 1 || report.PreviousHops[0].HopLayers[0].PossibleNAT == nil ||
-		!*report.PreviousHops[0].HopLayers[0].PossibleNAT {
-		t.Fatalf("missing report indicator: %+v", report)
+	if len(report.PreviousHops) != 1 || len(report.PreviousHops[0].Hierarchy) != 1 {
+		t.Fatalf("missing previous-hop hierarchy: %+v", report.PreviousHops)
 	}
-	data, err := readInventory(ctx, client)
-	if err != nil {
-		t.Fatal(err)
-	}
-	var inventory struct {
-		CapturePoints []struct {
-			HopLayers    []discovery.Layer       `json:"hop_layers"`
-			PreviousHops []discovery.PreviousHop `json:"previous_hops"`
-		} `json:"capture_points"`
-	}
-	if err := json.Unmarshal(data, &inventory); err != nil {
-		t.Fatal(err)
-	}
-	if len(inventory.CapturePoints) != 1 || len(inventory.CapturePoints[0].HopLayers) != 2 ||
-		inventory.CapturePoints[0].HopLayers[0].PossibleNAT == nil || !*inventory.CapturePoints[0].HopLayers[0].PossibleNAT ||
-		len(inventory.CapturePoints[0].PreviousHops) != 1 || inventory.CapturePoints[0].PreviousHops[0].HopLayers[0].PossibleNAT == nil ||
-		!*inventory.CapturePoints[0].PreviousHops[0].HopLayers[0].PossibleNAT {
-		t.Fatalf("missing inventory indicator: %+v", inventory)
+	leads := report.PreviousHops[0].Hierarchy[0].NATLeads
+	if len(leads) != 1 || leads[0].Address != "10.0.0.1" || len(leads[0].Depths) != 2 {
+		t.Fatalf("missing NAT lead in coordinator report: %+v", report.PreviousHops[0].Hierarchy)
 	}
 }

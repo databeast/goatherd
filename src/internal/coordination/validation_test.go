@@ -51,6 +51,9 @@ func TestRegisterValidation(t *testing.T) {
 		{"short-mac", &Registration{CapturePoint: "a", UpstreamMac: []byte{2}}},
 		{"multicast-mac", &Registration{CapturePoint: "a", UpstreamMac: []byte{1, 2, 3, 4, 5, 6}}},
 		{"zero-mac", &Registration{CapturePoint: "a", UpstreamMac: make([]byte, 6)}},
+		{"capture-mode", &Registration{CapturePoint: "a", CaptureMode: "tap"}},
+		{"local-subnet", &Registration{CapturePoint: "a", LocalSubnets: []string{"192.0.2.0"}}},
+		{"span-local-subnet", &Registration{CapturePoint: "a", CaptureMode: "span", LocalSubnets: []string{"192.0.2.0/24"}}},
 	} {
 		t.Run(tt.name, func(t *testing.T) {
 			_, err := NewServer().register(tt.reg)
@@ -65,7 +68,7 @@ func TestRegisterValidation(t *testing.T) {
 		t.Fatal(err)
 	}
 	validMAC[0] = 4
-	if state.upstream[0] != 2 {
+	if state.options.Selected[0] != 2 {
 		t.Fatal("registration did not copy upstream MAC")
 	}
 	server.nextID = uint64(math.MaxUint32) + 1
@@ -93,6 +96,9 @@ func TestCollectValidationAndErrors(t *testing.T) {
 		{"ipv4-destination", []*Observation{registered(), {Data: &Observation_Ipv4{Ipv4: &IPv4{DestinationMac: make([]byte, 6), SourceIp: make([]byte, 4)}}}}, codes.InvalidArgument},
 		{"ipv4-ttl", []*Observation{registered(), {Data: &Observation_Ipv4{Ipv4: &IPv4{DestinationMac: make([]byte, 6), SourceIp: make([]byte, 4), DestinationIp: make([]byte, 4), Ttl: 256}}}}, codes.InvalidArgument},
 		{"ipv4-source-mac", []*Observation{registered(), {Data: &Observation_Ipv4{Ipv4: &IPv4{SourceMac: []byte{2}, DestinationMac: make([]byte, 6), SourceIp: make([]byte, 4), DestinationIp: make([]byte, 4)}}}}, codes.InvalidArgument},
+		{"empty-batch", []*Observation{registered(), {Data: &Observation_Batch{Batch: &Batch{}}}}, codes.InvalidArgument},
+		{"batch-arp", []*Observation{registered(), {Data: &Observation_Batch{Batch: &Batch{Arp: []*ARP{{Mac: make([]byte, 6), Ip: []byte{1}}}}}}}, codes.InvalidArgument},
+		{"batch-ipv4", []*Observation{registered(), {Data: &Observation_Batch{Batch: &Batch{Ipv4: []*IPv4{{DestinationMac: []byte{2}, SourceIp: make([]byte, 4), DestinationIp: make([]byte, 4)}}}}}}, codes.InvalidArgument},
 	} {
 		t.Run(tt.name, func(t *testing.T) {
 			err := NewServer().Collect(&testServerStream{messages: tt.messages})

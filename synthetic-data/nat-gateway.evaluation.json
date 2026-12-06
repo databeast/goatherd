@@ -1,0 +1,71 @@
+{
+  "scenario": "nat-gateway",
+  "definition": "Hierarchy results compare posited networks with configured subnets and routes by observed source set and layer. A merged-sibling node holds exactly the sources of two or more sibling configured prefixes; a false positive matches neither a configured prefix nor such a union. Leaf address counts cover hierarchy subnets and hosts, merged. Evidence matches include all nodes, including single-host leaves, in the overall diagnostic prefix tree. Depth counts match ground-truth TTL and actual depth to reported bit counts.",
+  "configured_hosts": 14,
+  "observed_hosts": 14,
+  "silent_hosts": 0,
+  "configured_subnets": 3,
+  "active_subnets": 3,
+  "exact_overall_evidence_tree_subnets": 2,
+  "unique_overall_evidence_tree_candidates": 19,
+  "evidence_candidates_equal_configured_subnet": 2,
+  "hierarchy_leaf_ipv4_addresses": 512,
+  "configured_subnet_ipv4_addresses": 768,
+  "hierarchy_leaf_addresses_outside_configured_subnets": 0,
+  "subnet_hierarchy": {
+    "nodes": 3,
+    "merged_sibling_nodes": 0,
+    "false_positive_nodes": 0,
+    "nat_lead_addresses": 1,
+    "nat_lead_addresses_with_translated_sources": 1,
+    "depths": [
+      {
+        "depth": 1,
+        "configured_prefixes_with_observed_sources": 2,
+        "source_set_matches": 2,
+        "exact_prefix_matches": 1
+      },
+      {
+        "depth": 2,
+        "configured_prefixes_with_observed_sources": 1,
+        "source_set_matches": 1,
+        "exact_prefix_matches": 1
+      }
+    ],
+    "contiguous_depths_fully_recovered_from_top": 2
+  },
+  "depths": [
+    {
+      "actual_prior_hops": 1,
+      "observed_hosts": 7,
+      "packets": 20,
+      "packets_in_correct_reported_depth": 20
+    },
+    {
+      "actual_prior_hops": 2,
+      "observed_hosts": 7,
+      "packets": 25,
+      "packets_in_correct_reported_depth": 25
+    }
+  ],
+  "subnets": [
+    {
+      "configured_subnet": "10.10.0.0/24",
+      "configured_hosts": 7,
+      "observed_hosts": 7,
+      "exact_overall_evidence_tree_candidate": true
+    },
+    {
+      "configured_subnet": "10.20.0.0/24",
+      "configured_hosts": 3,
+      "observed_hosts": 3,
+      "exact_overall_evidence_tree_candidate": true
+    },
+    {
+      "configured_subnet": "192.168.1.0/24",
+      "configured_hosts": 4,
+      "observed_hosts": 4,
+      "exact_overall_evidence_tree_candidate": false
+    }
+  ]
+}

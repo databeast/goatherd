@@ -1,0 +1,57 @@
+Capture: /mnt/h/Code/goatherd/synthetic-data/hierarchy-traffic-dense.pcap (completed)
+Started: 2026-12-06T20:21:14Z; updated: 2026-12-06T20:21:14Z; duration: 24 ms
+Captured packets: 3692; ARP: 1; IPv4: 3691
+libpcap statistics unavailable: statistics are unavailable for offline captures
+Capture mode: span (detected)
+Note: inbound SYNs concentrate on 198.51.100.1 but the receiver sent no frames to confirm it is their endpoint; use --server if this capture was taken on that host
+Upstream: 02:00:00:00:00:01 (observed); ARP addresses: 203.0.113.1
+Forwarded packets: 3691; unestimated TTL packets: 0
+Candidate prefixes are observed-address groupings, not verified subnet boundaries.
+Possible NAT gateways are addresses seen at several estimated depths or initial TTLs, not confirmations.
+Overall: 10.0.0.0/7 (640 distinct source IP addresses; 3691 packets)
+Estimated prior hops 1: 10.0.0.0/7 (32 distinct source IP addresses; 146 packets)
+Estimated prior hops 2: 10.0.0.0/7 (80 distinct source IP addresses; 297 packets)
+Estimated prior hops 3: 10.0.0.0/7 (192 distinct source IP addresses; 1077 packets)
+Estimated prior hops 4: 10.0.0.0/7 (256 distinct source IP addresses; 1618 packets)
+Estimated prior hops 5: 10.0.0.0/7 (64 distinct source IP addresses; 420 packets)
+Estimated prior hops 6: 11.17.40.0/26 (16 distinct source IP addresses; 133 packets)
+Previous Ethernet hop 02:00:00:00:00:02 (may be a host): 10.0.0.0/10 (368 distinct source IP addresses; 2024 packets)
+  Subnet hierarchy (depth = estimated prior hops of the shallowest sources; weight = depth separation from sibling):
+    10.0.0.0/10 range, depth 1, weight n/a, 368 distinct source IP addresses (hops:sources 1:16 2:48 3:112 4:160 5:32)
+      10.0.0.0/16 subnet, depth 1, weight 1.00, 16 distinct source IP addresses (hops:sources 1:16)
+      10.16.0.0/14 range, depth 2, weight 1.00, 176 distinct source IP addresses (hops:sources 2:16 3:48 4:80 5:32)
+        10.16.0.0/16 subnet, depth 2, weight 1.00, 16 distinct source IP addresses (hops:sources 2:16)
+        10.17.0.0/16 range, depth 3, weight 1.00, 144 distinct source IP addresses (hops:sources 3:32 4:80 5:32)
+          10.17.0.0/19 subnet, depth 3, weight 1.00, 32 distinct source IP addresses (hops:sources 3:32)
+          10.17.64.0/22 subnet, depth 4, weight 1.00, 64 distinct source IP addresses (hops:sources 4:64)
+          10.17.128.0/20 range, depth 4, weight 0.67, 48 distinct source IP addresses (hops:sources 4:16 5:32)
+            10.17.128.0/24 subnet, depth 4, weight 1.00, 16 distinct source IP addresses (hops:sources 4:16)
+            10.17.136.0/25 subnet, depth 5, weight 1.00, 32 distinct source IP addresses (hops:sources 5:32)
+        10.18.0.0/24 subnet, depth 3, weight 0.80, 16 distinct source IP addresses (hops:sources 3:16)
+      10.32.0.0/11 range, depth 2, weight 0.25, 176 distinct source IP addresses (hops:sources 2:32 3:64 4:80)
+        10.32.0.0/20 subnet, depth 2, weight 1.00, 16 distinct source IP addresses (hops:sources 2:16)
+        10.33.0.0/23 subnet, depth 3, weight 1.00, 32 distinct source IP addresses (hops:sources 3:32)
+        10.34.0.0/15 range, depth 3, weight 0.71, 112 distinct source IP addresses (hops:sources 3:32 4:80)
+          10.34.0.0/22 subnet, depth 3, weight 1.00, 16 distinct source IP addresses (hops:sources 3:16)
+          10.34.32.0/23 subnet, depth 4, weight 1.00, 32 distinct source IP addresses (hops:sources 4:32)
+          10.35.0.0/24 subnet, depth 3, weight 1.00, 16 distinct source IP addresses (hops:sources 3:16)
+          10.35.64.0/22 subnet, depth 4, weight 1.00, 48 distinct source IP addresses (hops:sources 4:48)
+        10.48.0.0/16 subnet, depth 2, weight 0.90, 16 distinct source IP addresses (hops:sources 2:16)
+Previous Ethernet hop 02:00:00:00:00:03 (may be a host): 11.0.0.0/10 (272 distinct source IP addresses; 1667 packets)
+  Subnet hierarchy (depth = estimated prior hops of the shallowest sources; weight = depth separation from sibling):
+    11.0.0.0/10 range, depth 1, weight n/a, 272 distinct source IP addresses (hops:sources 1:16 2:32 3:80 4:96 5:32 6:16)
+      11.0.0.0/24 subnet, depth 1, weight 1.00, 16 distinct source IP addresses (hops:sources 1:16)
+      11.16.0.0/14 range, depth 2, weight 1.00, 144 distinct source IP addresses (hops:sources 2:16 3:32 4:48 5:32 6:16)
+        11.16.0.0/20 subnet, depth 2, weight 1.00, 16 distinct source IP addresses (hops:sources 2:16)
+        11.17.0.0/18 range, depth 4, weight 1.00, 96 distinct source IP addresses (hops:sources 4:48 5:32 6:16)
+          11.17.0.0/23 subnet, depth 4, weight 1.00, 48 distinct source IP addresses (hops:sources 4:48)
+          11.17.32.0/20 range, depth 5, weight 1.00, 48 distinct source IP addresses (hops:sources 5:32 6:16)
+            11.17.32.0/23 subnet, depth 5, weight 1.00, 32 distinct source IP addresses (hops:sources 5:32)
+            11.17.40.0/26 subnet, depth 6, weight 1.00, 16 distinct source IP addresses (hops:sources 6:16)
+        11.18.0.0/21 subnet, depth 3, weight 1.00, 32 distinct source IP addresses (hops:sources 3:32)
+      11.32.0.0/14 range, depth 2, weight 0.40, 112 distinct source IP addresses (hops:sources 2:16 3:48 4:48)
+        11.32.0.0/16 subnet, depth 2, weight 1.00, 16 distinct source IP addresses (hops:sources 2:16)
+        11.33.0.0/16 range, depth 3, weight 1.00, 64 distinct source IP addresses (hops:sources 3:16 4:48)
+          11.33.0.0/24 subnet, depth 3, weight 1.00, 16 distinct source IP addresses (hops:sources 3:16)
+          11.33.128.0/22 subnet, depth 4, weight 1.00, 48 distinct source IP addresses (hops:sources 4:48)
+        11.34.0.0/20 subnet, depth 3, weight 0.80, 32 distinct source IP addresses (hops:sources 3:32)

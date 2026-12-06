@@ -65,24 +65,51 @@ func (p *LocalCapturePoint) ObserveIPv4Ethernet(srcMAC, dstMAC net.HardwareAddr,
 	p.analyzer.ObserveIPv4Ethernet(srcMAC, dstMAC, srcIP, dstIP, ttl)
 }
 
-// Report returns a snapshot of this capture point's evidence.
-func (p *LocalCapturePoint) Report(upstream net.HardwareAddr) (discovery.Report, error) {
+func (p *LocalCapturePoint) ObserveIPv4Packet(o discovery.IPv4Observation) {
 	p.mu.Lock()
 	defer p.mu.Unlock()
-	return p.analyzer.Report(upstream)
+	p.analyzer.ObserveIPv4Packet(o)
 }
 
-// ReportWithEvidence takes both snapshots while holding the same lock.
-func (p *LocalCapturePoint) ReportWithEvidence(upstream net.HardwareAddr) (discovery.Report, discovery.Evidence, error) {
+func (p *LocalCapturePoint) ObserveIPv4Count(o discovery.IPv4Observation, count uint64) {
 	p.mu.Lock()
 	defer p.mu.Unlock()
-	report, err := p.analyzer.Report(upstream)
-	selected := ""
-	if len(upstream) != 0 {
-		selected = upstream.String()
-	}
+	p.analyzer.ObserveIPv4Count(o, count)
+}
+
+// snapshot copies the evidence under the lock so analysis runs without it;
+// observations are only blocked for the copy, not the report.
+func (p *LocalCapturePoint) snapshot() *discovery.Analyzer {
+	p.mu.Lock()
+	defer p.mu.Unlock()
+	return p.analyzer.Snapshot()
+}
+
+// Report returns a report from a snapshot of this capture point's evidence.
+func (p *LocalCapturePoint) Report(upstream net.HardwareAddr) (discovery.Report, error) {
+	return p.snapshot().Report(upstream)
+}
+
+// ReportWith returns a report in the configured or detected capture mode.
+func (p *LocalCapturePoint) ReportWith(options discovery.ReportOptions) (discovery.Report, error) {
+	return p.snapshot().ReportWith(options)
+}
+
+// ReportWithEvidence derives both views from the same snapshot.
+func (p *LocalCapturePoint) ReportWithEvidence(upstream net.HardwareAddr) (discovery.Report, discovery.Evidence, error) {
+	return p.ReportWithEvidenceOptions(discovery.ReportOptions{Selected: upstream})
+}
+
+// ReportWithEvidenceOptions derives both views from the same snapshot.
+func (p *LocalCapturePoint) ReportWithEvidenceOptions(options discovery.ReportOptions) (discovery.Report, discovery.Evidence, error) {
+	snapshot := p.snapshot()
+	report, err := snapshot.ReportWith(options)
 	if err == nil {
-		selected = report.UpstreamMAC
+		return report, snapshot.EvidenceFor(report), nil
 	}
-	return report, p.analyzer.Evidence(selected), err
+	selected := ""
+	if len(options.Selected) != 0 {
+		selected = options.Selected.String()
+	}
+	return report, snapshot.Evidence(selected), err
 }

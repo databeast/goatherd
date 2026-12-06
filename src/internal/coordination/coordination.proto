@@ -14,6 +14,10 @@ message Registration {
   string capture_point = 1;
   uint32 max_hops = 2;
   bytes upstream_mac = 3;
+  // capture_mode is "span", "server", or empty to detect it.
+  string capture_mode = 4;
+  // local_subnets are the server capture host's own IPv4 segments.
+  repeated string local_subnets = 5;
 }
 
 message ARP {
@@ -27,6 +31,16 @@ message IPv4 {
   bytes destination_ip = 3;
   uint32 ttl = 4;
   bytes source_mac = 5;
+  // TCP SYN without ACK: a connection opening, used to select the upstream.
+  bool tcp_syn = 6;
+  // Identical frames represented by this observation; 0 means 1.
+  uint64 count = 7;
+}
+
+// Batch carries a collector's aggregated observations in one message.
+message Batch {
+  repeated ARP arp = 1;
+  repeated IPv4 ipv4 = 2;
 }
 
 message InventoryRequest {}
@@ -43,6 +57,7 @@ message Observation {
     ARP arp = 2;
     IPv4 ipv4 = 3;
     bytes quality_json = 4;
+    Batch batch = 5;
   }
 }
 

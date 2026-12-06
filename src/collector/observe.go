@@ -8,6 +8,7 @@ import (
 	"net"
 	"time"
 
+	"github.com/databeast/goatherd/internal/discovery"
 	"github.com/databeast/goatherd/internal/quality"
 	"github.com/google/gopacket"
 	"github.com/google/gopacket/layers"
@@ -152,6 +153,12 @@ func observePacket(sink ObservationSink, packet gopacket.Packet) {
 	if ipLayer := packet.Layer(layers.LayerTypeIPv4); ipLayer != nil {
 		ip := ipLayer.(*layers.IPv4)
 		if observer, ok := sink.(interface {
+			ObserveIPv4Packet(discovery.IPv4Observation)
+		}); ok {
+			tcp, isTCP := packet.Layer(layers.LayerTypeTCP).(*layers.TCP)
+			observer.ObserveIPv4Packet(discovery.IPv4Observation{SrcMAC: ethernet.SrcMAC, DstMAC: ethernet.DstMAC,
+				SrcIP: ip.SrcIP, DstIP: ip.DstIP, TTL: ip.TTL, SYN: isTCP && tcp.SYN && !tcp.ACK})
+		} else if observer, ok := sink.(interface {
 			ObserveIPv4Ethernet(net.HardwareAddr, net.HardwareAddr, net.IP, net.IP, uint8)
 		}); ok {
 			observer.ObserveIPv4Ethernet(ethernet.SrcMAC, ethernet.DstMAC, ip.SrcIP, ip.DstIP, ip.TTL)

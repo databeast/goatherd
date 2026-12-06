@@ -7,6 +7,7 @@ import (
 	"io"
 	"math"
 	"net"
+	"net/netip"
 	"sort"
 	"strings"
 	"sync"
@@ -20,9 +21,9 @@ import (
 )
 
 type captureState struct {
-	point    *mapper.LocalCapturePoint
-	upstream net.HardwareAddr
-	health   *captureHealth
+	point   *mapper.LocalCapturePoint
+	options discovery.ReportOptions
+	health  *captureHealth
 }
 
 type captureHealth struct {
@@ -55,6 +56,23 @@ func (s *Server) register(r *Registration) (captureState, error) {
 	if len(r.UpstreamMac) != 0 && (len(r.UpstreamMac) != 6 || r.UpstreamMac[0]&1 != 0 || net.HardwareAddr(r.UpstreamMac).String() == "00:00:00:00:00:00") {
 		return captureState{}, status.Error(codes.InvalidArgument, "upstream MAC must be a unicast Ethernet address")
 	}
+	options := discovery.ReportOptions{Mode: discovery.CaptureMode(r.CaptureMode)}
+	if len(r.UpstreamMac) != 0 {
+		options.Selected = append(net.HardwareAddr(nil), r.UpstreamMac...)
+	}
+	if options.Mode != discovery.CaptureAuto && options.Mode != discovery.CaptureSpan && options.Mode != discovery.CaptureServer {
+		return captureState{}, status.Error(codes.InvalidArgument, "capture mode must be span, server or empty")
+	}
+	if len(r.LocalSubnets) > 0 && options.Mode == discovery.CaptureSpan {
+		return captureState{}, status.Error(codes.InvalidArgument, "local subnets apply only to server captures")
+	}
+	for _, text := range r.LocalSubnets {
+		prefix, err := netip.ParsePrefix(text)
+		if err != nil || !prefix.Addr().Is4() {
+			return captureState{}, status.Error(codes.InvalidArgument, "local subnets must be IPv4 prefixes")
+		}
+		options.LocalSubnets = append(options.LocalSubnets, prefix.Masked())
+	}
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	if _, exists := s.points[r.CapturePoint]; exists {
@@ -68,8 +86,7 @@ func (s *Server) register(r *Registration) (captureState, error) {
 		return captureState{}, status.Error(codes.Internal, err.Error())
 	}
 	s.nextID++
-	state := captureState{point: point, upstream: append(net.HardwareAddr(nil), r.UpstreamMac...),
-		health: &captureHealth{streamStatus: "active"}}
+	state := captureState{point: point, options: options, health: &captureHealth{streamStatus: "active"}}
 	s.points[r.CapturePoint] = state
 	return state, nil
 }
@@ -110,17 +127,33 @@ func (s *Server) Collect(stream Coordinator_CollectServer) (result error) {
 		}
 		switch data := msg.Data.(type) {
 		case *Observation_Arp:
-			if data.Arp == nil || len(data.Arp.Mac) != 6 || len(data.Arp.Ip) != 4 {
-				return status.Error(codes.InvalidArgument, "ARP requires a six-byte MAC and four-byte IPv4 address")
+			if err := applyARP(state, data.Arp); err != nil {
+				return err
 			}
-			state.point.ObserveARP(data.Arp.Mac, data.Arp.Ip)
 		case *Observation_Ipv4:
-			if data.Ipv4 == nil || len(data.Ipv4.DestinationMac) != 6 || len(data.Ipv4.SourceIp) != 4 ||
-				len(data.Ipv4.DestinationIp) != 4 || data.Ipv4.Ttl > 255 ||
-				(len(data.Ipv4.SourceMac) != 0 && len(data.Ipv4.SourceMac) != 6) {
-				return status.Error(codes.InvalidArgument, "invalid IPv4 observation")
+			n, err := applyIPv4(state, data.Ipv4)
+			if err != nil {
+				return err
 			}
-			state.point.ObserveIPv4Ethernet(data.Ipv4.SourceMac, data.Ipv4.DestinationMac, data.Ipv4.SourceIp, data.Ipv4.DestinationIp, uint8(data.Ipv4.Ttl))
+			count += n - 1
+		case *Observation_Batch:
+			if data.Batch == nil || len(data.Batch.Arp)+len(data.Batch.Ipv4) == 0 {
+				return status.Error(codes.InvalidArgument, "batch must contain observations")
+			}
+			for _, arp := range data.Batch.Arp {
+				if err := applyARP(state, arp); err != nil {
+					return err
+				}
+				count++
+			}
+			for _, ip := range data.Batch.Ipv4 {
+				n, err := applyIPv4(state, ip)
+				if err != nil {
+					return err
+				}
+				count += n
+			}
+			continue
 		case *Observation_QualityJson:
 			var snapshot quality.Snapshot
 			if len(data.QualityJson) == 0 || json.Unmarshal(data.QualityJson, &snapshot) != nil ||
@@ -137,6 +170,30 @@ func (s *Server) Collect(stream Coordinator_CollectServer) (result error) {
 		}
 		count++
 	}
+}
+
+func applyARP(state captureState, arp *ARP) error {
+	if arp == nil || len(arp.Mac) != 6 || len(arp.Ip) != 4 {
+		return status.Error(codes.InvalidArgument, "ARP requires a six-byte MAC and four-byte IPv4 address")
+	}
+	state.point.ObserveARP(arp.Mac, arp.Ip)
+	return nil
+}
+
+// applyIPv4 records an observation and returns how many frames it represents.
+func applyIPv4(state captureState, ip *IPv4) (uint64, error) {
+	if ip == nil || len(ip.DestinationMac) != 6 || len(ip.SourceIp) != 4 ||
+		len(ip.DestinationIp) != 4 || ip.Ttl > 255 ||
+		(len(ip.SourceMac) != 0 && len(ip.SourceMac) != 6) {
+		return 0, status.Error(codes.InvalidArgument, "invalid IPv4 observation")
+	}
+	count := ip.Count
+	if count == 0 {
+		count = 1
+	}
+	state.point.ObserveIPv4Count(discovery.IPv4Observation{SrcMAC: ip.SourceMac, DstMAC: ip.DestinationMac,
+		SrcIP: ip.SourceIp, DstIP: ip.DestinationIp, TTL: uint8(ip.Ttl), SYN: ip.TcpSyn}, count)
+	return count, nil
 }
 
 func (s *Server) snapshot(inventoryOnly bool, evidenceDump bool) (*ReportsResponse, error) {
@@ -176,12 +233,12 @@ func (s *Server) snapshot(inventoryOnly bool, evidenceDump bool) (*ReportsRespon
 		var evidence discovery.Evidence
 		var err error
 		if inventoryOnly {
-			report, evidence, err = state.point.ReportWithEvidence(state.upstream)
+			report, evidence, err = state.point.ReportWithEvidenceOptions(state.options)
 		} else {
-			report, err = state.point.Report(state.upstream)
+			report, err = state.point.ReportWith(state.options)
 		}
-		if len(state.upstream) != 0 {
-			point.UpstreamMAC = state.upstream.String()
+		if len(state.options.Selected) != 0 {
+			point.UpstreamMAC = state.options.Selected.String()
 		}
 		if err != nil {
 			entry.Error = err.Error()

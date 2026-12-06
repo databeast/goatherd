@@ -30,8 +30,9 @@ func init() {
 	collectorCmd.Flags().String("capture-point", "", "unique capture point name")
 	collectorCmd.Flags().String("pcap", "", "read an Ethernet pcap file instead of live capture")
 	collectorCmd.Flags().String("interface", "eth0", "live capture interface")
-	collectorCmd.Flags().String("upstream-mac", "", "known upstream MAC")
+	collectorCmd.Flags().String("upstream-mac", "", "known upstream MAC (the capture host's MAC with --server)")
 	collectorCmd.Flags().Uint8("max-hops", 6, "maximum prior hops for a TTL estimate")
+	addCaptureModeFlags(collectorCmd)
 	tlsFlags(collectorCmd)
 
 	// Here you will define your flags and configuration settings.

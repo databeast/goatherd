@@ -1,0 +1,882 @@
+{
+  "@context": {
+    "@vocab": "https://github.com/databeast/goatherd#",
+    "assumed_initial_ttls": {
+      "@container": "@list",
+      "@id": "goatherd:assumed_initial_ttls"
+    },
+    "children": {
+      "@container": "@list",
+      "@id": "goatherd:children"
+    },
+    "depth_evidence": {
+      "@container": "@list",
+      "@id": "goatherd:depth_evidence"
+    },
+    "goatherd": "https://github.com/databeast/goatherd#",
+    "hop_layers": {
+      "@container": "@list",
+      "@id": "goatherd:hop_layers"
+    },
+    "name": "schema:name",
+    "possible_nat_gateways": {
+      "@container": "@list",
+      "@id": "goatherd:possible_nat_gateways"
+    },
+    "previous_hops": {
+      "@container": "@list",
+      "@id": "goatherd:previous_hops"
+    },
+    "schema": "https://schema.org/",
+    "subnet_hierarchy": {
+      "@container": "@list",
+      "@id": "goatherd:subnet_hierarchy"
+    },
+    "toward_upstream_hop_layers": {
+      "@container": "@list",
+      "@id": "goatherd:toward_upstream_hop_layers"
+    },
+    "upstream_arp_ips": {
+      "@container": "@list",
+      "@id": "goatherd:upstream_arp_ips"
+    },
+    "upstream_candidates": {
+      "@container": "@list",
+      "@id": "goatherd:upstream_candidates"
+    }
+  },
+  "@type": "schema:Dataset",
+  "name": "Goatherd network discovery report",
+  "capture": {
+    "status": "completed",
+    "source": "/mnt/h/Code/goatherd/synthetic-data/hierarchy-traffic-dense.pcap",
+    "started_at": "2026-12-06T20:21:14.415908277Z",
+    "updated_at": "2026-12-06T20:21:14.442531692Z",
+    "duration_ms": 26,
+    "packets": 3692,
+    "arp_packets": 1,
+    "ipv4_packets": 3691,
+    "pcap_stats": null,
+    "pcap_stats_unavailable": "statistics are unavailable for offline captures"
+  },
+  "capture_mode": {
+    "mode": "span",
+    "selection": "detected",
+    "server_evidence": {
+      "syn_receiver_mac": "02:00:00:00:00:01",
+      "syn_packets": 3691,
+      "distinct_syn_sources": 640,
+      "syn_destination_addresses": [
+        "198.51.100.1"
+      ],
+      "syn_destination_share": 1,
+      "syns_concentrated": true,
+      "unicast_frame_share": 1,
+      "on_nearly_every_frame": true,
+      "sent_packets": 0,
+      "originated_share": 0,
+      "originates_own_frames": false
+    },
+    "note": "inbound SYNs concentrate on 198.51.100.1 but the receiver sent no frames to confirm it is their endpoint; use --server if this capture was taken on that host"
+  },
+  "upstream_mac": "02:00:00:00:00:01",
+  "upstream_arp_ips": [
+    "203.0.113.1"
+  ],
+  "selection": "observed",
+  "upstream_candidates": [
+    {
+      "mac": "02:00:00:00:00:01",
+      "outbound_syn_packets": 3691,
+      "arp_advertised": true
+    }
+  ],
+  "forwarded_packets": 3691,
+  "unknown_ttl_packets": 0,
+  "overall": {
+    "candidate_prefix": "10.0.0.0/7",
+    "packets": 3691,
+    "distinct_source_addresses": 640
+  },
+  "hop_layers": [
+    {
+      "estimated_prior_hops": 1,
+      "candidate_prefix": "10.0.0.0/7",
+      "packets": 146,
+      "distinct_source_addresses": 32
+    },
+    {
+      "estimated_prior_hops": 2,
+      "candidate_prefix": "10.0.0.0/7",
+      "packets": 297,
+      "distinct_source_addresses": 80
+    },
+    {
+      "estimated_prior_hops": 3,
+      "candidate_prefix": "10.0.0.0/7",
+      "packets": 1077,
+      "distinct_source_addresses": 192
+    },
+    {
+      "estimated_prior_hops": 4,
+      "candidate_prefix": "10.0.0.0/7",
+      "packets": 1618,
+      "distinct_source_addresses": 256
+    },
+    {
+      "estimated_prior_hops": 5,
+      "candidate_prefix": "10.0.0.0/7",
+      "packets": 420,
+      "distinct_source_addresses": 64
+    },
+    {
+      "estimated_prior_hops": 6,
+      "candidate_prefix": "11.17.40.0/26",
+      "packets": 133,
+      "distinct_source_addresses": 16
+    }
+  ],
+  "previous_hops": [
+    {
+      "mac": "02:00:00:00:00:02",
+      "arp_address_count": 0,
+      "overall": {
+        "candidate_prefix": "10.0.0.0/10",
+        "packets": 2024,
+        "distinct_source_addresses": 368
+      },
+      "toward_selected_upstream": {
+        "candidate_prefix": "10.0.0.0/10",
+        "packets": 2024,
+        "distinct_source_addresses": 368
+      },
+      "toward_upstream_hop_layers": [
+        {
+          "estimated_prior_hops": 1,
+          "candidate_prefix": "10.0.0.0/16",
+          "packets": 32,
+          "distinct_source_addresses": 16
+        },
+        {
+          "estimated_prior_hops": 2,
+          "candidate_prefix": "10.0.0.0/10",
+          "packets": 171,
+          "distinct_source_addresses": 48
+        },
+        {
+          "estimated_prior_hops": 3,
+          "candidate_prefix": "10.0.0.0/10",
+          "packets": 607,
+          "distinct_source_addresses": 112
+        },
+        {
+          "estimated_prior_hops": 4,
+          "candidate_prefix": "10.0.0.0/10",
+          "packets": 1006,
+          "distinct_source_addresses": 160
+        },
+        {
+          "estimated_prior_hops": 5,
+          "candidate_prefix": "10.17.136.0/25",
+          "packets": 208,
+          "distinct_source_addresses": 32
+        }
+      ],
+      "subnet_hierarchy": [
+        {
+          "candidate_prefix": "10.0.0.0/10",
+          "depth": 1,
+          "kind": "range",
+          "boundary_source_observed": false,
+          "distinct_source_addresses": 368,
+          "depth_evidence": [
+            {
+              "estimated_prior_hops": 1,
+              "distinct_source_addresses": 16
+            },
+            {
+              "estimated_prior_hops": 2,
+              "distinct_source_addresses": 48
+            },
+            {
+              "estimated_prior_hops": 3,
+              "distinct_source_addresses": 112
+            },
+            {
+              "estimated_prior_hops": 4,
+              "distinct_source_addresses": 160
+            },
+            {
+              "estimated_prior_hops": 5,
+              "distinct_source_addresses": 32
+            }
+          ],
+          "children": [
+            {
+              "candidate_prefix": "10.0.0.0/16",
+              "depth": 1,
+              "kind": "subnet",
+              "depth_weight": 1,
+              "boundary_source_observed": false,
+              "distinct_source_addresses": 16,
+              "depth_evidence": [
+                {
+                  "estimated_prior_hops": 1,
+                  "distinct_source_addresses": 16
+                }
+              ]
+            },
+            {
+              "candidate_prefix": "10.16.0.0/14",
+              "depth": 2,
+              "kind": "range",
+              "depth_weight": 1,
+              "boundary_source_observed": false,
+              "distinct_source_addresses": 176,
+              "depth_evidence": [
+                {
+                  "estimated_prior_hops": 2,
+                  "distinct_source_addresses": 16
+                },
+                {
+                  "estimated_prior_hops": 3,
+                  "distinct_source_addresses": 48
+                },
+                {
+                  "estimated_prior_hops": 4,
+                  "distinct_source_addresses": 80
+                },
+                {
+                  "estimated_prior_hops": 5,
+                  "distinct_source_addresses": 32
+                }
+              ],
+              "children": [
+                {
+                  "candidate_prefix": "10.16.0.0/16",
+                  "depth": 2,
+                  "kind": "subnet",
+                  "depth_weight": 1,
+                  "boundary_source_observed": false,
+                  "distinct_source_addresses": 16,
+                  "depth_evidence": [
+                    {
+                      "estimated_prior_hops": 2,
+                      "distinct_source_addresses": 16
+                    }
+                  ]
+                },
+                {
+                  "candidate_prefix": "10.17.0.0/16",
+                  "depth": 3,
+                  "kind": "range",
+                  "depth_weight": 1,
+                  "boundary_source_observed": false,
+                  "distinct_source_addresses": 144,
+                  "depth_evidence": [
+                    {
+                      "estimated_prior_hops": 3,
+                      "distinct_source_addresses": 32
+                    },
+                    {
+                      "estimated_prior_hops": 4,
+                      "distinct_source_addresses": 80
+                    },
+                    {
+                      "estimated_prior_hops": 5,
+                      "distinct_source_addresses": 32
+                    }
+                  ],
+                  "children": [
+                    {
+                      "candidate_prefix": "10.17.0.0/19",
+                      "depth": 3,
+                      "kind": "subnet",
+                      "depth_weight": 1,
+                      "boundary_source_observed": false,
+                      "distinct_source_addresses": 32,
+                      "depth_evidence": [
+                        {
+                          "estimated_prior_hops": 3,
+                          "distinct_source_addresses": 32
+                        }
+                      ]
+                    },
+                    {
+                      "candidate_prefix": "10.17.64.0/22",
+                      "depth": 4,
+                      "kind": "subnet",
+                      "depth_weight": 1,
+                      "boundary_source_observed": false,
+                      "distinct_source_addresses": 64,
+                      "depth_evidence": [
+                        {
+                          "estimated_prior_hops": 4,
+                          "distinct_source_addresses": 64
+                        }
+                      ]
+                    },
+                    {
+                      "candidate_prefix": "10.17.128.0/20",
+                      "depth": 4,
+                      "kind": "range",
+                      "depth_weight": 0.6666666666666666,
+                      "boundary_source_observed": false,
+                      "distinct_source_addresses": 48,
+                      "depth_evidence": [
+                        {
+                          "estimated_prior_hops": 4,
+                          "distinct_source_addresses": 16
+                        },
+                        {
+                          "estimated_prior_hops": 5,
+                          "distinct_source_addresses": 32
+                        }
+                      ],
+                      "children": [
+                        {
+                          "candidate_prefix": "10.17.128.0/24",
+                          "depth": 4,
+                          "kind": "subnet",
+                          "depth_weight": 1,
+                          "boundary_source_observed": false,
+                          "distinct_source_addresses": 16,
+                          "depth_evidence": [
+                            {
+                              "estimated_prior_hops": 4,
+                              "distinct_source_addresses": 16
+                            }
+                          ]
+                        },
+                        {
+                          "candidate_prefix": "10.17.136.0/25",
+                          "depth": 5,
+                          "kind": "subnet",
+                          "depth_weight": 1,
+                          "boundary_source_observed": false,
+                          "distinct_source_addresses": 32,
+                          "depth_evidence": [
+                            {
+                              "estimated_prior_hops": 5,
+                              "distinct_source_addresses": 32
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "candidate_prefix": "10.18.0.0/24",
+                  "depth": 3,
+                  "kind": "subnet",
+                  "depth_weight": 0.7999999999999999,
+                  "boundary_source_observed": false,
+                  "distinct_source_addresses": 16,
+                  "depth_evidence": [
+                    {
+                      "estimated_prior_hops": 3,
+                      "distinct_source_addresses": 16
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "candidate_prefix": "10.32.0.0/11",
+              "depth": 2,
+              "kind": "range",
+              "depth_weight": 0.24999999999999997,
+              "boundary_source_observed": false,
+              "distinct_source_addresses": 176,
+              "depth_evidence": [
+                {
+                  "estimated_prior_hops": 2,
+                  "distinct_source_addresses": 32
+                },
+                {
+                  "estimated_prior_hops": 3,
+                  "distinct_source_addresses": 64
+                },
+                {
+                  "estimated_prior_hops": 4,
+                  "distinct_source_addresses": 80
+                }
+              ],
+              "children": [
+                {
+                  "candidate_prefix": "10.32.0.0/20",
+                  "depth": 2,
+                  "kind": "subnet",
+                  "depth_weight": 1,
+                  "boundary_source_observed": false,
+                  "distinct_source_addresses": 16,
+                  "depth_evidence": [
+                    {
+                      "estimated_prior_hops": 2,
+                      "distinct_source_addresses": 16
+                    }
+                  ]
+                },
+                {
+                  "candidate_prefix": "10.33.0.0/23",
+                  "depth": 3,
+                  "kind": "subnet",
+                  "depth_weight": 1,
+                  "boundary_source_observed": false,
+                  "distinct_source_addresses": 32,
+                  "depth_evidence": [
+                    {
+                      "estimated_prior_hops": 3,
+                      "distinct_source_addresses": 32
+                    }
+                  ]
+                },
+                {
+                  "candidate_prefix": "10.34.0.0/15",
+                  "depth": 3,
+                  "kind": "range",
+                  "depth_weight": 0.7142857142857143,
+                  "boundary_source_observed": false,
+                  "distinct_source_addresses": 112,
+                  "depth_evidence": [
+                    {
+                      "estimated_prior_hops": 3,
+                      "distinct_source_addresses": 32
+                    },
+                    {
+                      "estimated_prior_hops": 4,
+                      "distinct_source_addresses": 80
+                    }
+                  ],
+                  "children": [
+                    {
+                      "candidate_prefix": "10.34.0.0/22",
+                      "depth": 3,
+                      "kind": "subnet",
+                      "depth_weight": 1,
+                      "boundary_source_observed": false,
+                      "distinct_source_addresses": 16,
+                      "depth_evidence": [
+                        {
+                          "estimated_prior_hops": 3,
+                          "distinct_source_addresses": 16
+                        }
+                      ]
+                    },
+                    {
+                      "candidate_prefix": "10.34.32.0/23",
+                      "depth": 4,
+                      "kind": "subnet",
+                      "depth_weight": 1,
+                      "boundary_source_observed": false,
+                      "distinct_source_addresses": 32,
+                      "depth_evidence": [
+                        {
+                          "estimated_prior_hops": 4,
+                          "distinct_source_addresses": 32
+                        }
+                      ]
+                    },
+                    {
+                      "candidate_prefix": "10.35.0.0/24",
+                      "depth": 3,
+                      "kind": "subnet",
+                      "depth_weight": 1,
+                      "boundary_source_observed": false,
+                      "distinct_source_addresses": 16,
+                      "depth_evidence": [
+                        {
+                          "estimated_prior_hops": 3,
+                          "distinct_source_addresses": 16
+                        }
+                      ]
+                    },
+                    {
+                      "candidate_prefix": "10.35.64.0/22",
+                      "depth": 4,
+                      "kind": "subnet",
+                      "depth_weight": 1,
+                      "boundary_source_observed": false,
+                      "distinct_source_addresses": 48,
+                      "depth_evidence": [
+                        {
+                          "estimated_prior_hops": 4,
+                          "distinct_source_addresses": 48
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "candidate_prefix": "10.48.0.0/16",
+                  "depth": 2,
+                  "kind": "subnet",
+                  "depth_weight": 0.9,
+                  "boundary_source_observed": false,
+                  "distinct_source_addresses": 16,
+                  "depth_evidence": [
+                    {
+                      "estimated_prior_hops": 2,
+                      "distinct_source_addresses": 16
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mac": "02:00:00:00:00:03",
+      "arp_address_count": 0,
+      "overall": {
+        "candidate_prefix": "11.0.0.0/10",
+        "packets": 1667,
+        "distinct_source_addresses": 272
+      },
+      "toward_selected_upstream": {
+        "candidate_prefix": "11.0.0.0/10",
+        "packets": 1667,
+        "distinct_source_addresses": 272
+      },
+      "toward_upstream_hop_layers": [
+        {
+          "estimated_prior_hops": 1,
+          "candidate_prefix": "11.0.0.0/24",
+          "packets": 114,
+          "distinct_source_addresses": 16
+        },
+        {
+          "estimated_prior_hops": 2,
+          "candidate_prefix": "11.0.0.0/10",
+          "packets": 126,
+          "distinct_source_addresses": 32
+        },
+        {
+          "estimated_prior_hops": 3,
+          "candidate_prefix": "11.0.0.0/10",
+          "packets": 470,
+          "distinct_source_addresses": 80
+        },
+        {
+          "estimated_prior_hops": 4,
+          "candidate_prefix": "11.0.0.0/10",
+          "packets": 612,
+          "distinct_source_addresses": 96
+        },
+        {
+          "estimated_prior_hops": 5,
+          "candidate_prefix": "11.17.32.0/23",
+          "packets": 212,
+          "distinct_source_addresses": 32
+        },
+        {
+          "estimated_prior_hops": 6,
+          "candidate_prefix": "11.17.40.0/26",
+          "packets": 133,
+          "distinct_source_addresses": 16
+        }
+      ],
+      "subnet_hierarchy": [
+        {
+          "candidate_prefix": "11.0.0.0/10",
+          "depth": 1,
+          "kind": "range",
+          "boundary_source_observed": false,
+          "distinct_source_addresses": 272,
+          "depth_evidence": [
+            {
+              "estimated_prior_hops": 1,
+              "distinct_source_addresses": 16
+            },
+            {
+              "estimated_prior_hops": 2,
+              "distinct_source_addresses": 32
+            },
+            {
+              "estimated_prior_hops": 3,
+              "distinct_source_addresses": 80
+            },
+            {
+              "estimated_prior_hops": 4,
+              "distinct_source_addresses": 96
+            },
+            {
+              "estimated_prior_hops": 5,
+              "distinct_source_addresses": 32
+            },
+            {
+              "estimated_prior_hops": 6,
+              "distinct_source_addresses": 16
+            }
+          ],
+          "children": [
+            {
+              "candidate_prefix": "11.0.0.0/24",
+              "depth": 1,
+              "kind": "subnet",
+              "depth_weight": 1,
+              "boundary_source_observed": false,
+              "distinct_source_addresses": 16,
+              "depth_evidence": [
+                {
+                  "estimated_prior_hops": 1,
+                  "distinct_source_addresses": 16
+                }
+              ]
+            },
+            {
+              "candidate_prefix": "11.16.0.0/14",
+              "depth": 2,
+              "kind": "range",
+              "depth_weight": 1,
+              "boundary_source_observed": false,
+              "distinct_source_addresses": 144,
+              "depth_evidence": [
+                {
+                  "estimated_prior_hops": 2,
+                  "distinct_source_addresses": 16
+                },
+                {
+                  "estimated_prior_hops": 3,
+                  "distinct_source_addresses": 32
+                },
+                {
+                  "estimated_prior_hops": 4,
+                  "distinct_source_addresses": 48
+                },
+                {
+                  "estimated_prior_hops": 5,
+                  "distinct_source_addresses": 32
+                },
+                {
+                  "estimated_prior_hops": 6,
+                  "distinct_source_addresses": 16
+                }
+              ],
+              "children": [
+                {
+                  "candidate_prefix": "11.16.0.0/20",
+                  "depth": 2,
+                  "kind": "subnet",
+                  "depth_weight": 1,
+                  "boundary_source_observed": false,
+                  "distinct_source_addresses": 16,
+                  "depth_evidence": [
+                    {
+                      "estimated_prior_hops": 2,
+                      "distinct_source_addresses": 16
+                    }
+                  ]
+                },
+                {
+                  "candidate_prefix": "11.17.0.0/18",
+                  "depth": 4,
+                  "kind": "range",
+                  "depth_weight": 1,
+                  "boundary_source_observed": false,
+                  "distinct_source_addresses": 96,
+                  "depth_evidence": [
+                    {
+                      "estimated_prior_hops": 4,
+                      "distinct_source_addresses": 48
+                    },
+                    {
+                      "estimated_prior_hops": 5,
+                      "distinct_source_addresses": 32
+                    },
+                    {
+                      "estimated_prior_hops": 6,
+                      "distinct_source_addresses": 16
+                    }
+                  ],
+                  "children": [
+                    {
+                      "candidate_prefix": "11.17.0.0/23",
+                      "depth": 4,
+                      "kind": "subnet",
+                      "depth_weight": 0.9999999999999999,
+                      "boundary_source_observed": false,
+                      "distinct_source_addresses": 48,
+                      "depth_evidence": [
+                        {
+                          "estimated_prior_hops": 4,
+                          "distinct_source_addresses": 48
+                        }
+                      ]
+                    },
+                    {
+                      "candidate_prefix": "11.17.32.0/20",
+                      "depth": 5,
+                      "kind": "range",
+                      "depth_weight": 1,
+                      "boundary_source_observed": false,
+                      "distinct_source_addresses": 48,
+                      "depth_evidence": [
+                        {
+                          "estimated_prior_hops": 5,
+                          "distinct_source_addresses": 32
+                        },
+                        {
+                          "estimated_prior_hops": 6,
+                          "distinct_source_addresses": 16
+                        }
+                      ],
+                      "children": [
+                        {
+                          "candidate_prefix": "11.17.32.0/23",
+                          "depth": 5,
+                          "kind": "subnet",
+                          "depth_weight": 1,
+                          "boundary_source_observed": false,
+                          "distinct_source_addresses": 32,
+                          "depth_evidence": [
+                            {
+                              "estimated_prior_hops": 5,
+                              "distinct_source_addresses": 32
+                            }
+                          ]
+                        },
+                        {
+                          "candidate_prefix": "11.17.40.0/26",
+                          "depth": 6,
+                          "kind": "subnet",
+                          "depth_weight": 1,
+                          "boundary_source_observed": false,
+                          "distinct_source_addresses": 16,
+                          "depth_evidence": [
+                            {
+                              "estimated_prior_hops": 6,
+                              "distinct_source_addresses": 16
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "candidate_prefix": "11.18.0.0/21",
+                  "depth": 3,
+                  "kind": "subnet",
+                  "depth_weight": 0.9999999999999999,
+                  "boundary_source_observed": false,
+                  "distinct_source_addresses": 32,
+                  "depth_evidence": [
+                    {
+                      "estimated_prior_hops": 3,
+                      "distinct_source_addresses": 32
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "candidate_prefix": "11.32.0.0/14",
+              "depth": 2,
+              "kind": "range",
+              "depth_weight": 0.39999999999999997,
+              "boundary_source_observed": false,
+              "distinct_source_addresses": 112,
+              "depth_evidence": [
+                {
+                  "estimated_prior_hops": 2,
+                  "distinct_source_addresses": 16
+                },
+                {
+                  "estimated_prior_hops": 3,
+                  "distinct_source_addresses": 48
+                },
+                {
+                  "estimated_prior_hops": 4,
+                  "distinct_source_addresses": 48
+                }
+              ],
+              "children": [
+                {
+                  "candidate_prefix": "11.32.0.0/16",
+                  "depth": 2,
+                  "kind": "subnet",
+                  "depth_weight": 1,
+                  "boundary_source_observed": false,
+                  "distinct_source_addresses": 16,
+                  "depth_evidence": [
+                    {
+                      "estimated_prior_hops": 2,
+                      "distinct_source_addresses": 16
+                    }
+                  ]
+                },
+                {
+                  "candidate_prefix": "11.33.0.0/16",
+                  "depth": 3,
+                  "kind": "range",
+                  "depth_weight": 1,
+                  "boundary_source_observed": false,
+                  "distinct_source_addresses": 64,
+                  "depth_evidence": [
+                    {
+                      "estimated_prior_hops": 3,
+                      "distinct_source_addresses": 16
+                    },
+                    {
+                      "estimated_prior_hops": 4,
+                      "distinct_source_addresses": 48
+                    }
+                  ],
+                  "children": [
+                    {
+                      "candidate_prefix": "11.33.0.0/24",
+                      "depth": 3,
+                      "kind": "subnet",
+                      "depth_weight": 1,
+                      "boundary_source_observed": false,
+                      "distinct_source_addresses": 16,
+                      "depth_evidence": [
+                        {
+                          "estimated_prior_hops": 3,
+                          "distinct_source_addresses": 16
+                        }
+                      ]
+                    },
+                    {
+                      "candidate_prefix": "11.33.128.0/22",
+                      "depth": 4,
+                      "kind": "subnet",
+                      "depth_weight": 1,
+                      "boundary_source_observed": false,
+                      "distinct_source_addresses": 48,
+                      "depth_evidence": [
+                        {
+                          "estimated_prior_hops": 4,
+                          "distinct_source_addresses": 48
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "candidate_prefix": "11.34.0.0/20",
+                  "depth": 3,
+                  "kind": "subnet",
+                  "depth_weight": 0.8,
+                  "boundary_source_observed": false,
+                  "distinct_source_addresses": 32,
+                  "depth_evidence": [
+                    {
+                      "estimated_prior_hops": 3,
+                      "distinct_source_addresses": 32
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "unknown_previous_hop_packets": 0
+}

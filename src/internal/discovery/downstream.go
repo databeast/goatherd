@@ -11,6 +11,10 @@ type PreviousHop struct {
 	Overall        Layer       `json:"overall"`
 	TowardUpstream *Layer      `json:"toward_selected_upstream,omitempty"`
 	HopLayers      []Layer     `json:"toward_upstream_hop_layers,omitempty"`
+	// Hierarchy is the logical network hierarchy posited from this hop's
+	// traffic toward the selected upstream. Distinct previous hops are
+	// distinct logical gateways, so each hop has its own hierarchy.
+	Hierarchy []HierarchyNode `json:"subnet_hierarchy,omitempty"`
 }
 
 type HopSource struct {
@@ -30,7 +34,7 @@ func (a *Analyzer) unknownPreviousHopPackets() uint64 {
 	return count
 }
 
-func (a *Analyzer) previousHops(selected string) []PreviousHop {
+func (a *Analyzer) previousHops(scope captureScope) []PreviousHop {
 	type group struct {
 		all          layerBuilder
 		upstream     layerBuilder
@@ -75,7 +79,7 @@ func (a *Analyzer) previousHops(selected string) []PreviousHop {
 			g.sources[obs.source] = source
 		}
 		source.Packets += count
-		if selected != "" && obs.mac == selected && !a.arp[selected][obs.dest] {
+		if a.includes(scope, obs) {
 			source.TowardUpstream += count
 			g.upstream.add(obs.source, obs.ttl, a.maxHops, count)
 			g.observations = append(g.observations, weightedObservation{obs: obs, count: count})

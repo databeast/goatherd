@@ -1,0 +1,341 @@
+{
+  "scenario": "hierarchy-traffic",
+  "definition": "Hierarchy results compare posited networks with configured subnets and routes by observed source set and layer. A merged-sibling node holds exactly the sources of two or more sibling configured prefixes; a false positive matches neither a configured prefix nor such a union. Leaf address counts cover hierarchy subnets and hosts, merged. Evidence matches include all nodes, including single-host leaves, in the overall diagnostic prefix tree. Depth counts match ground-truth TTL and actual depth to reported bit counts.",
+  "configured_hosts": 288,
+  "observed_hosts": 185,
+  "silent_hosts": 103,
+  "configured_subnets": 40,
+  "active_subnets": 40,
+  "exact_overall_evidence_tree_subnets": 29,
+  "unique_overall_evidence_tree_candidates": 369,
+  "evidence_candidates_equal_configured_subnet": 29,
+  "hierarchy_leaf_ipv4_addresses": 119653,
+  "configured_subnet_ipv4_addresses": 285440,
+  "hierarchy_leaf_addresses_outside_configured_subnets": 6848,
+  "subnet_hierarchy": {
+    "nodes": 36,
+    "merged_sibling_nodes": 5,
+    "false_positive_nodes": 0,
+    "nat_lead_addresses": 0,
+    "nat_lead_addresses_with_translated_sources": 0,
+    "depths": [
+      {
+        "depth": 1,
+        "configured_prefixes_with_observed_sources": 4,
+        "source_set_matches": 4,
+        "exact_prefix_matches": 1
+      },
+      {
+        "depth": 2,
+        "configured_prefixes_with_observed_sources": 10,
+        "source_set_matches": 9,
+        "exact_prefix_matches": 1
+      },
+      {
+        "depth": 3,
+        "configured_prefixes_with_observed_sources": 20,
+        "source_set_matches": 10,
+        "exact_prefix_matches": 4
+      },
+      {
+        "depth": 4,
+        "configured_prefixes_with_observed_sources": 23,
+        "source_set_matches": 8,
+        "exact_prefix_matches": 2
+      },
+      {
+        "depth": 5,
+        "configured_prefixes_with_observed_sources": 6,
+        "source_set_matches": 2,
+        "exact_prefix_matches": 1
+      },
+      {
+        "depth": 6,
+        "configured_prefixes_with_observed_sources": 2,
+        "source_set_matches": 2,
+        "exact_prefix_matches": 1
+      }
+    ],
+    "contiguous_depths_fully_recovered_from_top": 1
+  },
+  "depths": [
+    {
+      "actual_prior_hops": 1,
+      "observed_hosts": 11,
+      "packets": 103,
+      "packets_in_correct_reported_depth": 103
+    },
+    {
+      "actual_prior_hops": 2,
+      "observed_hosts": 9,
+      "packets": 93,
+      "packets_in_correct_reported_depth": 93
+    },
+    {
+      "actual_prior_hops": 3,
+      "observed_hosts": 72,
+      "packets": 773,
+      "packets_in_correct_reported_depth": 773
+    },
+    {
+      "actual_prior_hops": 4,
+      "observed_hosts": 67,
+      "packets": 1167,
+      "packets_in_correct_reported_depth": 1167
+    },
+    {
+      "actual_prior_hops": 5,
+      "observed_hosts": 21,
+      "packets": 308,
+      "packets_in_correct_reported_depth": 308
+    },
+    {
+      "actual_prior_hops": 6,
+      "observed_hosts": 5,
+      "packets": 97,
+      "packets_in_correct_reported_depth": 97
+    }
+  ],
+  "subnets": [
+    {
+      "configured_subnet": "10.0.0.0/16",
+      "configured_hosts": 9,
+      "observed_hosts": 1,
+      "exact_overall_evidence_tree_candidate": false
+    },
+    {
+      "configured_subnet": "10.16.0.0/16",
+      "configured_hosts": 8,
+      "observed_hosts": 1,
+      "exact_overall_evidence_tree_candidate": false
+    },
+    {
+      "configured_subnet": "10.17.0.0/20",
+      "configured_hosts": 6,
+      "observed_hosts": 2,
+      "exact_overall_evidence_tree_candidate": false
+    },
+    {
+      "configured_subnet": "10.17.128.0/24",
+      "configured_hosts": 4,
+      "observed_hosts": 3,
+      "exact_overall_evidence_tree_candidate": false
+    },
+    {
+      "configured_subnet": "10.17.136.0/26",
+      "configured_hosts": 4,
+      "observed_hosts": 4,
+      "exact_overall_evidence_tree_candidate": true
+    },
+    {
+      "configured_subnet": "10.17.136.64/26",
+      "configured_hosts": 3,
+      "observed_hosts": 2,
+      "exact_overall_evidence_tree_candidate": false
+    },
+    {
+      "configured_subnet": "10.17.16.0/22",
+      "configured_hosts": 6,
+      "observed_hosts": 4,
+      "exact_overall_evidence_tree_candidate": true
+    },
+    {
+      "configured_subnet": "10.17.64.0/24",
+      "configured_hosts": 6,
+      "observed_hosts": 4,
+      "exact_overall_evidence_tree_candidate": true
+    },
+    {
+      "configured_subnet": "10.17.65.0/25",
+      "configured_hosts": 8,
+      "observed_hosts": 6,
+      "exact_overall_evidence_tree_candidate": true
+    },
+    {
+      "configured_subnet": "10.17.66.0/26",
+      "configured_hosts": 10,
+      "observed_hosts": 7,
+      "exact_overall_evidence_tree_candidate": true
+    },
+    {
+      "configured_subnet": "10.17.67.0/24",
+      "configured_hosts": 3,
+      "observed_hosts": 3,
+      "exact_overall_evidence_tree_candidate": true
+    },
+    {
+      "configured_subnet": "10.18.0.0/24",
+      "configured_hosts": 6,
+      "observed_hosts": 1,
+      "exact_overall_evidence_tree_candidate": false
+    },
+    {
+      "configured_subnet": "10.32.0.0/20",
+      "configured_hosts": 4,
+      "observed_hosts": 1,
+      "exact_overall_evidence_tree_candidate": false
+    },
+    {
+      "configured_subnet": "10.33.0.0/24",
+      "configured_hosts": 6,
+      "observed_hosts": 6,
+      "exact_overall_evidence_tree_candidate": true
+    },
+    {
+      "configured_subnet": "10.33.1.0/24",
+      "configured_hosts": 7,
+      "observed_hosts": 7,
+      "exact_overall_evidence_tree_candidate": true
+    },
+    {
+      "configured_subnet": "10.34.0.0/22",
+      "configured_hosts": 12,
+      "observed_hosts": 10,
+      "exact_overall_evidence_tree_candidate": true
+    },
+    {
+      "configured_subnet": "10.34.32.0/24",
+      "configured_hosts": 6,
+      "observed_hosts": 2,
+      "exact_overall_evidence_tree_candidate": false
+    },
+    {
+      "configured_subnet": "10.34.33.0/24",
+      "configured_hosts": 8,
+      "observed_hosts": 4,
+      "exact_overall_evidence_tree_candidate": true
+    },
+    {
+      "configured_subnet": "10.35.0.0/24",
+      "configured_hosts": 11,
+      "observed_hosts": 2,
+      "exact_overall_evidence_tree_candidate": false
+    },
+    {
+      "configured_subnet": "10.35.64.0/24",
+      "configured_hosts": 4,
+      "observed_hosts": 4,
+      "exact_overall_evidence_tree_candidate": true
+    },
+    {
+      "configured_subnet": "10.35.65.0/24",
+      "configured_hosts": 5,
+      "observed_hosts": 3,
+      "exact_overall_evidence_tree_candidate": true
+    },
+    {
+      "configured_subnet": "10.35.66.0/24",
+      "configured_hosts": 7,
+      "observed_hosts": 7,
+      "exact_overall_evidence_tree_candidate": true
+    },
+    {
+      "configured_subnet": "10.48.0.0/16",
+      "configured_hosts": 7,
+      "observed_hosts": 3,
+      "exact_overall_evidence_tree_candidate": false
+    },
+    {
+      "configured_subnet": "11.0.0.0/24",
+      "configured_hosts": 11,
+      "observed_hosts": 10,
+      "exact_overall_evidence_tree_candidate": true
+    },
+    {
+      "configured_subnet": "11.16.0.0/20",
+      "configured_hosts": 8,
+      "observed_hosts": 1,
+      "exact_overall_evidence_tree_candidate": false
+    },
+    {
+      "configured_subnet": "11.17.0.0/24",
+      "configured_hosts": 5,
+      "observed_hosts": 3,
+      "exact_overall_evidence_tree_candidate": true
+    },
+    {
+      "configured_subnet": "11.17.1.0/26",
+      "configured_hosts": 8,
+      "observed_hosts": 6,
+      "exact_overall_evidence_tree_candidate": true
+    },
+    {
+      "configured_subnet": "11.17.1.64/26",
+      "configured_hosts": 5,
+      "observed_hosts": 2,
+      "exact_overall_evidence_tree_candidate": true
+    },
+    {
+      "configured_subnet": "11.17.32.0/24",
+      "configured_hosts": 5,
+      "observed_hosts": 4,
+      "exact_overall_evidence_tree_candidate": true
+    },
+    {
+      "configured_subnet": "11.17.33.0/25",
+      "configured_hosts": 12,
+      "observed_hosts": 11,
+      "exact_overall_evidence_tree_candidate": true
+    },
+    {
+      "configured_subnet": "11.17.40.0/26",
+      "configured_hosts": 8,
+      "observed_hosts": 5,
+      "exact_overall_evidence_tree_candidate": true
+    },
+    {
+      "configured_subnet": "11.18.0.0/22",
+      "configured_hosts": 7,
+      "observed_hosts": 7,
+      "exact_overall_evidence_tree_candidate": true
+    },
+    {
+      "configured_subnet": "11.18.4.0/24",
+      "configured_hosts": 12,
+      "observed_hosts": 10,
+      "exact_overall_evidence_tree_candidate": true
+    },
+    {
+      "configured_subnet": "11.32.0.0/16",
+      "configured_hosts": 3,
+      "observed_hosts": 3,
+      "exact_overall_evidence_tree_candidate": true
+    },
+    {
+      "configured_subnet": "11.33.0.0/24",
+      "configured_hosts": 10,
+      "observed_hosts": 2,
+      "exact_overall_evidence_tree_candidate": true
+    },
+    {
+      "configured_subnet": "11.33.128.0/24",
+      "configured_hosts": 6,
+      "observed_hosts": 4,
+      "exact_overall_evidence_tree_candidate": true
+    },
+    {
+      "configured_subnet": "11.33.129.0/24",
+      "configured_hosts": 6,
+      "observed_hosts": 4,
+      "exact_overall_evidence_tree_candidate": true
+    },
+    {
+      "configured_subnet": "11.33.130.0/25",
+      "configured_hosts": 9,
+      "observed_hosts": 5,
+      "exact_overall_evidence_tree_candidate": true
+    },
+    {
+      "configured_subnet": "11.34.0.0/24",
+      "configured_hosts": 11,
+      "observed_hosts": 9,
+      "exact_overall_evidence_tree_candidate": true
+    },
+    {
+      "configured_subnet": "11.34.8.0/21",
+      "configured_hosts": 12,
+      "observed_hosts": 12,
+      "exact_overall_evidence_tree_candidate": true
+    }
+  ]
+}

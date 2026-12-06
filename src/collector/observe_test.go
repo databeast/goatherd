@@ -40,9 +40,13 @@ func TestObservePCAP(t *testing.T) {
 	}
 	for _, source := range []net.IP{net.IPv4(10, 0, 0, 1), net.IPv4(10, 0, 0, 2)} {
 		write(&layers.Ethernet{SrcMAC: host, DstMAC: gateway, EthernetType: layers.EthernetTypeIPv4},
-			&layers.IPv4{Version: 4, TTL: 61, Protocol: layers.IPProtocolUDP, SrcIP: source, DstIP: net.IPv4(203, 0, 113, 1)},
-			&layers.UDP{SrcPort: 1000, DstPort: 2000})
+			&layers.IPv4{Version: 4, TTL: 61, Protocol: layers.IPProtocolTCP, SrcIP: source, DstIP: net.IPv4(203, 0, 113, 1)},
+			&layers.TCP{SrcPort: 1000, DstPort: 443, SYN: true})
 	}
+	// Return traffic (SYN-ACK) toward the host must not count as an opening.
+	write(&layers.Ethernet{SrcMAC: gateway, DstMAC: host, EthernetType: layers.EthernetTypeIPv4},
+		&layers.IPv4{Version: 4, TTL: 50, Protocol: layers.IPProtocolTCP, SrcIP: net.IPv4(203, 0, 113, 1), DstIP: net.IPv4(10, 0, 0, 1)},
+		&layers.TCP{SrcPort: 443, DstPort: 1000, SYN: true, ACK: true})
 	write(&layers.Ethernet{SrcMAC: gateway, DstMAC: host, EthernetType: layers.EthernetTypeARP},
 		&layers.ARP{AddrType: layers.LinkTypeEthernet, Protocol: layers.EthernetTypeIPv4,
 			HwAddressSize: 6, ProtAddressSize: 4, Operation: layers.ARPReply,

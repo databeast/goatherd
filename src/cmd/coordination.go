@@ -226,18 +226,22 @@ func runRemoteCollector(cmd *cobra.Command, _ []string) error {
 	if err != nil {
 		return err
 	}
-	var mac net.HardwareAddr
+	options, err := reportOptions(cmd)
+	if err != nil {
+		return err
+	}
 	if macText != "" {
-		mac, err = net.ParseMAC(macText)
+		mac, err := net.ParseMAC(macText)
 		if err != nil || len(mac) != 6 || mac[0]&1 != 0 || mac.String() == "00:00:00:00:00:00" {
 			return fmt.Errorf("invalid unicast Ethernet upstream MAC %q", macText)
 		}
+		options.Selected = mac
 	}
 	stream, err := coordination.NewCoordinatorClient(conn).Collect(cmd.Context())
 	if err != nil {
 		return fmt.Errorf("open observation stream: %w", err)
 	}
-	sink, err := collector.NewRemoteSink(stream, name, maxHops, mac)
+	sink, err := collector.NewRemoteSinkWith(stream, name, maxHops, options)
 	if err != nil {
 		return err
 	}

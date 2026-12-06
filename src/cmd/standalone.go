@@ -34,6 +34,16 @@ func (s *captureQualitySink) ObserveIPv4Ethernet(srcMAC, dstMAC net.HardwareAddr
 	}
 }
 
+func (s *captureQualitySink) ObserveIPv4Packet(o discovery.IPv4Observation) {
+	if observer, ok := s.ObservationSink.(interface {
+		ObserveIPv4Packet(discovery.IPv4Observation)
+	}); ok {
+		observer.ObserveIPv4Packet(o)
+	} else {
+		s.ObserveIPv4Ethernet(o.SrcMAC, o.DstMAC, o.SrcIP, o.DstIP, o.TTL)
+	}
+}
+
 var standaloneCmd = &cobra.Command{
 	Use:   "standalone",
 	Short: "infer downstream IPv4 prefixes from a local capture or pcap file",
@@ -68,10 +78,13 @@ func standaloneMode(cmd *cobra.Command, args []string) error {
 	if err != nil {
 		return err
 	}
-	var upstream net.HardwareAddr
+	options, err := reportOptions(cmd)
+	if err != nil {
+		return err
+	}
 	if macText != "" {
-		upstream, err = net.ParseMAC(macText)
-		if err != nil || len(upstream) != 6 || upstream[0]&1 != 0 {
+		options.Selected, err = net.ParseMAC(macText)
+		if err != nil || len(options.Selected) != 6 || options.Selected[0]&1 != 0 {
 			return fmt.Errorf("invalid unicast Ethernet upstream MAC %q", macText)
 		}
 	}
@@ -89,7 +102,7 @@ func standaloneMode(cmd *cobra.Command, args []string) error {
 	if err := collector.Observe(ctx, filename, iface, sink); err != nil {
 		var evidence *discovery.Evidence
 		if evidenceDump {
-			_, details, _ := point.ReportWithEvidence(upstream)
+			_, details, _ := point.ReportWithEvidenceOptions(options)
 			evidence = &details
 		}
 		if writeErr := reporter.WriteUnavailableEvidence(cmd.OutOrStdout(), format, sink.snapshot, err.Error(), evidence); writeErr != nil {
@@ -97,11 +110,11 @@ func standaloneMode(cmd *cobra.Command, args []string) error {
 		}
 		return err
 	}
-	report, err := point.Report(upstream)
+	report, err := point.ReportWith(options)
 	if err != nil {
 		var evidence *discovery.Evidence
 		if evidenceDump {
-			_, details, _ := point.ReportWithEvidence(upstream)
+			_, details, _ := point.ReportWithEvidenceOptions(options)
 			evidence = &details
 		}
 		return reporter.WriteUnavailableEvidence(cmd.OutOrStdout(), format, sink.snapshot, err.Error(), evidence)
@@ -123,7 +136,8 @@ func init() {
 	rootCmd.AddCommand(standaloneCmd)
 	standaloneCmd.Flags().String("pcap", "", "read an Ethernet pcap file instead of live capture")
 	standaloneCmd.Flags().String("interface", "eth0", "live capture interface")
-	standaloneCmd.Flags().String("upstream-mac", "", "use this upstream MAC instead of detecting it from ARP")
+	standaloneCmd.Flags().String("upstream-mac", "", "use this upstream MAC (the capture host's MAC with --server) instead of detecting it")
+	addCaptureModeFlags(standaloneCmd)
 	standaloneCmd.Flags().Uint8("max-hops", 6, "maximum prior hops for a TTL estimate")
 	standaloneCmd.Flags().String("format", "json", "report format: json, jsonld or text")
 	standaloneCmd.Flags().Bool("evidence", false, "include full diagnostic evidence instead of the summary report")

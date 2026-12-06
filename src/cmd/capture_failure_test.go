@@ -19,6 +19,7 @@ func TestStandaloneCaptureFailureReportsQualityAndError(t *testing.T) {
 	command.Flags().String("pcap", filepath.Join(t.TempDir(), "missing"), "")
 	command.Flags().String("interface", "", "")
 	command.Flags().String("upstream-mac", "", "")
+	addCaptureModeFlags(command)
 	command.Flags().Uint8("max-hops", 6, "")
 	command.Flags().String("format", "json", "")
 	command.Flags().Bool("evidence", false, "")

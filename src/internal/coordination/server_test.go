@@ -156,7 +156,7 @@ func TestMutualTLSStreamingAndReports(t *testing.T) {
 		if name == "point-b" {
 			source = net.IPv4(172, 16, 0, 1)
 		}
-		sink.ObserveIPv4(gateway, source, net.IPv4(203, 0, 113, 1), 61)
+		sink.ObserveIPv4Packet(discovery.IPv4Observation{DstMAC: gateway, SrcIP: source, DstIP: net.IPv4(203, 0, 113, 1), TTL: 61, SYN: true})
 		sink.ObserveARP(gateway, net.IPv4(192, 0, 2, 1))
 		result, err := sink.Close()
 		if err != nil || result.Observations != 2 {
