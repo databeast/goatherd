@@ -1,0 +1,16 @@
+[book]
+title = "goatherd documentation"
+description = "User guide and reference for goatherd, a passive network topology and subnet hierarchy inference tool."
+language = "en"
+src = "src"
+
+[build]
+create-missing = false
+
+[output.html]
+site-url = "/goatherd/"
+git-repository-url = "https://github.com/databeast/goatherd"
+edit-url-template = "https://github.com/databeast/goatherd/edit/master/docs/{path}"
+
+[output.html.search]
+enable = true

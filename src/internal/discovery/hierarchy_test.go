@@ -271,3 +271,25 @@ func TestHierarchyIsPerPreviousHop(t *testing.T) {
 		}
 	}
 }
+
+func TestDepthWeightIsBoundedAndDeterministic(t *testing.T) {
+	// Shares of 1/10 summed in different orders drift by an ulp; the weight
+	// must still be reproducible and inside [0, 1].
+	var a, b []HierarchyDepth
+	for hops := uint8(1); hops <= 10; hops++ {
+		a = append(a, HierarchyDepth{Hops: hops, Sources: 3})
+		b = append(b, HierarchyDepth{Hops: hops + 10, Sources: 7})
+	}
+	first := depthWeight(a, b)
+	if first == nil || *first < 0 || *first > 1 {
+		t.Fatalf("weight out of range: %v", first)
+	}
+	for i := 0; i < 200; i++ {
+		if got := depthWeight(a, b); *got != *first {
+			t.Fatalf("run %d: weight %v differs from %v", i, *got, *first)
+		}
+	}
+	if same := depthWeight(a, a); *same != 0 {
+		t.Fatalf("identical distributions weight = %v, want 0", *same)
+	}
+}

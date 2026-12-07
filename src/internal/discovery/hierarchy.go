@@ -2,6 +2,7 @@ package discovery
 
 import (
 	"encoding/binary"
+	"math"
 	"math/bits"
 	"net/netip"
 	"sort"
@@ -333,20 +334,26 @@ func depthWeight(a, b []HierarchyDepth) *float64 {
 		return nil
 	}
 	pa, pb := share(a), share(b)
+	// Sum in ascending hop order: map iteration order would make the
+	// floating-point result vary between runs.
+	hopSet := make(map[uint8]struct{}, len(pa)+len(pb))
+	for hops := range pa {
+		hopSet[hops] = struct{}{}
+	}
+	for hops := range pb {
+		hopSet[hops] = struct{}{}
+	}
+	ordered := make([]int, 0, len(hopSet))
+	for hops := range hopSet {
+		ordered = append(ordered, int(hops))
+	}
+	sort.Ints(ordered)
 	var distance float64
-	for hops, p := range pa {
-		if p > pb[hops] {
-			distance += p - pb[hops]
-		} else {
-			distance += pb[hops] - p
-		}
+	for _, h := range ordered {
+		distance += math.Abs(pa[uint8(h)] - pb[uint8(h)])
 	}
-	for hops, p := range pb {
-		if _, ok := pa[hops]; !ok {
-			distance += p
-		}
-	}
-	weight := distance / 2
+	// Rounding can push the sum marginally outside the mathematical range.
+	weight := math.Min(1, math.Max(0, distance/2))
 	return &weight
 }
 

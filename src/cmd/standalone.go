@@ -83,9 +83,8 @@ func standaloneMode(cmd *cobra.Command, args []string) error {
 		return err
 	}
 	if macText != "" {
-		options.Selected, err = net.ParseMAC(macText)
-		if err != nil || len(options.Selected) != 6 || options.Selected[0]&1 != 0 {
-			return fmt.Errorf("invalid unicast Ethernet upstream MAC %q", macText)
+		if options.Selected, err = parseUpstreamMAC(macText); err != nil {
+			return err
 		}
 	}
 	ctx, stop := signal.NotifyContext(cmd.Context(), os.Interrupt, syscall.SIGTERM)

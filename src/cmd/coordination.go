@@ -231,11 +231,9 @@ func runRemoteCollector(cmd *cobra.Command, _ []string) error {
 		return err
 	}
 	if macText != "" {
-		mac, err := net.ParseMAC(macText)
-		if err != nil || len(mac) != 6 || mac[0]&1 != 0 || mac.String() == "00:00:00:00:00:00" {
-			return fmt.Errorf("invalid unicast Ethernet upstream MAC %q", macText)
+		if options.Selected, err = parseUpstreamMAC(macText); err != nil {
+			return err
 		}
-		options.Selected = mac
 	}
 	stream, err := coordination.NewCoordinatorClient(conn).Collect(cmd.Context())
 	if err != nil {

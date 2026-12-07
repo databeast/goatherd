@@ -2,6 +2,7 @@ package cmd
 
 import (
 	"fmt"
+	"net"
 	"net/netip"
 
 	"github.com/databeast/goatherd/internal/discovery"
@@ -48,4 +49,14 @@ func reportOptions(cmd *cobra.Command) (discovery.ReportOptions, error) {
 		options.LocalSubnets = append(options.LocalSubnets, prefix.Masked())
 	}
 	return options, nil
+}
+
+// parseUpstreamMAC validates --upstream-mac: a 6-byte Ethernet address that
+// is neither multicast nor all zeros.
+func parseUpstreamMAC(text string) (net.HardwareAddr, error) {
+	mac, err := net.ParseMAC(text)
+	if err != nil || len(mac) != 6 || mac[0]&1 != 0 || mac.String() == "00:00:00:00:00:00" {
+		return nil, fmt.Errorf("invalid unicast Ethernet upstream MAC %q", text)
+	}
+	return mac, nil
 }
